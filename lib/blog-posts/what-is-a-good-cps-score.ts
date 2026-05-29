@@ -1,0 +1,134 @@
+// PILLAR POST - CPS Cluster
+import type { BlogPost } from './types'
+
+const post: BlogPost = {
+  slug: 'what-is-a-good-cps-score',
+  title: 'What Is a Good CPS Score? Benchmarks by Skill Level',
+  metaTitle: 'What Is a Good CPS Score? Complete Benchmarks',
+  metaDescription:
+    'Find out what a good CPS score is by skill level, what the world record is, and how techniques like jitter and butterfly clicking affect your score.',
+  publishDate: '2026-05-21',
+  lastModified: '2026-05-21',
+  toolLink: '/cps-test',
+  toolName: 'CPS Test',
+  coverImage: '/images/blog/what-is-a-good-cps-score.webp',
+  showInlineTool: true,
+  showAChampsCTA: false,
+  intro:
+    'A good CPS score depends on what you are playing. For casual gaming 5-7 CPS is perfectly fine. Competitive Minecraft PvP players typically need 8-14 CPS. Professional esports athletes in clicking-intensive games maintain 12-16 CPS. The official Guinness World Record was set on February 10 2026 by Yiğit Arslan with 12.67 CPS average over 60 seconds. Here is the full breakdown by skill level.',
+  sections: [
+    {
+      heading: 'CPS Score Benchmarks by Skill Level',
+      paragraphs: [
+        'There is no single universal "good" number. The bar shifts depending on what you are doing and how you are clicking. But the tiers are real, and most players slot into one of them cleanly.',
+      ],
+      table: {
+        headers: ['Skill Level', 'CPS Range', 'Classification'],
+        rows: [
+          ['Beginner', '0-3 CPS', 'Slow'],
+          ['Regular user', '3-6 CPS', 'Average'],
+          ['Casual gamer', '4-7 CPS', 'Competent'],
+          ['Competitive gamer', '8-12 CPS', 'Advanced'],
+          ['Professional/Elite', '12-16 CPS', 'Insane'],
+          ['World record territory', '16+ CPS', 'Superhuman'],
+        ],
+      },
+      trailingParagraphs: [
+        'Research by Ekşioğlu and İşeri in 2015 on finger tapping norms established that the dominant index finger produces the fastest voluntary clicking speed for most people. Their work on motor skill benchmarks provides the biological foundation for why most users naturally fall in the 3-6 CPS range.',
+        'The 10-12 CPS range is where technique starts to matter more than raw effort. Above this threshold regular clicking cannot keep up and players shift to specialized techniques. Test your current CPS with the free [CPS test](/cps-test) on ToolsBracker. No signup, instant results.',
+      ],
+    },
+    {
+      heading: 'CPS Score by Game: What You Actually Need',
+      paragraphs: [
+        'Different games need different CPS. A number that makes you a god in Minecraft PvP is overkill in Valorant, and a number that works for FPS will get you killed in faction servers. Context is everything.',
+      ],
+      table: {
+        headers: ['Game / Context', 'Recommended CPS', 'Why'],
+        rows: [
+          ['Casual PC use', '3-6 CPS', 'No gaming requirement'],
+          ['FPS games (Valorant, CS:GO)', '6-10 CPS', 'Accuracy over volume'],
+          ['Minecraft PvP 1.8.9', '8-14 CPS', 'No attack cooldown'],
+          ['Mobile gaming', '7-8 CPS', 'Screen sensitivity limits'],
+        ],
+      },
+      trailingParagraphs: [
+        'In Minecraft 1.8.9 there is no attack cooldown, meaning more clicks directly increases hit registration probability. At 6 CPS incoming knockback is already reduced to 0.4%. The Kohi click test was originally created on the Kohi Minecraft server specifically to help players practice for Hardcore Factions and Practice PvP game modes. It has since become the standard benchmark tool across the entire Minecraft PvP community.',
+        'In tactical shooters like Valorant and CS:GO the story reverses. Precise synchronized clicks are preferred over volume. Clicking too fast causes aim drift and ruins recoil control. The practical ceiling for FPS accuracy sits at 6-10 CPS, not because players cannot click faster, but because clicking faster makes you less effective.',
+      ],
+    },
+    {
+      heading: 'How Clicking Techniques Affect Your CPS',
+      paragraphs: [
+        'Your clicking technique determines your ceiling more than your hardware does. Four main methods exist, each with a different output range and a different cost to your hands.',
+      ],
+      table: {
+        headers: ['Technique', 'CPS Range', 'Risk Level'],
+        rows: [
+          ['Regular clicking', '3-9 CPS', 'Low'],
+          ['Jitter clicking', '9-14 CPS', 'Medium-High'],
+          ['Butterfly clicking', '12-25+ CPS', 'Low-Medium'],
+          ['Drag clicking', '25-100+ CPS', 'Very High'],
+        ],
+      },
+      trailingParagraphs: [
+        'Regular clicking uses standard index finger flexion. Clean, sustainable, zero learning curve. Most people max out around 7-9 CPS with pure regular clicking before the technique bottlenecks them.',
+        'Jitter clicking involves voluntary rapid forearm muscle co-contraction that creates a vibration effect, which travels down to your finger and fires the mouse button fast. It is effective for short bursts and gets players into the 9-14 CPS range. The downside is significant hand fatigue and interference with aiming accuracy on longer sessions. If you want to learn it properly, the guide on [how to jitter click](/blog/how-to-jitter-click) walks through the exact technique step by step.',
+        'Butterfly clicking alternates the index and middle finger on one button, effectively doubling output with less strain than jitter. It pushes players into 12-25+ CPS territory with moderate effort. The full mechanics are covered in the [butterfly clicking guide](/blog/how-to-butterfly-click).',
+        'Drag clicking uses stick-slip friction between your finger and the mouse surface to generate rapid vibrations. It produces the highest CPS of any technique, but ergonomic screening models classify drag clicking with a hazard score of 96, which puts it in the genuinely dangerous category for long-term hand health. It is also banned on most competitive Minecraft servers. The mechanics and risks are covered in the [drag clicking guide](/blog/how-to-drag-click).',
+      ],
+    },
+    {
+      heading: 'CPS World Records: The Highest Ever Recorded',
+      paragraphs: [
+        'The official Guinness World Record for most mouse clicks in 60 seconds stands at 12.67 CPS, set on February 10 2026. For every verified record, flagged fake, and the physical limits behind them, see the [full CPS world records breakdown](/blog/highest-cps-ever-recorded).',
+      ],
+    },
+    {
+      heading: 'Does Your Mouse Affect Your CPS Score?',
+      paragraphs: [
+        'Yes, significantly. Optical mouse switches reduce click latency by up to 30 milliseconds compared to traditional mechanical switches by eliminating contact bounce. That delay gap matters when you are trying to register 10+ clicks per second.',
+        'A 2012 study by Chen et al. found that a moderate mouse weight of 130 grams produces the lowest overall muscle activity during clicking tasks. Lighter mice around 80 grams are often preferred by speed players, but the performance gap between a 130g and 80g mouse is smaller than most people expect. Popular choices among elite players include the Logitech G PRO X2 and Glorious Model O for their polling rates and surface texture.',
+        'Polling rate also matters. Higher rates between 1000Hz and 8000Hz reduce input lag between registered clicks. For most players 1000Hz is sufficient and carries no overhead. 8000Hz requires higher DPI settings and can cause CPU load on older systems, so it is not always the right call even if your mouse supports it.',
+      ],
+    },
+    {
+      heading: 'CPS Training and Health Risks',
+      paragraphs: [
+        'Improving CPS takes consistent practice more than raw grinding time. Short intense sessions outperform long grinding sessions. For the full training protocol see [how to increase your CPS](/blog/how-to-increase-cps).',
+        'Health risks are real, especially for jitter clicking. Regular high-intensity clicking can lead to Carpal Tunnel Syndrome, De Quervain\'s Tendonitis (sometimes called Gamer\'s Thumb), or Lateral Epicondylitis (Gamer\'s Elbow). These are overuse injuries that build up gradually, which means you often do not notice the damage until it is already a problem.',
+        'Safe practice: take 5-minute breaks every 30-45 minutes, warm up with wrist circles and finger stretches before sessions, and stop immediately if you feel any pain or numbness. No CPS score is worth a long-term injury. The Suzumura et al. 2022 study also established a clinical cutoff of 3.0 Hz for finger tapping as a screening threshold for Mild Cognitive Impairment, which puts into perspective how wide the normal human range actually is.',
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: 'What is a good CPS score?',
+      a: 'A good CPS score depends on your context. For casual gaming 5-7 CPS is perfectly adequate. Competitive Minecraft PvP players typically need 8-14 CPS. Professional esports players in clicking-intensive games maintain 12-16 CPS. Anything above 14 CPS in a sustained test is considered elite.',
+    },
+    {
+      q: 'Is 14 CPS fast?',
+      a: 'Yes. 14 CPS puts you in the professional range where most players use specialized techniques like jitter or butterfly clicking. The official Guinness World Record holder averaged 12.67 CPS over 60 seconds, meaning 14 CPS in a standard test is genuinely exceptional performance.',
+    },
+    {
+      q: 'Does your mouse affect CPS score?',
+      a: 'Yes. Optical switches reduce click latency by up to 30 milliseconds compared to mechanical switches by eliminating contact bounce. Polling rate also matters: 1000Hz is sufficient for most players, while 8000Hz reduces input lag further but requires higher DPI. For hardware details behind the world records see the [full CPS world records breakdown](/blog/highest-cps-ever-recorded).',
+    },
+    {
+      q: 'What CPS do I need for Minecraft PvP?',
+      a: 'For competitive Minecraft PvP on 1.8.9 servers you typically need 8-14 CPS. The game has no attack cooldown in this version, meaning more clicks directly increases hit probability. At 6 CPS incoming knockback is already reduced to 0.4%. The Kohi click test was specifically created for Minecraft PvP practice.',
+    },
+    {
+      q: 'Is 12 CPS good?',
+      a: 'Yes. 12 CPS puts you at the boundary between competitive and professional range. Most players achieving this are using jitter or butterfly clicking techniques. For regular clicking with a single finger, 12 CPS in a sustained test is exceptional. The Guinness World Record average over 60 seconds is 12.67 CPS.',
+    },
+    {
+      q: 'Does clicking technique affect CPS score?',
+      a: 'Significantly. Regular clicking produces 3-9 CPS. Jitter clicking reaches 9-14 CPS but carries higher injury risk. Butterfly clicking achieves 12-25+ CPS with moderate strain. Drag clicking can reach 25-100+ CPS but is classified as ergonomically hazardous and is banned on most competitive servers.',
+    },
+  ],
+  ctaText:
+    'Ready to test your CPS? Try the free CPS Test on ToolsBracker. See exactly where your score falls on the benchmark table. No signup, instant results, works in any browser.',
+}
+
+export default post

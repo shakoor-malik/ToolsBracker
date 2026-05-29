@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "allTools": "All Tools",
+    "categories": "Categories",
+    "features": "Features",
+    "blog": "Blog",
+    "startTesting": "Start Testing",
+    "switchLang": "Español",
+    "toolsLive": "tools live"
+  },
+  "footer": {
+    "tagline": "Free browser tools for gamers. No download, no sign-up, no limits.",
+    "popularTools": "Popular Tools",
+    "categories": "Categories",
+    "site": "Site",
+    "resources": "Resources",
+    "legal": "Legal",
+    "home": "Home",
+    "allTools": "All Tools",
+    "features": "Features",
+    "about": "About Us",
+    "contact": "Contact",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "builtFor": "Built for gamers · 100% free · Works offline once loaded"
+  },
+  "toolPage": {
+    "switchToSpanish": "Ver en español"
+  }
+}

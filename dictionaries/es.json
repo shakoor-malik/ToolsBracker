@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "allTools": "Todas las Herramientas",
+    "categories": "Categorías",
+    "features": "Características",
+    "blog": "Blog",
+    "startTesting": "Empezar",
+    "switchLang": "English",
+    "toolsLive": "herramientas activas"
+  },
+  "footer": {
+    "tagline": "Herramientas gratuitas para jugadores. Sin descarga, sin registro.",
+    "popularTools": "Herramientas Populares",
+    "categories": "Categorías",
+    "site": "Sitio",
+    "resources": "Recursos",
+    "legal": "Legal",
+    "home": "Inicio",
+    "allTools": "Todas las Herramientas",
+    "features": "Características",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "privacyPolicy": "Política de Privacidad",
+    "termsOfService": "Términos de Servicio",
+    "builtFor": "Hecho para jugadores · 100% gratis · Funciona sin conexión"
+  },
+  "hero": {
+    "headline": "Pon a Prueba tus Habilidades",
+    "subheadline": "33 herramientas gratuitas en el navegador: velocidad de clic, tiempo de reacción, velocidad de escritura, memoria y más. Sin descarga, sin registro.",
+    "cta": "Ver Todas las Herramientas"
+  },
+  "toolPage": {
+    "backToHome": "Inicio",
+    "whatIs": "¿Qué es?",
+    "howTo": "Cómo se usa",
+    "goodScore": "¿Qué puntuación es buena?",
+    "tips": "Consejos para mejorar",
+    "faq": "Preguntas frecuentes",
+    "relatedTools": "Herramientas relacionadas",
+    "switchToEnglish": "Ver en inglés"
+  },
+  "categories": {
+    "click": "Pruebas de Clic",
+    "reaction": "Reacción y Velocidad",
+    "keyboard": "Teclado",
+    "memory": "Memoria y Cerebro",
+    "vision": "Visión",
+    "audio": "Audio",
+    "games": "Minijuegos",
+    "fun": "Pruebas Divertidas",
+    "all": "Todo"
+  }
+}
