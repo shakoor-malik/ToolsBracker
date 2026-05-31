@@ -26,6 +26,7 @@ import isAimTrainingWorthIt from './is-aim-training-worth-it'
 import whatIsAGoodCpsScore from './what-is-a-good-cps-score'
 import highestCpsEverRecorded from './highest-cps-ever-recorded'
 import howToIncreaseCps from './how-to-increase-cps'
+import jitterVsButterflyVsDragClick from './jitter-vs-butterfly-vs-drag-click'
 import cpsScoreByAge from './cps-score-by-age'
 import averageTypingSpeed from './average-typing-speed'
 import is52WpmGood from './is-52-wpm-good'
@@ -60,6 +61,7 @@ export const BLOG_POSTS: BlogPost[] = [
   whatIsAGoodCpsScore,
   highestCpsEverRecorded,
   howToIncreaseCps,
+  jitterVsButterflyVsDragClick,
   cpsScoreByAge,
   averageTypingSpeed,
   is52WpmGood,
