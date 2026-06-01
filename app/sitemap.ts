@@ -7,6 +7,11 @@ const TOP_TOOL_DATE = new Date('2026-05-04')
 const STABLE_TOOL_DATE = new Date('2026-03-15')
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // 1. Safe calculation for the latest blog post date
+  const latestBlogDate = BLOG_POSTS.length > 0
+    ? new Date(Math.max(...BLOG_POSTS.map(p => new Date(p.lastModified).getTime())))
+    : TOP_TOOL_DATE
+
   const hubPages: MetadataRoute.Sitemap = CATEGORY_HUBS.map((hub) => ({
     url: `https://toolsbracker.com/${hub.slug}`,
     lastModified: TOP_TOOL_DATE,
@@ -29,29 +34,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: 'https://toolsbracker.com/about',            lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.4 },
-    { url: 'https://toolsbracker.com/about/shakoor',    lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.3 },
-    { url: 'https://toolsbracker.com/contact',          lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.4 },
-    { url: 'https://toolsbracker.com/privacy-policy',   lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.2 },
-    { url: 'https://toolsbracker.com/terms-of-service', lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.2 },
+    { url: 'https://toolsbracker.com/about',            lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
+    { url: 'https://toolsbracker.com/about/shakoor',    lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
+    { url: 'https://toolsbracker.com/contact',          lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
+    { url: 'https://toolsbracker.com/privacy-policy',   lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.3 },
+    { url: 'https://toolsbracker.com/terms-of-service', lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.3 },
   ]
 
   return [
     {
       url: 'https://toolsbracker.com',
       lastModified: TOP_TOOL_DATE,
-      changeFrequency: 'daily',
-      priority: 1,
+      changeFrequency: 'daily' as const, // Added "as const" for strict TS matching
+      priority: 1.0,
     },
     {
       url: 'https://toolsbracker.com/blog',
-      lastModified: new Date(BLOG_POSTS.reduce((latest, p) => p.lastModified > latest ? p.lastModified : latest, BLOG_POSTS[0].lastModified)),
+      lastModified: latestBlogDate, // Using the safe timestamp calculation
       changeFrequency: 'weekly' as const,
-      priority: 0.7,
+      priority: 0.8, // Slightly bumped to outrank individual blog posts
     },
     ...hubPages,
     ...toolPages,
-    ...staticPages,
     ...blogPages,
+    ...staticPages,
   ]
 }
