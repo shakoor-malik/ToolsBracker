@@ -7,8 +7,8 @@ const post: BlogPost = {
   metaTitle: 'Jitter vs Butterfly vs Drag Click: Best for Minecraft PvP',
   metaDescription:
     'Compare jitter clicking (10-19 CPS), butterfly clicking (10-30 CPS), and drag clicking (20-50+ CPS) for Minecraft PvP. Find out which technique fits your goal and what Hypixel allows.',
-  publishDate: '2026-06-07',
-  lastModified: '2026-06-07',
+  publishDate: '2026-06-01',
+  lastModified: '2026-06-01',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/jitter-vs-butterfly-vs-drag-click.webp',

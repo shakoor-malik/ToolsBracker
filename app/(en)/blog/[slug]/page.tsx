@@ -96,9 +96,10 @@ export default async function BlogPostPage({
     url: `https://toolsbracker.com/blog/${slug}`,
     datePublished: post.publishDate,
     dateModified: post.lastModified,
-    author: { '@type': 'Person', name: 'Abdul Shakoor', url: 'https://toolsbracker.com/about/shakoor' },
+    author: { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
     publisher: { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com', logo: { '@type': 'ImageObject', url: 'https://toolsbracker.com/favicon-512x512.png' } },
     isPartOf: { '@type': 'WebSite', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
+    ...(post.coverImage && { image: `https://toolsbracker.com${post.coverImage}` }),
   }
 
   const faqJsonLd = post.faqs.length
@@ -152,7 +153,9 @@ export default async function BlogPostPage({
                 <path d="M4 2l4 4-4 4" />
               </svg>
             </li>
-            <li className="text-[#1a1a2e] font-medium" aria-current="page">{post.title}</li>
+            <li className="text-[#1a1a2e] font-medium min-w-0 max-w-full" aria-current="page">
+              <span className="block truncate">{post.title}</span>
+            </li>
           </ol>
         </nav>
 
