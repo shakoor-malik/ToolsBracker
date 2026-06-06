@@ -47,10 +47,11 @@ export const metadata: Metadata = {
     description:
       'Test your click speed, reaction time, typing, memory and more. 33+ free browser tools.',
     siteName: 'ToolsBracker',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ToolsBracker — Free Online Speed & Skill Tests' }],
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@toolsbracker',
     title: 'ToolsBracker — Free Online Speed & Skill Tests',
     description: 'Test your click speed, reaction time, typing speed and more. 33+ free tools.',
     images: ['/og-image.png'],
@@ -62,6 +63,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://toolsbracker.com',
+    languages: {
+      'en': 'https://toolsbracker.com',
+      'es': 'https://toolsbracker.com/es',
+      'x-default': 'https://toolsbracker.com',
+    },
   },
   verification: {
     google: 'dOTmQ3iI_brDTcydZUSeav1foQb6cL44-a1mKS0LN9A',
@@ -77,6 +83,26 @@ export const metadata: Metadata = {
   },
 }
 
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['WebSite', 'Organization'],
+  name: 'ToolsBracker',
+  url: 'https://toolsbracker.com',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://toolsbracker.com/favicon-512x512.png',
+  },
+  sameAs: ['https://www.linkedin.com/company/toolsbracker'],
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: 'https://toolsbracker.com/?q={search_term_string}',
+    },
+    'query-input': 'required name=search_term_string',
+  },
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
@@ -86,6 +112,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
           crossOrigin="anonymous"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white antialiased" suppressHydrationWarning>

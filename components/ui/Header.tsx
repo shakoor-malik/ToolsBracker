@@ -95,6 +95,9 @@ export default function Header({ locale = 'en' }: HeaderProps) {
               <Link href="/blog" className="text-sm font-medium text-[#4a5568] hover:text-[#1a1a2e] hover:bg-[#f8f9ff] px-3 py-2 rounded-lg transition-colors">
                 Blog
               </Link>
+              <Link href="/about" className="text-sm font-medium text-[#4a5568] hover:text-[#1a1a2e] hover:bg-[#f8f9ff] px-3 py-2 rounded-lg transition-colors">
+                About
+              </Link>
             </>
           )}
         </nav>

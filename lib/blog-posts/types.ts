@@ -39,6 +39,10 @@ export interface BlogPost {
   faqs: BlogFaq[]
   ctaText?: string
   coverImage?: string
+  coverImageAlt?: string
+  author?: string
+  authorUrl?: string
+  noIndex?: boolean
   showAChampsCTA?: boolean
   showInlineTool?: boolean
 }

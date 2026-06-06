@@ -26,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: TOP_TOOLS.has(tool.id) ? 0.95 : 0.85,
   }))
 
+  const esToolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
+    url: `https://toolsbracker.com/es/${tool.id}`,
+    lastModified: TOP_TOOLS.has(tool.id) ? TOP_TOOL_DATE : STABLE_TOOL_DATE,
+    changeFrequency: 'weekly' as const,
+    priority: TOP_TOOLS.has(tool.id) ? 0.9 : 0.8,
+  }))
+
   const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `https://toolsbracker.com/blog/${post.slug}`,
     lastModified: new Date(post.lastModified),
@@ -45,17 +52,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://toolsbracker.com',
       lastModified: TOP_TOOL_DATE,
-      changeFrequency: 'daily' as const, // Added "as const" for strict TS matching
+      changeFrequency: 'daily' as const,
       priority: 1.0,
     },
     {
-      url: 'https://toolsbracker.com/blog',
-      lastModified: latestBlogDate, // Using the safe timestamp calculation
+      url: 'https://toolsbracker.com/es',
+      lastModified: TOP_TOOL_DATE,
       changeFrequency: 'weekly' as const,
-      priority: 0.8, // Slightly bumped to outrank individual blog posts
+      priority: 0.9,
+    },
+    {
+      url: 'https://toolsbracker.com/blog',
+      lastModified: latestBlogDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     },
     ...hubPages,
     ...toolPages,
+    ...esToolPages,
     ...blogPages,
     ...staticPages,
   ]

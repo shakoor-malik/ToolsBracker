@@ -42,11 +42,17 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: post.metaTitle,
       description: post.metaDescription,
-      images: [post.coverImage ?? '/og-image.png'],
+      images: [{ url: post.coverImage ?? '/og-image.png', alt: post.metaTitle }],
     },
     other: {
       'pinterest-rich-pin': 'true',
     },
+    ...(post.noIndex && {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    }),
   }
 }
 
@@ -96,10 +102,19 @@ export default async function BlogPostPage({
     url: `https://toolsbracker.com/blog/${slug}`,
     datePublished: post.publishDate,
     dateModified: post.lastModified,
-    author: { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
+    author: post.author
+      ? { '@type': 'Person', name: post.author, url: `https://toolsbracker.com${post.authorUrl ?? '/about/shakoor'}` }
+      : { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
     publisher: { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com', logo: { '@type': 'ImageObject', url: 'https://toolsbracker.com/favicon-512x512.png' } },
     isPartOf: { '@type': 'WebSite', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
-    ...(post.coverImage && { image: `https://toolsbracker.com${post.coverImage}` }),
+    ...(post.coverImage && {
+      image: {
+        '@type': 'ImageObject',
+        url: `https://toolsbracker.com${post.coverImage}`,
+        width: 860,
+        height: 400,
+      },
+    }),
   }
 
   const faqJsonLd = post.faqs.length
@@ -170,7 +185,7 @@ export default async function BlogPostPage({
               <div className="relative w-full max-h-[400px] overflow-hidden rounded-xl mb-6">
                 <Image
                   src={post.coverImage}
-                  alt={post.title}
+                  alt={post.coverImageAlt ?? post.title}
                   width={860}
                   height={400}
                   className="w-full h-auto object-cover rounded-xl"
@@ -186,6 +201,17 @@ export default async function BlogPostPage({
               <time dateTime={post.publishDate}>
                 {new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
               </time>
+              {post.author && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <Link
+                    href={post.authorUrl ?? '/about/shakoor'}
+                    className="hover:text-[#667eea] transition-colors"
+                  >
+                    {post.author}
+                  </Link>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <Link
                 href={post.toolLink}

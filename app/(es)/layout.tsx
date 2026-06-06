@@ -40,9 +40,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@toolsbracker',
     title: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
     description: 'Prueba tu velocidad de clic, tiempo de reacción, velocidad de escritura y más. 33+ herramientas gratis.',
     images: ['/og-image.png'],
+  },
+  alternates: {
+    canonical: 'https://toolsbracker.com/es',
+    languages: {
+      'en': 'https://toolsbracker.com',
+      'es': 'https://toolsbracker.com/es',
+      'x-default': 'https://toolsbracker.com',
+    },
   },
   robots: {
     index: true,
