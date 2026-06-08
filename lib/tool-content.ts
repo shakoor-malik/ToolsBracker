@@ -2,7 +2,8 @@ import type { ToolContent } from './types'
 
 export const TOOL_CONTENT: Record<string, ToolContent> = {
   'cps-test': {
-    metaDescription: 'Free CPS Test — measure your clicks per second online. Choose 1s to 100s tests. See your rating, compare with gamers, and improve your click speed.',
+    pageTitle: 'CPS Test — Free Click Speed Test (Instant Results)',
+    metaDescription: 'Free CPS Test — measure clicks per second online. Instant results, 1s to 100s test durations. See your skill rating and compare with gamers worldwide.',
     whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Based on data from thousands of tests on ToolsBracker, most users score between 6–10 CPS, with competitive players pushing well beyond that using advanced techniques.',
     howTo: [
       'Select your test duration (1, 2, 5, 10, 15, 30, 60, or 100 seconds)',
@@ -181,30 +182,37 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'aim-trainer': {
-    metaDescription: 'Free aim trainer unblocked at school and work. Click moving targets to improve mouse accuracy for FPS games like Valorant and CS2. Online aim trainer, no download required.',
-    pageTitle: 'Aim Trainer Unblocked | Free Online Aim Trainer',
-    whatIs: 'The Aim Trainer is a free browser-based online aim trainer designed to improve mouse accuracy and hand-eye coordination. By clicking targets of varying sizes and positions, you train the muscle memory needed for precision aiming in FPS games like Valorant, CS2, and Overwatch. No download required. This aim training tool runs directly in your browser and is ideal for daily warmups.',
+    pageTitle: 'Aim Trainer Online — Free Aim Test & FPS Practice Tool (Unblocked)',
+    metaDescription: 'Free online aim trainer to improve FPS mouse accuracy for Valorant and CS2. Click moving targets, track your hit rate, and train like a pro. No download, works at school.',
+    h1: 'Free Online Aim Trainer',
+    whatIs: 'The Aim Trainer is a free browser-based tool that measures and trains the three core aiming skills used in competitive FPS games: flick aiming (snapping to a new target fast), target tracking (staying on a moving enemy precisely), and target switching (moving between multiple targets without overshooting). Click each target as it appears and the tool calculates your accuracy percentage and average reaction time across the session. Players use it as a daily warmup before Valorant, CS2, and Apex Legends, typically 10 to 15 minutes before queuing. It runs in any browser with no download or install, making it one of the only aim trainers that works on school and work networks. Peer-reviewed research confirms that deliberate aim training produces measurable improvement in as few as 3 to 5 days of focused sessions. See [Does Aim Training Actually Work?](/blog/does-aim-training-work) for the full science.',
     howTo: [
       'Click Start to begin a training session',
-      'Click each target as quickly and accurately as possible when it appears',
-      'Missed clicks count against your accuracy score',
-      'Review your hits, misses, and accuracy percentage after each session',
+      'Click each target the moment it appears — speed and accuracy both count',
+      'Missed targets are logged against your accuracy percentage',
+      'Review your hit rate, miss count, and average reaction time on the results screen',
     ],
-    goodScore: 'Beginners typically achieve 50–65% accuracy in the aim trainer. Intermediate players reach 70–85%. Advanced FPS players maintain 85–95% accuracy. Professional-level aim is consistently above 90% even on small, fast-moving targets.',
+    goodScore: 'Beginners average 50 to 65% accuracy. Players who train consistently for 2 to 4 weeks typically reach 70 to 85%. Competitive FPS players maintain 85 to 95% on standard target sizes. Professional-level aim is above 90% even on smaller targets at full speed. If you are under 70%, slow down and focus on deliberate center-hits before chasing speed. Once you are consistently above 85%, reduce target size or increase move speed for the next level of challenge. Your accuracy number only tells half the story — your reaction time per click shows how much speed you are trading for that precision.',
     tips: [
-      'Lower your mouse DPI and sensitivity for greater precision — most pros play at 400–800 DPI',
-      'Aim training for 15–20 minutes daily is more effective than one long session per week',
-      'Flick to targets using your arm, not just your wrist — arm aiming is more consistent',
-      'Focus on clicking the center of each target rather than just anywhere on it',
+      'Aim with your arm for big flicks, use your wrist only for micro-adjustments. Elbow-based movement is more consistent under pressure.',
+      'Train at lower DPI than feels natural. Most Valorant and CS2 pros use 400 to 800 DPI. High sensitivity hides poor movement habits.',
+      'Keep sessions to 10 to 20 minutes of focused clicking. Beyond that, fatigue sets in and you start reinforcing sloppy habits instead of good ones.',
+      'Hit the center of each target, not just the hitbox edge. Center clicking transfers directly to headshot consistency in real matches.',
+      'Use this as a warmup before queuing, not a replacement for in-game practice. 10 minutes on the aim trainer then jump straight into your first game.',
     ],
     faqs: [
-      { q: 'Does aim training actually improve gaming performance?', a: 'Yes, studies and player reports consistently show that regular aim training improves in-game accuracy. Even 10–15 minutes of aim training daily shows measurable improvement within 2–4 weeks.' },
-      { q: 'What DPI should I use for aim training?', a: 'Most FPS pros use 400–800 DPI with low in-game sensitivity. Lower DPI forces larger arm movements which build more consistent muscle memory than high-sensitivity wrist aiming.' },
-      { q: 'How is this different from Aim Lab or KovaaK\'s?', a: 'Desktop aim trainers like Aim Lab offer more advanced scenarios and tracking. This browser-based aim trainer is ideal for a quick warmup or for players who cannot install software.' },
-      { q: 'How long should I aim train per day?', a: '15–20 minutes of focused aim training daily produces better results than one long session per week. Consistency is the key driver of improvement — even 10 minutes before you play a game session makes a measurable difference.' },
-      { q: 'Is this aim trainer unblocked at school?', a: 'Yes. ToolsBracker runs entirely in your browser with no downloads or plugins. It works on school and work networks because it is a standard website, not a blocked application.' },
+      { q: 'Does aim training actually transfer to real games?', a: 'Yes. A 2021 study by Toth and Campbell at the University of Limerick found that deliberate practice on component aiming skills produced significant improvement across all player skill levels, and that the improvement transfers beyond the specific trained task. See [Does Aim Training Actually Work?](/blog/does-aim-training-work) for the full research breakdown.' },
+      { q: 'What DPI and sensitivity should I use for aim training?', a: 'Most professional FPS players use 400 to 800 DPI with low in-game sensitivity. Lower DPI forces larger arm movements, which build more consistent muscle memory than high-sensitivity wrist aiming. If your current sensitivity feels very twitchy, drop it by 20% and train at that new setting for a week before adjusting again.' },
+      { q: 'How long should I aim train per day?', a: '10 to 20 minutes of focused aim training per day produces better results than one long session per week. Consistency is the key variable, not total volume. Research supports short daily sessions over long infrequent ones. See [How Long Should You Aim Train Per Day?](/blog/how-long-to-aim-train) for the science-backed answer.' },
+      { q: 'What is a good accuracy score on the aim trainer?', a: '50 to 65% is beginner range. 70 to 85% is competitive player range. 85 to 95% is advanced FPS player range. Consistently above 90% on standard targets means you are ready to challenge smaller targets or faster movement speeds. If you are under 70%, prioritize deliberate center hits over clicking speed.' },
+      { q: 'What aim trainer do pro players actually use?', a: 'Most professional FPS players use KovaaK\'s or Aim Lab for desktop training. KovaaK\'s is popular in the CS2 pro scene. Aim Lab is widely used in Valorant, with pro players like TenZ having documented their aim training routines publicly. See [What Aim Trainer Do Pros Use?](/blog/what-aim-trainer-do-pros-use) for a full breakdown by game and player.' },
+      { q: 'Is aim training worth it for casual players?', a: 'Yes, especially players in the 50 to 80% accuracy range — there is room to improve quickly and it transfers directly to in-game results. At very high levels the gains get smaller and game-sense work becomes more important. See [Is Aim Training Worth It for FPS Games?](/blog/is-aim-training-worth-it) for the full honest answer by skill level.' },
+      { q: 'What is the difference between flick aim and tracking aim?', a: 'Flick aim is snapping your crosshair to a stationary target quickly — the core skill for killing peekers in CS2. Tracking aim is following a moving target and keeping your crosshair on them — critical in Overwatch and Apex Legends. Most FPS games require both, but different roles lean harder on one over the other. This aim trainer exercises both.' },
+      { q: 'How is accuracy calculated?', a: 'Accuracy is your successful hits divided by total target appearances during the session, shown as a percentage. A missed target counts as an attempt. The timer measures the gap between each successful hit to calculate your average reaction time per target. Both numbers update live during the session.' },
+      { q: 'How does this compare to Aim Lab or KovaaK\'s?', a: 'Aim Lab and KovaaK\'s offer more advanced scenarios, detailed analytics, and larger scenario libraries. This browser aim trainer is the right tool when you need a zero-friction warmup, cannot install software, or want to test your baseline before investing in a desktop trainer. It loads in any browser in under 5 seconds.' },
+      { q: 'Is this aim trainer unblocked at school or work?', a: 'Yes. ToolsBracker runs entirely in your browser with no downloads, plugins, or installs. It works on school and work networks because it is a standard website, not a blocked game client or application.' },
     ],
-    relatedTools: ['reaction-time', 'mouse-accuracy', 'cps-test', 'whack-a-mole'],
+    relatedTools: ['reaction-time', 'mouse-accuracy', 'whack-a-mole', 'cps-test'],
   },
 
   'whack-a-mole': {

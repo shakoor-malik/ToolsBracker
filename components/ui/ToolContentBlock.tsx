@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import type { Tool } from '@/lib/types'
 import type { ToolContent } from '@/lib/types'
 import { TOOLS } from '@/lib/constants'
@@ -7,6 +8,25 @@ import AChampsTipBox from '@/components/ui/AChampsTipBox'
 interface Props {
   tool: Tool
   content: ToolContent
+}
+
+function parseInlineLinks(text: string): ReactNode {
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g
+  const parts: ReactNode[] = []
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index))
+    const [, linkText, href] = match
+    parts.push(
+      href.startsWith('http')
+        ? <a key={match.index} href={href} target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">{linkText}</a>
+        : <Link key={match.index} href={href} className="text-[#667eea] hover:underline">{linkText}</Link>
+    )
+    lastIndex = match.index + match[0].length
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex))
+  return parts.length === 0 ? text : parts.length === 1 ? parts[0] : <>{parts}</>
 }
 
 export default function ToolContentBlock({ tool, content }: Props) {
@@ -22,7 +42,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
         <h2 className="font-bold text-[22px] text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
           What is the {tool.name}?
         </h2>
-        <p className="text-[15px] text-[#4a5568] leading-relaxed">{content.whatIs}</p>
+        <p className="text-[15px] text-[#4a5568] leading-relaxed">{parseInlineLinks(content.whatIs)}</p>
       </section>
 
       {/* How to use */}
@@ -81,7 +101,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
                 <h3 className="font-semibold text-[15px] text-[#1a1a2e]">{faq.q}</h3>
               </div>
               <div className="px-6 py-4">
-                <p className="text-[14px] text-[#4a5568] leading-relaxed">{faq.a}</p>
+                <p className="text-[14px] text-[#4a5568] leading-relaxed">{parseInlineLinks(faq.a)}</p>
               </div>
             </div>
           ))}

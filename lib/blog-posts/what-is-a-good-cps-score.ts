@@ -3,12 +3,12 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'what-is-a-good-cps-score',
-  title: 'What Is a Good CPS Score? Benchmarks by Skill Level',
-  metaTitle: 'What Is a Good CPS Score? Complete Benchmarks',
+  title: 'Is 8, 10, 12 or 14 CPS Good? Answer + Where You Rank',
+  metaTitle: 'Is 8, 10, 12 or 14 CPS Good? Answer + Where You Rank',
   metaDescription:
-    'Find out what a good CPS score is by skill level, what the world record is, and how techniques like jitter and butterfly clicking affect your score.',
+    'Is 8, 10, 12, or 14 CPS a good score? Direct answers by skill level, percentile rankings, and the clicking techniques that push your number higher.',
   publishDate: '2026-05-21',
-  lastModified: '2026-05-21',
+  lastModified: '2026-06-08',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/what-is-a-good-cps-score.webp',
@@ -119,8 +119,20 @@ const post: BlogPost = {
       a: 'For competitive Minecraft PvP on 1.8.9 servers you typically need 8-14 CPS. The game has no attack cooldown in this version, meaning more clicks directly increases hit probability. At 6 CPS incoming knockback is already reduced to 0.4%. The Kohi click test was specifically created for Minecraft PvP practice.',
     },
     {
+      q: 'Is 8 CPS good?',
+      a: '8 CPS is a solid competitive score. It sits at the upper end of the casual gamer range and the lower end of competitive play. For Minecraft PvP it is functional, though most serious players aim higher. For FPS games like Valorant or CS2, 8 CPS is more than enough since precision matters more than volume.',
+    },
+    {
+      q: 'Is 10 CPS good?',
+      a: 'Yes, 10 CPS is a good score. It puts you firmly in the competitive gamer range. At 10 CPS you are outclicking the majority of regular players. In Minecraft PvP 1.8.9 this gives you a solid knockback and hit-registration advantage. Most players at 10 CPS are using standard clicking or beginning to pick up butterfly technique.',
+    },
+    {
       q: 'Is 12 CPS good?',
       a: 'Yes. 12 CPS puts you at the boundary between competitive and professional range. Most players achieving this are using jitter or butterfly clicking techniques. For regular clicking with a single finger, 12 CPS in a sustained test is exceptional. The Guinness World Record average over 60 seconds is 12.67 CPS.',
+    },
+    {
+      q: 'Is 21 CPS good?',
+      a: '21 CPS is elite and almost certainly requires butterfly or drag clicking technique. Sustaining 21 CPS in a fair test with a single finger is not physiologically realistic for most people. If you are hitting 21 CPS consistently you are in the top fraction of a percent of clickers. Note that many competitive Minecraft servers cap at 20 CPS before anti-cheat flags trigger.',
     },
     {
       q: 'Does clicking technique affect CPS score?',

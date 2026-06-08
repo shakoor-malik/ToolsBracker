@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { BLOG_POSTS, getBlogPost } from '@/lib/blog-posts'
+import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import AChampsCTA from '@/components/ui/AChampsCTA'
@@ -124,7 +125,7 @@ export default async function BlogPostPage({
         mainEntity: post.faqs.map((faq) => ({
           '@type': 'Question',
           name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          acceptedAnswer: { '@type': 'Answer', text: stripMarkdownLinks(faq.a) },
         })),
       }
     : null

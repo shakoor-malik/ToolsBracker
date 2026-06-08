@@ -3,11 +3,11 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'what-is-a-good-reaction-time',
-  title: 'What Is a Good Reaction Time?',
-  metaTitle: 'What Is a Good Reaction Time?',
-  metaDescription: 'Find out what counts as a good reaction time in ms, how you compare to other gamers, and test yours free on ToolsBracker.',
+  title: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
+  metaTitle: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
+  metaDescription: 'Is 200ms, 197ms, or 170ms reaction time good for gaming? Direct answers with skill-level benchmarks, age comparisons, and gaming context.',
   publishDate: '2026-05-05',
-  lastModified: '2026-05-05',
+  lastModified: '2026-06-08',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/what-is-a-good-reaction-time.webp',

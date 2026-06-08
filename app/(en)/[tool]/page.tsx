@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { TOOLS, CATEGORY_HUB_MAP } from '@/lib/constants'
 import { TOOL_CONTENT } from '@/lib/tool-content'
+import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import ToolPageClient from '@/components/tools/ToolPageClient'
@@ -100,11 +101,11 @@ export default async function ToolPage({
         '@context': 'https://schema.org',
         '@type': 'HowTo',
         name: `How to use the ${tool.name}`,
-        description: content.whatIs,
+        description: stripMarkdownLinks(content.whatIs),
         step: content.howTo.map((step, i) => ({
           '@type': 'HowToStep',
           position: i + 1,
-          text: step,
+          text: stripMarkdownLinks(step),
         })),
       }
     : null
@@ -116,7 +117,7 @@ export default async function ToolPage({
         mainEntity: content.faqs.map((faq) => ({
           '@type': 'Question',
           name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          acceptedAnswer: { '@type': 'Answer', text: stripMarkdownLinks(faq.a) },
         })),
       }
     : null

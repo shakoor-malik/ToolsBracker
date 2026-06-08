@@ -3,7 +3,7 @@ import { TOOLS, CATEGORY_HUBS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
-const TOP_TOOL_DATE = new Date('2026-05-04')
+const TOP_TOOL_DATE = new Date('2026-06-08')
 const STABLE_TOOL_DATE = new Date('2026-03-15')
 
 export default function sitemap(): MetadataRoute.Sitemap {
