@@ -101,6 +101,14 @@ When creating a new blog post, decide whether to add `showInlineTool: true` base
 
 **Adding a new tool:** Also add the tool to `TOOL_MAP` in `components/ui/BlogToolEmbed.tsx` alongside `components/ui/ActiveZone.tsx` and `components/tools/ToolPageClient.tsx`.
 
+## Content Pipeline Rules (added 2026-06-10)
+- Tool pages support pillar content: `ToolContent` has optional `sections` (heading/paragraphs/table/note), `cta`, `hideAChampsTip`. Use for thin-page rewrites (see `reading-speed` in `lib/tool-content.ts`).
+- Blog `ctaText` renders as PLAIN TEXT (markdown links stripped). The CTA card has its own tool button, so never put links or "free/no signup" wording there.
+- Before publishing any post: run a sentence-level duplicate check against all posts in `lib/blog-posts/` AND `lib/tool-content.ts`. FAQ questions must also be unique across pages (no two pages competing for one FAQ rich result).
+- Never add internal links to posts that don't exist yet; omit and note them as pending.
+- Cover images: keep original `.jpeg` + convert via `npx sharp-cli --format webp --quality 82`, commit both.
+- Refreshed tool pages: add date override to `REFRESHED_TOOL_DATES` in `app/sitemap.ts`.
+
 ## Deployment
 - Push to `main` → auto-deploys on Vercel
 - Run `npm run build` locally before pushing
