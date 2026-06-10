@@ -32,6 +32,8 @@ import averageTypingSpeed from './average-typing-speed'
 import is52WpmGood from './is-52-wpm-good'
 import fastestTypingSpeedEverRecorded from './fastest-typing-speed-ever-recorded'
 import simpleVsChoiceReactionTime from './simple-vs-choice-reaction-time'
+import howToImproveReadingSpeed from './how-to-improve-reading-speed'
+import averageReadingSpeed from './average-reading-speed'
 
 import type { BlogPost } from './types'
 
@@ -68,6 +70,8 @@ export const BLOG_POSTS: BlogPost[] = [
   is52WpmGood,
   fastestTypingSpeedEverRecorded,
   simpleVsChoiceReactionTime,
+  howToImproveReadingSpeed,
+  averageReadingSpeed,
 ]
 
 export function getBlogPost(slug: string): BlogPost | undefined {

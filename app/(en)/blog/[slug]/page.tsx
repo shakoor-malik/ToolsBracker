@@ -335,7 +335,7 @@ export default async function BlogPostPage({
 
             {/* CTA */}
             <div className="bg-gradient-to-r from-[#667eea] to-[#764ba2] rounded-2xl p-7 text-white">
-              <p className="text-lg font-semibold mb-1">{post.ctaText ?? `Ready to test your ${post.toolName.toLowerCase()}?`}</p>
+              <p className="text-lg font-semibold mb-1">{post.ctaText ? stripMarkdownLinks(post.ctaText) : `Ready to test your ${post.toolName.toLowerCase()}?`}</p>
               <p className="text-white/75 text-sm mb-5">Free, no signup, results in seconds.</p>
               <Link
                 href={post.toolLink}

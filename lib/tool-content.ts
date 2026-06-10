@@ -757,27 +757,80 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'reading-speed': {
-    pageTitle: 'Speed Reading Test | Free Reading Speed Test Online',
-    h1: 'Words Per Minute Reading Test',
-    metaDescription: 'Test reading speed online for free. Our words per minute reading test measures your WPM and comprehension so you know exactly where you stand as a reader.',
-    whatIs: 'Use this speed reading test to measure how many words per minute (WPM) you read. It times you on a standardized passage, then checks comprehension so you know your true reading pace. Average adult reading speed is 200-300 WPM, and trained speed readers reach 600+ WPM.',
+    pageTitle: 'Reading Speed Test: Find Your WPM in 60 Seconds',
+    h1: 'Reading Speed Test: Find Your WPM in 60 Seconds',
+    metaDescription: 'Take the free reading speed test online and find out how many words per minute you read. Compare your WPM to the 238 WPM adult average. No signup.',
+    whatIs: 'Take the free reading speed test and find out exactly how many words per minute you read. Most adults read between 200 and 250 WPM. The test takes under two minutes and gives you an instant score with percentile context, so you know exactly how fast you read compared to everyone else.',
     howTo: [
       'Press Start to reveal the reading passage',
-      'Read at your natural comfortable pace — do not rush',
+      'Read at your natural comfortable pace, do not rush',
       'Press Done when you finish reading',
       'Answer comprehension questions to ensure you actually processed the content',
     ],
-    goodScore: 'Average adult reading speed is 200–300 WPM. College students typically read 300–400 WPM. Speed readers train to 600–1000 WPM. Above 500 WPM with good comprehension is exceptional.',
+    sections: [
+      {
+        heading: 'What Your Reading Speed Score Means',
+        table: {
+          caption: 'Reading speed score interpretation',
+          headers: ['WPM Range', 'Level', 'Who This Is'],
+          rows: [
+            ['Below 150 WPM', 'Slow', 'Below average, may indicate reading difficulty'],
+            ['150-200 WPM', 'Below Average', 'Developing reader or non-native speaker'],
+            ['200-250 WPM', 'Average', 'Most adults (Brysbaert 2019 meta-analysis)'],
+            ['250-350 WPM', 'Above Average', 'College students and regular readers'],
+            ['350-500 WPM', 'Fast', 'Trained readers, top 10%'],
+            ['500+ WPM', 'Speed Reader', 'Skimming territory, comprehension drops'],
+          ],
+        },
+        note: 'The 238 WPM figure comes from [Brysbaert\'s 2019 meta-analysis](https://www.sciencedirect.com/science/article/abs/pii/S0749596X18300226) of 190 studies and 18,573 participants at Ghent University. It is the most comprehensive reading speed dataset ever compiled.',
+      },
+      {
+        heading: 'How the Reading Speed Test Works',
+        paragraphs: [
+          'You read a passage while the timer runs. When you finish, you answer comprehension questions to prove you actually processed the text. Your WPM is simple math: total words divided by your reading time in minutes.',
+          'The test uses passages of roughly 250 to 300 words, following the International Reading Speed Texts (IReST) methodology. Brysbaert recommends at least 1,000 words of reading for maximum accuracy, so take the test twice for a more reliable baseline.',
+          'Your score reflects silent reading speed. Reading aloud averages just 183 WPM, noticeably slower than silent reading, because your mouth becomes the bottleneck instead of your eyes.',
+        ],
+      },
+      {
+        heading: 'Average Reading Speed by Age',
+        table: {
+          caption: 'Average reading speed by age and education level',
+          headers: ['Age / Grade', 'Average WPM'],
+          rows: [
+            ['Grade 1', '53-111 WPM'],
+            ['Grade 5', '139-194 WPM'],
+            ['High School', '200-300 WPM'],
+            ['College Freshman', '280 WPM'],
+            ['Average Adult', '238 WPM (non-fiction)'],
+            ['Average Adult', '260 WPM (fiction)'],
+            ['Age 60+', 'Gradual decline begins'],
+          ],
+        },
+        note: 'Data from Brysbaert (2019), Rayner et al. (2016), and Taylor (1965).',
+      },
+      {
+        heading: 'Can You Improve Your Reading Speed?',
+        paragraphs: [
+          'Yes, but within limits. Keith Rayner\'s research at UC San Diego concluded that 200 to 400 WPM is the ceiling for reading with full comprehension. The pacer method, using a finger or pen to guide your eyes down the page, can increase speed by 20 to 40% because it cuts down regressions, the little jumps back to re-read lines you already finished. Practice daily for at least 15 minutes and retest weekly to track your progress. For the full technique breakdown, read our guide on [how to improve your reading speed](/blog/how-to-improve-reading-speed).',
+          'Reading above 500 WPM comes at a cost. Just, Masson, and Carpenter (1980) found that readers pushing 600 to 700 WPM performed as poorly on comprehension tests as people who simply skimmed. The goal is faster reading with retained understanding, not a raw WPM number to show off. To see where your result lands for your age group, compare it against the [average reading speed](/blog/average-reading-speed) benchmarks.',
+        ],
+      },
+    ],
+    goodScore: 'The average adult reads 238 WPM for non-fiction and 260 WPM for fiction. Anything between 250 and 350 WPM is above average. 350 to 500 WPM puts you in the top 10% of readers. Above 500 WPM usually means skimming, and comprehension starts to slip.',
     tips: [
-      'Reduce subvocalization (saying words in your head) — this is the single biggest limiter for most readers',
-      'Use a finger or pointer to guide your eyes — it reduces regression (re-reading) by 50%',
-      'Practice reading in word chunks (3–5 words at a time) rather than word by word',
+      'Reduce subvocalization (saying words in your head). It is the single biggest speed limiter for most readers.',
+      'Use a finger or pointer to guide your eyes. It reduces regression (re-reading) and adds 20 to 40% for most people.',
+      'Practice reading in chunks of 3 to 5 words at a time rather than word by word.',
     ],
     faqs: [
-      { q: 'What is average reading speed for adults?', a: 'The average adult reads approximately 200–300 WPM. The average college student reads around 300 WPM. Trained speed readers achieve 600–1000 WPM, though comprehension can suffer at very high speeds.' },
-      { q: 'Does faster reading mean less comprehension?', a: 'Not necessarily up to around 500 WPM. Above that, comprehension typically begins to drop. The key is building automated word recognition so decoding becomes effortless rather than conscious.' },
-      { q: 'What is the difference between speed reading and skimming?', a: 'Speed reading aims to read every word faster through reduced subvocalization and wider eye spans, while maintaining comprehension. Skimming deliberately skips content, reading only headings, first sentences, and key phrases. Speed reading preserves more detail; skimming is faster but misses nuance.' },
+      { q: 'What is a normal reading speed?', a: 'A normal silent reading speed is 238 WPM for non-fiction and 260 WPM for fiction, according to Marc Brysbaert\'s 2019 meta-analysis of 190 studies involving 18,573 participants at Ghent University.' },
+      { q: 'Is 300 WPM a good reading speed?', a: 'Yes. 300 WPM puts you above the adult average and in the range of college-educated readers. Anything between 250 and 350 WPM is considered above average, the reading equivalent of a [good WPM score](/blog/what-is-a-good-wpm) in typing. Reading speeds above 500 WPM generally indicate skimming rather than full comprehension.' },
+      { q: 'How accurate is an online reading speed test?', a: 'Reasonably accurate for a baseline. Tests under one minute can overestimate your natural pace since you may read in short bursts faster than your sustainable rate. For best accuracy, take the test twice and average your scores.' },
+      { q: 'What is a fast reading speed?', a: '350 to 500 WPM is considered fast, putting you in the top 10% of readers. Above 500 WPM is speed reading territory where comprehension typically starts to drop. Keith Rayner\'s research defines 200 to 400 WPM as the range for skilled reading with full understanding.' },
     ],
+    cta: 'Ready to find your baseline? Take the [reading speed test](/reading-speed) above. Free, no signup, instant WPM result.',
+    hideAChampsTip: true,
     relatedTools: ['typing-speed', 'math-speed-test', 'number-memory', 'verbal-memory'],
   },
 

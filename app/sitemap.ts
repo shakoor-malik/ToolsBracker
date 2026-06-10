@@ -6,6 +6,15 @@ const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-tra
 const TOP_TOOL_DATE = new Date('2026-06-08')
 const STABLE_TOOL_DATE = new Date('2026-03-15')
 
+// Tools with a recent content rewrite — overrides the dates above
+const REFRESHED_TOOL_DATES: Record<string, Date> = {
+  'reading-speed': new Date('2026-06-10'),
+}
+
+function toolLastModified(toolId: string): Date {
+  return REFRESHED_TOOL_DATES[toolId] ?? (TOP_TOOLS.has(toolId) ? TOP_TOOL_DATE : STABLE_TOOL_DATE)
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Safe calculation for the latest blog post date
   const latestBlogDate = BLOG_POSTS.length > 0
@@ -21,14 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
     url: `https://toolsbracker.com/${tool.id}`,
-    lastModified: TOP_TOOLS.has(tool.id) ? TOP_TOOL_DATE : STABLE_TOOL_DATE,
+    lastModified: toolLastModified(tool.id),
     changeFrequency: 'weekly' as const,
     priority: TOP_TOOLS.has(tool.id) ? 0.95 : 0.85,
   }))
 
   const esToolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
     url: `https://toolsbracker.com/es/${tool.id}`,
-    lastModified: TOP_TOOLS.has(tool.id) ? TOP_TOOL_DATE : STABLE_TOOL_DATE,
+    lastModified: toolLastModified(tool.id),
     changeFrequency: 'weekly' as const,
     priority: TOP_TOOLS.has(tool.id) ? 0.9 : 0.8,
   }))

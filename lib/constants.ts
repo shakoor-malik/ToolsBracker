@@ -45,7 +45,7 @@ export const TOOLS: Tool[] = [
 
   // Fun Tests
   { id: 'math-speed-test', name: 'Math Speed Test', emoji: '➕', desc: 'Arithmetic as fast as possible', category: 'fun', keywords: ['math speed test'] },
-  { id: 'reading-speed', name: 'Reading Speed Test', emoji: '📖', desc: 'Words per minute reading speed', category: 'fun', keywords: ['reading speed test'] },
+  { id: 'reading-speed', name: 'Reading Speed Test', emoji: '📖', desc: 'Words per minute reading speed', category: 'fun', keywords: ['reading speed test', 'speed reading test', 'words per minute test', 'reading speed calculator'] },
   { id: 'time-perception', name: 'Time Perception Test', emoji: '⏰', desc: 'Estimate elapsed time accurately', category: 'fun', keywords: ['time perception test'] },
   { id: 'scroll-speed', name: 'Scroll Speed Test', emoji: '📜', desc: 'How fast can you scroll?', category: 'fun', keywords: ['scroll speed test'] },
   { id: 'mouse-accuracy', name: 'Mouse Accuracy Test', emoji: '🎯', desc: 'Click shrinking circles accurately', category: 'fun', keywords: ['mouse accuracy test'] },

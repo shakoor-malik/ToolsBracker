@@ -62,6 +62,54 @@ export default function ToolContentBlock({ tool, content }: Props) {
         </ol>
       </section>
 
+      {/* Long-form pillar sections */}
+      {content.sections?.map((section, i) => (
+        <section key={i}>
+          <h2 className="font-bold text-[22px] text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+            {section.heading}
+          </h2>
+          {section.paragraphs?.map((p, j) => (
+            <p key={j} className="text-[15px] text-[#4a5568] leading-relaxed mb-3 last:mb-0">
+              {parseInlineLinks(p)}
+            </p>
+          ))}
+          {section.table && (
+            <div className="overflow-x-auto mt-4">
+              <table className="w-full text-[14px] border-collapse">
+                {section.table.caption && (
+                  <caption className="caption-top text-left text-[13px] text-[#718096] mb-2">
+                    {section.table.caption}
+                  </caption>
+                )}
+                <thead>
+                  <tr>
+                    {section.table.headers.map((h, k) => (
+                      <th key={k} className="text-left px-4 py-2.5 bg-[#f8f9ff] border border-[#e2e8f0] font-semibold text-[#1a1a2e]">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, k) => (
+                    <tr key={k}>
+                      {row.map((cell, l) => (
+                        <td key={l} className="px-4 py-2.5 border border-[#e2e8f0] text-[#4a5568]">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.note && (
+            <p className="text-[13px] text-[#718096] mt-3 leading-relaxed">{parseInlineLinks(section.note)}</p>
+          )}
+        </section>
+      ))}
+
       {/* Score guide + Tips — 2 col on desktop */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Good score */}
@@ -85,7 +133,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
               </li>
             ))}
           </ul>
-          <AChampsTipBox />
+          {!content.hideAChampsTip && <AChampsTipBox />}
         </section>
       </div>
 
@@ -107,6 +155,13 @@ export default function ToolContentBlock({ tool, content }: Props) {
           ))}
         </div>
       </section>
+
+      {/* Closing CTA */}
+      {content.cta && (
+        <section className="bg-[#f0f4ff] border border-[#667eea]/25 rounded-2xl p-6 text-center">
+          <p className="text-[15px] text-[#1a1a2e] font-medium leading-relaxed">{parseInlineLinks(content.cta)}</p>
+        </section>
+      )}
 
       {/* Internal linking — related tools */}
       {relatedToolObjects && relatedToolObjects.length > 0 && (
