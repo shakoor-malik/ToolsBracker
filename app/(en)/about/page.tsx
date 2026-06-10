@@ -138,6 +138,45 @@ export default function AboutPage() {
             </div>
           </section>
 
+          {/* Methodology */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-[#1a1a2e] mb-5" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+              How the Tools Are Built
+            </h2>
+            <p className="mb-4">
+              Every timed test on this site uses the browser&apos;s <code className="text-[13px] bg-[#f8f9ff] border border-[#e2e8f0] rounded px-1.5 py-0.5">performance.now()</code> API,
+              which provides sub-millisecond timestamps independent of system clock adjustments. Click counters listen to raw input events rather than
+              UI button states, so rapid inputs are not dropped. Audio tests generate tones through the Web Audio API at exact frequencies instead of
+              playing compressed audio files that smear the signal.
+            </p>
+            <p className="mb-4">
+              Your results are stored in your own browser&apos;s local storage so you can track personal bests between sessions. Nothing is uploaded
+              unless you explicitly choose to submit a score to a public leaderboard, and even then it&apos;s just the score, a nickname, and a country flag.
+            </p>
+            <p>
+              The benchmark figures quoted across the site (average reaction times, WPM ranges, digit span norms) come from published research and
+              widely replicated findings, and the source is named in the content wherever a specific study is referenced. When something is a community
+              estimate rather than peer-reviewed science, the text says so.
+            </p>
+          </section>
+
+          {/* Transparency */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-[#1a1a2e] mb-5" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+              How the Site Stays Free
+            </h2>
+            <p className="mb-4">
+              ToolsBracker is supported by advertising and the occasional affiliate recommendation. Ads are served through Google AdSense and are
+              kept away from the test areas so they never interfere with timing accuracy. Some pages mention training hardware through an affiliate
+              partnership; if you buy through those links we may earn a commission at no extra cost to you, and we only place them on pages where
+              the product is genuinely relevant to the skill being tested.
+            </p>
+            <p>
+              No tool on this site will ever sit behind a paywall, require an account, or hold your result hostage for an email address.
+              That&apos;s the deal, and it doesn&apos;t change.
+            </p>
+          </section>
+
           {/* Follow us */}
           <div className="mb-10 text-center">
             <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#718096] mb-3">Follow Us</p>

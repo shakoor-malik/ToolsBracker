@@ -41,6 +41,32 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Keep pressing spacebar as fast as possible',
       'Your hits per second score appears when time is up',
     ],
+    sections: [
+      {
+        heading: 'Spacebar Speed Tiers: Where Do You Land?',
+        paragraphs: [
+          'Your thumb is the strongest digit on your hand, but it is also the slowest to repeat a motion. That is why spacebar scores run lower than mouse CPS for almost everyone. Here is how the community breaks down:',
+        ],
+        table: {
+          caption: 'Spacebar presses per second by skill level',
+          headers: ['Presses / Second', 'Tier', '10-Second Total'],
+          rows: [
+            ['3-5', 'Beginner', '30-50 presses'],
+            ['5-8', 'Average', '50-80 presses'],
+            ['9-12', 'Trained', '90-120 presses'],
+            ['12+', 'Elite', '120+ presses'],
+          ],
+        },
+      },
+      {
+        heading: 'Your Keyboard Is Half the Score',
+        paragraphs: [
+          'The spacebar is the most mechanically complex key on your board. It needs stabilizer bars to keep that long keycap level, and cheap stabilizers rattle and bind, eating precious milliseconds on every press. Membrane boards add another penalty: the rubber dome under the spacebar needs a full bottom-out before it registers, then a full return before it can fire again.',
+          'A mechanical board with a linear switch resets the key partway up its travel, so your next press registers sooner. If your score feels stuck below 6 presses per second no matter how hard you grind, test on a friend\'s mechanical keyboard before blaming your thumb.',
+        ],
+      },
+    ],
+    cta: 'Think your thumb is faster than 8 presses a second? Run the test above and find out where you really land.',
     goodScore: 'A typical spacebar speed test score is 5–8 hits per second. Practiced users often reach 9–12 per second. Scores above 12 are considered excellent. On a 10-second spacebar test, landing 80+ total presses puts you in the top tier.',
     tips: [
       'Use the pad of your thumb for the most natural and fast spacebar motion',
@@ -68,6 +94,33 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The test shows milliseconds between your clicks',
       'Adjust your OS double-click speed in mouse settings if results seem off',
     ],
+    sections: [
+      {
+        heading: 'Reading Your Click Gap in Milliseconds',
+        paragraphs: [
+          'The number that matters here is the gap between your two clicks. Smaller is faster, and the tiers look like this:',
+        ],
+        table: {
+          caption: 'Double click gap benchmarks',
+          headers: ['Gap Between Clicks', 'Rating'],
+          rows: [
+            ['Under 80ms', 'Exceptional, top-tier finger control'],
+            ['80-150ms', 'Fast, competitive gamer territory'],
+            ['150-300ms', 'Average everyday user'],
+            ['300-500ms', 'Slow but still registers as a double click'],
+            ['Over 500ms', 'Reads as two separate clicks on default Windows settings'],
+          ],
+        },
+      },
+      {
+        heading: 'The Accidental Double Click Problem',
+        paragraphs: [
+          'If files keep opening when you only meant to select them, your mouse switch is probably failing. Inside every mouse button sits a tiny metal contact that physically bounces when pressed. New switches filter that bounce out with a debounce delay. As the switch ages, the bounce gets bigger than the filter, and one press starts registering as two.',
+          'Run this test a dozen times and watch the pattern. If double clicks appear when you made a single deliberate click, the switch is worn and the problem will only get worse. Some mice let you raise the debounce time in their software as a temporary patch, but a failing switch eventually needs a replacement mouse or a soldering iron.',
+        ],
+      },
+    ],
+    cta: 'Suspect a worn switch or just want your fastest gap? The test above gives you the answer in milliseconds.',
     goodScore: 'A fast double-click registers in under 150ms between the two clicks. The Windows default double-click threshold is 500ms. Competitive mouse users can double-click in 80–120ms consistently. If your double-click test shows gaps above 500ms, you may need to adjust your system\'s double-click sensitivity.',
     tips: [
       'Lower your OS double-click speed threshold to require faster clicks in normal use',
@@ -92,6 +145,32 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Keep right-clicking as fast as you can',
       'Your right-click CPS appears when time runs out',
     ],
+    sections: [
+      {
+        heading: 'Right Click CPS: Realistic Expectations',
+        paragraphs: [
+          'Do not compare your right-click number to your left-click number and feel bad. Almost nobody matches the two. The benchmarks below reflect that reality:',
+        ],
+        table: {
+          caption: 'Right-click clicks per second by experience level',
+          headers: ['Right-Click CPS', 'Level'],
+          rows: [
+            ['3-4', 'Below average, untrained ring finger'],
+            ['4-6', 'Average for most players'],
+            ['7-9', 'Trained, regular practice'],
+            ['10+', 'Exceptional, rare without technique tricks'],
+          ],
+        },
+      },
+      {
+        heading: 'Where Fast Right Clicking Actually Pays Off',
+        paragraphs: [
+          'Minecraft bridging is the big one. Techniques like speed bridging and godbridging are gated almost entirely by how fast you can place blocks, and block placement lives on the right button. A player stuck at 4 right-click CPS physically cannot godbridge, no matter how good their timing is, because the technique demands placements faster than that.',
+          'Outside Minecraft, think of every game where you spam an ability or repeatedly aim-toggle. Building up your ring finger from 4 to 7 CPS is one of the few hand-speed gains that comes quickly, because the finger starts so undertrained that even a week of short daily bursts shows on the counter.',
+        ],
+      },
+    ],
+    cta: 'Your ring finger is probably better than you think. Run the right click test above and check it against the table.',
     goodScore: 'Most people achieve 4–6 right-click CPS since the ring finger is weaker than the index finger. Trained users can reach 7–9 right-click CPS.',
     tips: [
       'Strengthen your ring finger with daily tapping exercises on a hard surface',
@@ -115,6 +194,32 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Allow the vibration to drive the clicking motion',
       'Click start and maintain the tension for the full test duration',
     ],
+    sections: [
+      {
+        heading: 'Jitter Click Progression: Week One to Mastery',
+        paragraphs: [
+          'Jitter clicking has the steepest learning curve of the three speed techniques, and the progression is predictable. Use this table to track where you are:',
+        ],
+        table: {
+          caption: 'Jitter clicking CPS progression',
+          headers: ['CPS Range', 'Stage', 'Typical Timeline'],
+          rows: [
+            ['8-10', 'First attempts, vibration not yet consistent', 'Day 1'],
+            ['10-14', 'Technique forming, short bursts only', 'Week 1-2'],
+            ['14-18', 'Sustained vibration across full 10 seconds', 'Month 1-2'],
+            ['18-20+', 'Elite, requires refined tension control', 'Months of practice'],
+          ],
+        },
+      },
+      {
+        heading: 'Grip and Posture Make or Break the Technique',
+        paragraphs: [
+          'The vibration has to come from your forearm, travel through a locked wrist, and exit through a stiff finger resting on the button. Any loose joint in that chain absorbs the shake before it reaches the mouse. Most failed jitter attempts trace back to a bent, relaxed wrist.',
+          'Claw grip suits the technique better than palm grip because your fingertip contacts the button at a steeper angle, transferring vibration more directly. Plant your forearm on the desk edge, raise your palm slightly off the mouse back, and let only your fingertip and thumb-side grip touch the shell. If your whole mouse shakes across the pad, you are pressing down too hard.',
+        ],
+      },
+    ],
+    cta: 'Got the vibration going? Test it for real above and see which stage of the progression you have reached.',
     goodScore: 'Beginner jitter clickers typically achieve 10–14 CPS in this test. With practice, 14–20 CPS is achievable. Anything above 18 CPS sustained in a 10-second jitter click test is considered excellent. Most users who are new to the technique start around 8–10 CPS before improving.',
     tips: [
       'Do NOT jitter click for more than 30 seconds at a time — it can cause wrist strain',
@@ -124,7 +229,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
     faqs: [
       { q: 'Is jitter clicking bad for your health?', a: 'Extended jitter clicking can strain tendons and cause conditions like carpal tunnel syndrome. Limit sessions to under 30 seconds and take regular breaks. Do not jitter click if you feel pain.' },
-      { q: 'Is jitter clicking allowed in Minecraft servers?', a: 'Most vanilla Minecraft servers allow jitter clicking since it is a physical technique. However, some servers have CPS caps (usually 20 CPS) and auto-ban above that threshold.' },
+      { q: 'Will Minecraft servers ban you for jitter clicking?', a: 'Usually not, since it is a physical technique rather than software assistance. The caveat is CPS caps: many servers auto-flag anything above roughly 20 CPS, so elite jitter clickers can occasionally trip anti-cheat thresholds meant for auto-clickers.' },
       { q: 'What CPS can you reach with jitter clicking?', a: 'Experienced jitter clickers consistently reach 14–20 CPS. Some claim higher numbers but sustaining above 20 CPS with jitter technique is very difficult without auto-clicker assistance.' },
       { q: 'Jitter clicking vs butterfly clicking — which gives higher CPS?', a: 'Butterfly clicking (two fingers alternating) often edges out jitter clicking in raw CPS, reaching 15–25 CPS vs jitter\'s 12–20 CPS. However, jitter clicking feels more natural to some players and stresses the mouse less.' },
     ],
@@ -140,6 +245,30 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The friction should trigger multiple click registrations',
       'Practice the angle and pressure — too light registers nothing, too hard stalls the button',
     ],
+    sections: [
+      {
+        heading: 'Why Some Mice Refuse to Drag Click',
+        paragraphs: [
+          'Two things decide whether your mouse can drag click at all. The first is the button surface: a glossy or rubberized coating kills the friction the technique depends on, while a matte, slightly grippy shell lets your fingertip skip across it and hammer the switch. The second is firmware debounce. Manufacturers program a delay that ignores rapid repeat signals to prevent accidental double clicks, and an aggressive debounce filter swallows most of the clicks a drag generates.',
+          'This is why the same drag motion can produce 40 CPS on one mouse and 3 CPS on another. Players often add grip tape to the button to increase friction, which is the most common and cheapest compatibility mod.',
+        ],
+      },
+      {
+        heading: 'Drag Click Numbers in Context',
+        table: {
+          caption: 'Drag clicking CPS interpretation',
+          headers: ['CPS From One Drag', 'What It Means'],
+          rows: [
+            ['Under 10', 'Mouse likely not compatible, or motion too slow'],
+            ['15-25', 'Technique landing, beginner range'],
+            ['25-35', 'Solid drag click on a compatible mouse'],
+            ['35-50+', 'Advanced, near the practical ceiling'],
+          ],
+        },
+        note: 'Remember that most multiplayer servers flag sustained CPS above 20-25 as suspicious. Treat big drag numbers as a hardware benchmark, not something to take into ranked play.',
+      },
+    ],
+    cta: 'Wondering if your mouse is one of the compatible ones? A single drag on the test above settles it instantly.',
     goodScore: 'Successful drag clicks can achieve 25–50+ CPS in a single motion. Most beginners generate 15–25 CPS. The technique depends heavily on mouse model compatibility.',
     tips: [
       'Dry or slightly textured fingertips work best — sweaty fingers reduce friction',
@@ -164,6 +293,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click as fast as possible when you see the color change',
       'Your reaction time in milliseconds is displayed — take multiple attempts for an average',
     ],
+    sections: [
+      {
+        heading: 'Your Number Includes Your Hardware',
+        paragraphs: [
+          'Part of every reaction score is not you at all. The green signal has to travel from the test code to your screen, and your click has to travel from the mouse back to the browser. A 60Hz monitor refreshes every 16.7ms, so the color change can sit in the display pipeline for most of a frame before you ever see it. A budget mouse polling at 125Hz reports your click up to 8ms late on top of that.',
+          'Swap to a 240Hz monitor and a 1000Hz mouse and the same brain produces a score 15 to 20ms better. So compare your results against your own previous runs on the same setup. Cross-setup comparisons mix biology with hardware and tell you very little. For a full breakdown of how scores spread across the population, see our [reaction time statistics](/blog/reaction-time-statistics).',
+        ],
+      },
+      {
+        heading: 'The Five-Attempt Rule',
+        paragraphs: [
+          'A single attempt is nearly meaningless. Reaction time naturally swings 30 to 50ms between consecutive tries because attention drifts, and one lucky anticipation can fake an elite score. Take five attempts minimum and watch the average, not the best run.',
+          'Your spread matters too. If your five attempts land within 20ms of each other, your attention is locked in. A spread of 60ms or more usually means you are tired, distracted, or guessing instead of reacting. Pro players are not just fast, they are consistent, and consistency is the part you can actually train day to day. Curious how your average stacks up by age bracket? Check [average reaction time by age](/blog/average-reaction-time-by-age).',
+        ],
+      },
+    ],
+    cta: 'Five attempts, look at the average. The test above keeps score for you.',
     goodScore: 'The average human visual reaction time is 200–250ms. Casual gamers typically average 180–220ms. Competitive FPS players often achieve 150–180ms. Elite pro gamers can reach 120–150ms. Under 120ms is extraordinarily fast and rare in a fair reaction test.',
     tips: [
       'Do not try to anticipate the stimulus — clicking too early adds a penalty and skews your average',
@@ -224,6 +370,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Moles appear faster as your score increases',
       'Your final score is the number of moles successfully whacked',
     ],
+    sections: [
+      {
+        heading: 'From Carnival Cabinet to Brain Trainer',
+        paragraphs: [
+          'The original Whac-A-Mole was a physical arcade machine built in the mid-1970s, with motorized moles and a foam mallet. The reason the format survived fifty years is that it accidentally became a near-perfect cognitive task: unpredictable spatial targets under time pressure, exactly the structure researchers use to study divided attention.',
+          'The browser version trades the mallet for a cursor, which actually makes it harder. A mallet swing is one gross motor action. Precise cursor movement to a small on-screen target demands fine motor control on top of the raw reaction, which is why your first rounds feel clumsier than the arcade ever did.',
+          'The game even donated an idiom to the language: "playing whack-a-mole" now describes any problem that pops up somewhere new every time you knock it down. Fifty years on, the format still earns its keep as both a saying and a genuinely useful reflex drill.',
+        ],
+      },
+      {
+        heading: 'Score Bands and What Limits You',
+        table: {
+          caption: 'Whack-a-Mole performance bands',
+          headers: ['Moles Hit', 'Band', 'Usual Bottleneck'],
+          rows: [
+            ['Under 15', 'Warming up', 'Reacting to each mole individually'],
+            ['15-25', 'Beginner', 'Cursor travel time across the board'],
+            ['25-45', 'Experienced', 'Recovery speed after each click'],
+            ['45+', 'Elite', 'Sustained attention as spawn rate climbs'],
+          ],
+        },
+        note: 'If your misses cluster on the edges of the board, you are staring at the center instead of letting peripheral vision do the spotting.',
+      },
+    ],
+    cta: 'One round takes under a minute. See which band you fall into before the moles speed up on you.',
     goodScore: 'Beginners typically score 15–25 moles per round. Experienced players reach 30–45. Scores above 50 represent sharp reaction time and good cursor tracking.',
     tips: [
       'Keep your cursor near the center of the play area to minimise travel distance to any mole',
@@ -250,6 +421,34 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Your total actions and APM are counted in real time',
       'View your final APM score when the timer ends',
     ],
+    sections: [
+      {
+        heading: 'Good APM Looks Different in Every Game',
+        paragraphs: [
+          'There is no single good APM number because each genre demands a different input rhythm. A StarCraft II pro juggling three bases needs constant camera jumps and unit commands, while a League of Legends player channels fewer inputs into tighter timing windows:',
+        ],
+        table: {
+          caption: 'Commonly cited APM ranges by game and level',
+          headers: ['Game / Level', 'Typical APM'],
+          rows: [
+            ['StarCraft II, casual', '50-100'],
+            ['StarCraft II, ranked grinder', '150-250'],
+            ['StarCraft II, professional', '350-500+'],
+            ['League of Legends, average player', '100-200'],
+            ['League of Legends, pro mid/ADC', '250-400'],
+            ['FPS games (CS2, Valorant)', '50-150, precision beats volume'],
+          ],
+        },
+      },
+      {
+        heading: 'Raw APM vs Effective APM',
+        paragraphs: [
+          'Watch any StarCraft pro replay and you will notice a chunk of their actions are repeated box-selects and rapid-fire camera cycling. Trackers separate this into raw APM and EAPM (effective actions per minute), which only counts inputs that change the game state. Pros often show an EAPM around half to two-thirds of their raw number.',
+          'For your own training, that distinction is the whole point. Spamming a hotkey to inflate this counter teaches your hands rhythm and keyboard familiarity, which has some value. But the skill that wins games is making each action a decision. Benchmark your raw speed here, then grind effectiveness in-game.',
+        ],
+      },
+    ],
+    cta: 'Sixty seconds of full-speed inputs tells you your raw ceiling. Hit start above and burst it out.',
     goodScore: 'Casual RTS players typically average 50–100 APM. Intermediate players reach 150–250 APM. High-level players sustain 300+ APM. Professional StarCraft players often exceed 400–500 APM during complex micro-management.',
     tips: [
       'Practice common key sequences until they become automatic — "muscle memory" APM costs no thinking time',
@@ -276,6 +475,34 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The timer starts on your first keystroke',
       'Your WPM and accuracy are shown when you finish the passage',
     ],
+    sections: [
+      {
+        heading: 'WPM Requirements in the Real World',
+        paragraphs: [
+          'Typing speed stops being abstract the moment a job listing asks for a number. These are the ranges employers and industries commonly expect:',
+        ],
+        table: {
+          caption: 'Typical WPM expectations by role',
+          headers: ['Role', 'Expected WPM'],
+          rows: [
+            ['General office / admin', '45-60'],
+            ['Data entry', '60-80'],
+            ['Transcriptionist', '80-100'],
+            ['Medical / legal transcription', '90-110 with high accuracy'],
+            ['Court reporter (stenotype)', '200+ on a chorded machine'],
+          ],
+        },
+        note: 'Wondering whether your own score clears the bar? Our guide to [what counts as a good WPM](/blog/what-is-a-good-wpm) breaks down every range.',
+      },
+      {
+        heading: 'The Error Tax Nobody Calculates',
+        paragraphs: [
+          'Every typo costs you twice: once for the wrong keystroke and again for the backspace and retype. A typist running at 80 WPM with 92% accuracy spends so much time correcting that their effective output drops near a clean 65 WPM typist. That is the error tax, and it is why chasing raw speed before accuracy is a trap.',
+          'Train at the speed where you hold 97% accuracy or better, even if it feels slow. As the correct patterns become automatic, speed rises on its own without the tax. You can compare your trajectory against the population in [average typing speed by age](/blog/average-typing-speed-by-age).',
+        ],
+      },
+    ],
+    cta: 'One passage, two numbers: your WPM and your accuracy. The second one decides how fast the first one grows.',
     goodScore: 'The average office typist achieves 40–60 WPM in this typing speed test. Touch typists usually reach 70–90 WPM. Professional typists and programmers often exceed 100 WPM. World-record typists exceed 200 WPM. For job applications requiring a typing test, 55+ WPM with 95%+ accuracy is typically competitive.',
     tips: [
       'Learn touch typing — keeping your eyes on the screen instead of the keyboard is the single biggest WPM improvement',
@@ -304,6 +531,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Keys that register correctly will highlight on the virtual keyboard',
       'Any key that does not highlight may be faulty',
     ],
+    sections: [
+      {
+        heading: 'The Four Faults This Tester Catches',
+        paragraphs: [
+          'A dead key is only the most obvious failure. Run through your whole board and you can catch four distinct problems. A key that never highlights points to a broken switch, severed trace, or debris blocking the contact. A key that highlights twice from one press has switch chatter, a worn contact that bounces, and it will sprinkle doubled letters through everything you type.',
+          'A key that highlights only when pressed hard is a dome or spring losing tension, the early warning before total failure. And several keys failing together in a row or column usually means liquid damage to the internal matrix rather than individual switch faults, because those keys share a circuit path.',
+        ],
+      },
+      {
+        heading: 'How Long Should a Keyboard Last?',
+        paragraphs: [
+          'Mechanical switches carry ratings of 50 to 100 million keypresses per switch, which translates to many years of heavy daily typing. Membrane boards have no per-switch rating and typically wear out as a whole when the rubber dome sheet fatigues, often within 2 to 5 years of heavy use, with frequently hit keys like E, A, and the spacebar going first.',
+          'A used keyboard is worth testing before money changes hands. Thirty seconds on this tester reveals problems a visual inspection never will, and a board that passes every key with consistent feel has plenty of life left regardless of its age.',
+        ],
+      },
+    ],
+    cta: 'Spilled something? Bought second-hand? Tap through every key above and know for sure in under a minute.',
     goodScore: 'Every key on your keyboard should register. If any key does not highlight, it may have a hardware fault, debris under the keycap, or a driver issue.',
     tips: [
       'If a key fails, try removing the keycap and cleaning underneath with compressed air',
@@ -327,6 +571,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Press the indicated key as fast as possible when you see the signal',
       'Your keyboard reaction time is displayed in milliseconds',
     ],
+    sections: [
+      {
+        heading: 'Key Reaction Benchmarks',
+        table: {
+          caption: 'Keyboard reaction time tiers in milliseconds',
+          headers: ['Reaction Time', 'Tier'],
+          rows: [
+            ['Under 160ms', 'Exceptional, rhythm game veteran territory'],
+            ['160-180ms', 'Excellent'],
+            ['180-220ms', 'Good, competitive gaming ready'],
+            ['220-270ms', 'Average'],
+            ['Over 270ms', 'Below average, test again when rested'],
+          ],
+        },
+        note: 'Expect your keyboard number to run 10-30ms behind your mouse reaction score. That gap is finger travel, not a slower brain.',
+      },
+      {
+        heading: 'The Games Where This Number Decides Rounds',
+        paragraphs: [
+          'Counter-strafing in CS2 is a pure key reaction skill: the instant you decide to shoot, you tap the opposite movement key to stop your model dead. The few milliseconds between decision and keypress are the difference between a laser-accurate first bullet and a sprayed miss.',
+          'Rhythm games push it even harder. An osu!mania or beatmap player is effectively running hundreds of key reaction trials per song, and top players develop keypress timing tight enough that their variance, not their average, becomes the limiting factor. If you main either genre, this test is a direct measure of your core mechanic.',
+        ],
+      },
+    ],
+    cta: 'Finger on the key, eyes on the screen. Find your keypress speed above and see how it compares to your mouse hand.',
     goodScore: 'Keyboard reaction time averages 200–270ms. Because pressing a key involves more travel than clicking, it is typically slightly slower than mouse reaction time. Under 180ms is excellent.',
     tips: [
       'Position your finger directly over the target key before the test starts',
@@ -352,6 +621,33 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'When the sequence disappears, type it from memory',
       'Each correct answer increases the length by one digit — the test ends when you make a mistake',
     ],
+    sections: [
+      {
+        heading: 'Digit Span Across the Lifespan',
+        paragraphs: [
+          'Digit span is not fixed. It grows through childhood as the brain\'s rehearsal loop matures, plateaus in early adulthood, and drifts down slowly with age:',
+        ],
+        table: {
+          caption: 'Typical forward digit span by age group',
+          headers: ['Age Group', 'Typical Span'],
+          rows: [
+            ['Age 4-5', '3-4 digits'],
+            ['Age 8-9', '5-6 digits'],
+            ['Teens', '6-7 digits'],
+            ['Adults 20-50', '7 digits, plus or minus 2'],
+            ['Age 65+', '6 digits on average'],
+          ],
+        },
+      },
+      {
+        heading: 'The Student Who Hit 80 Digits',
+        paragraphs: [
+          'The most famous digit span experiment ran at Carnegie Mellon, where researchers Chase and Ericsson paid an ordinary student, a distance runner known as SF, to practice digit recall for an hour at a time over two years. He started at a normal 7 digits. By the end he could recall sequences of around 80.',
+          'His trick was encoding digit groups as running times: 3492 became "3 minutes 49.2 seconds, near world-record mile pace." The finding matters because his basic memory never changed. Tested on letters instead of digits, he dropped right back to normal. Capacity is fixed, but encoding is trainable without limit, which is exactly why chunking works on this test.',
+        ],
+      },
+    ],
+    cta: 'Most people tap out at 7 digits. Start the sequence above and find out if you carry more.',
     goodScore: 'The average adult can recall 7 digits (±2), known as Miller\'s Law. Scores of 9–11 are above average. Memory athletes can recall 15+ digits using advanced encoding techniques.',
     tips: [
       'Group digits into chunks of 3–4 (e.g., "4 7 2 | 9 1 6") — chunking dramatically increases capacity',
@@ -378,6 +674,30 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Each correct round adds one more step to the sequence',
       'The test ends when you click a wrong square or the wrong order',
     ],
+    sections: [
+      {
+        heading: 'The Visuospatial Sketchpad at Work',
+        paragraphs: [
+          'In Baddeley\'s working memory model, the system you are exercising here is called the visuospatial sketchpad: the brain\'s temporary canvas for holding where things are and in what order. It operates separately from the phonological loop that handles numbers and words, which is why someone can be brilliant at digit recall and mediocre at this test, or the reverse.',
+          'That separation is also your biggest exploit. When you label positions out loud ("top-left, center, bottom-right"), you recruit the verbal loop as a second storage system running alongside the visual one. Two systems holding the same sequence beat one every time.',
+        ],
+      },
+      {
+        heading: 'How Many Steps Is Impressive?',
+        table: {
+          caption: 'Sequence memory step benchmarks',
+          headers: ['Steps Reached', 'Rating'],
+          rows: [
+            ['5-7', 'Beginner range, normal first session'],
+            ['8-10', 'Average adult ceiling'],
+            ['11-13', 'Strong visuospatial memory'],
+            ['14+', 'Exceptional, usually involves strategy'],
+          ],
+        },
+        note: 'Scores jump noticeably between your first and fifth session as you settle on a grouping strategy, so do not judge yourself on round one.',
+      },
+    ],
+    cta: 'The board is about to flash. Watch closely above and see how deep your sequence runs.',
     goodScore: 'Beginners typically reach sequences of 5–7 steps. The average person can reliably reproduce 8–10 steps. Above 12 steps is excellent visual-sequential memory.',
     tips: [
       'Say each square\'s position aloud or in your head as it lights up — verbal encoding reinforces visual memory',
@@ -404,6 +724,30 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click "New" if you have not seen this word yet in this session',
       'An incorrect answer ends the test',
     ],
+    sections: [
+      {
+        heading: 'Recognition Is Easier Than Recall, and That Is the Point',
+        paragraphs: [
+          'If this test asked you to list every word you had seen, most people would manage a dozen at best. Asking "have you seen this one?" is a far easier question, because recognition only requires a familiarity signal while free recall requires reconstructing the item from nothing. Memory researchers treat these as separate retrieval processes, and recognition survives fatigue, stress, and aging far better.',
+          'The errors you make here are informative too. Saying "seen" to a brand-new word is a false alarm, and it usually happens when the new word closely resembles an earlier one. Your brain stored the gist but not the exact letters, which is exactly how eyewitness memory errors work in the real world.',
+          'Word rarity plays a part as well. Unusual words tend to be easier to confirm as seen because their first appearance felt distinctive, while common words blur together with the thousands of times you have met them outside this test. If you fail on a word like "house" rather than "quartz," that is the reason.',
+        ],
+      },
+      {
+        heading: 'Word Streak Benchmarks',
+        table: {
+          caption: 'Verbal memory streak ratings',
+          headers: ['Correct Streak', 'Rating'],
+          rows: [
+            ['Under 15', 'Below average, often an attention lapse'],
+            ['20-30', 'Average adult performance'],
+            ['30-40', 'Strong recognition memory'],
+            ['40+', 'Excellent, top-tier verbal memory'],
+          ],
+        },
+      },
+    ],
+    cta: 'Seen or new? It sounds trivial until word forty. Start the streak above.',
     goodScore: 'The average person correctly classifies around 20–30 words before making a mistake. Above 40 correct responses is excellent verbal memory.',
     tips: [
       'Create a brief visual image or sentence for each new word as it appears — this strengthens encoding',
@@ -430,6 +774,29 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'When the numbers are replaced with white squares, click them in order from 1 upward',
       'Each correct round increases the number count',
     ],
+    sections: [
+      {
+        heading: 'The Cognitive Trade-Off Hypothesis',
+        paragraphs: [
+          'Why would a chimpanzee beat university students at a memory game? Tetsuro Matsuzawa, who led the Ayumu research, proposed the cognitive trade-off hypothesis: our common ancestor likely had this rapid photographic snapshot ability, and humans traded most of it away as our brains repurposed that real estate for language.',
+          'Chimps in the wild benefit from instantly memorizing a visual scene, like ripe fruit positions across a canopy or the layout of rivals in a clearing. Humans gained symbols, grammar, and abstraction instead. So when you lose to a chimp on this test, you are not dumber than a chimp. You are running different software on the same original hardware. For the full human numbers, see the [chimp test average score](/blog/chimp-test-average-score) breakdown.',
+        ],
+      },
+      {
+        heading: 'Human Performance Bands',
+        table: {
+          caption: 'Chimp test numbers reached by humans',
+          headers: ['Numbers Reached', 'Band'],
+          rows: [
+            ['4-5', 'Typical first-session result'],
+            ['6-7', 'Above average spatial encoding'],
+            ['8', 'Strong, usually strategy-assisted'],
+            ['9+', 'Exceptional, Ayumu territory'],
+          ],
+        },
+      },
+    ],
+    cta: 'Ayumu does this in a fifth of a second. Take your time above and see how many numbers you can hold.',
     goodScore: 'Most humans correctly manage 4–6 numbers before errors appear. Reaching 8+ numbers consistently is remarkable. Ayumu reliably recalled all 9 numbers at 200ms display time.',
     tips: [
       'Scan the grid in a Z-pattern to build a spatial map of number positions',
@@ -458,6 +825,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The test tallies your response speeds and accuracy',
       'Your estimated mental age is displayed at the end',
     ],
+    sections: [
+      {
+        heading: 'Where the Idea of Mental Age Comes From',
+        paragraphs: [
+          'Mental age started as a serious scientific tool. In 1905, Alfred Binet and Theodore Simon built the first practical intelligence test for French schools, scoring children by which age group their answers matched. A few years later William Stern divided mental age by actual age to create the intelligence quotient, the original meaning of IQ.',
+          'Modern psychology retired the ratio because it breaks down for adults: cognition does not climb a single ladder year after year. What survives is the comparison idea, and that is what this test plays with. It matches your speed and accuracy against typical performance curves and tells you which age bracket you resemble today.',
+        ],
+      },
+      {
+        heading: 'Different Abilities Peak at Different Ages',
+        paragraphs: [
+          'A large-scale study by Joshua Hartshorne and Laura Germine, testing tens of thousands of people online, found there is no single age where the brain peaks. Raw processing speed crests in the late teens and early twenties. Working memory peaks around the mid-twenties to thirties. Vocabulary and accumulated knowledge keep climbing into the sixties and beyond.',
+          'That is the honest reason your result swings between sessions and differs from your birth certificate. A fast-twitch result on reaction-heavy tasks pulls your estimate younger, while deliberate, careful answering pulls it older. Both are real parts of your cognition, sampled on different days.',
+        ],
+      },
+    ],
+    cta: 'Two minutes of quick tasks, one age estimate. Take the test above, then retest tomorrow morning and compare.',
     goodScore: 'A mental age estimate close to your actual age indicates typical cognitive function. There is no "bad" score — variation reflects diverse cognitive strengths across different domains.',
     tips: [
       'Take the test when well-rested for a baseline reading',
@@ -487,6 +871,33 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'If you cannot see a number, select "I cannot see a number"',
       'Your result indicates normal color vision or a possible color vision deficiency',
     ],
+    sections: [
+      {
+        heading: 'Not All Color Blindness Is the Same',
+        paragraphs: [
+          'Color vision deficiency comes in distinct types, depending on which of the eye\'s three cone cell types is altered or missing:',
+        ],
+        table: {
+          caption: 'Types of color vision deficiency',
+          headers: ['Type', 'What It Affects', 'How Common'],
+          rows: [
+            ['Deuteranomaly', 'Green perception shifted', 'Most common, about 5% of men'],
+            ['Protanomaly / Protanopia', 'Red perception weak or absent', 'About 1-2% of men'],
+            ['Deuteranopia', 'Green cones absent', 'About 1% of men'],
+            ['Tritanopia', 'Blue-yellow confusion', 'Rare, under 0.01%'],
+            ['Monochromacy', 'No color at all', 'Extremely rare'],
+          ],
+        },
+        note: 'For deeper dives, see our guides to the [red-green color blind test](/blog/red-green-color-blind-test) and [color blind testing for kids](/blog/color-blind-test-for-kids).',
+      },
+      {
+        heading: 'When a Screening Result Actually Matters',
+        paragraphs: [
+          'Plenty of people discover a mild deficiency here and shrug, because daily life adapts easily. But some careers screen for color vision formally: commercial pilots, electricians working with color-coded wiring, train operators, and certain military roles all have requirements. If you are heading toward one of those fields and missed plates on this test, get a clinical exam early so you know your options. Our article on [color blind tests for military and pilots](/blog/color-blind-test-military-pilots) covers exactly what each path requires.',
+        ],
+      },
+    ],
+    cta: 'Eight percent of men go years without knowing. Check the plates above, it takes two minutes.',
     goodScore: 'Correctly identifying all plates indicates normal color vision. Missing several red-green plates suggests red-green color deficiency. This test is a screening tool — see an optometrist for clinical diagnosis.',
     tips: [
       'Take the test in good natural or neutral white lighting — colored light sources skew the results',
@@ -514,6 +925,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Submit when you are satisfied with your arrangement',
       'A lower error score means better hue discrimination',
     ],
+    sections: [
+      {
+        heading: 'Three Cones, Millions of Colors',
+        paragraphs: [
+          'Everything you see in color comes from just three cone cell types in your retina, tuned roughly to long, medium, and short wavelengths. Your brain reads the ratio between their signals: a certain mix fires "teal," a slightly different mix fires "cyan." Hue discrimination is how reliably you can tell two nearly identical ratios apart.',
+          'This varies person to person far more than people expect, even among those with completely normal color vision. Genetics sets each cone\'s exact tuning, and small shifts in one cone\'s sensitivity compress whole regions of the color wheel. A high error score concentrated in one color zone often maps directly to which cone is shifted.',
+        ],
+      },
+      {
+        heading: 'Check Your Screen Before You Blame Your Eyes',
+        paragraphs: [
+          'On this test, your monitor is part of the experiment. A display running a night-mode filter warms every tile toward orange and wrecks blue-region discrimination. Aggressive brightness lowering crushes the subtle steps between adjacent tiles. Cheap panels with narrow color gamuts physically cannot show some of the differences the test asks about.',
+          'Before judging your result, switch off blue light filters, set brightness to a comfortable mid-high level, and avoid direct sunlight glare on the screen. If you score poorly, retest on another device. A real discrimination issue follows you across screens; a display issue stays on one.',
+        ],
+      },
+    ],
+    cta: 'Designers brag about sub-20 scores. Sort the tiles above and see what your cones can really separate.',
     goodScore: 'A perfect score (0 errors) is exceptional. Scores under 20 indicate excellent color discrimination. The average person scores 50–100. Scores above 200 suggest notable difficulty with fine hue distinctions.',
     tips: [
       'Take the test in daylight or daylight-balanced lighting — warm-toned lights distort color perception',
@@ -538,6 +966,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The test gradually moves targets further from center to find your limit',
       'Your peripheral vision angle is displayed at the end',
     ],
+    sections: [
+      {
+        heading: 'Why Your Edges See Motion Before Detail',
+        paragraphs: [
+          'The retina is not uniform. Its center is packed with cone cells that resolve fine detail and color, while the edges are dominated by rod cells, which are poor at detail but exquisitely sensitive to motion and light changes. That is why you notice something move at the corner of your eye long before you can tell what it is.',
+          'This division of labor is evolutionary: the periphery works as an early-warning radar that yanks your high-resolution center toward anything that moves. This test measures how far out that radar reliably triggers while your eyes hold still, which is harder than it sounds because your eyes desperately want to jump toward every flash.',
+        ],
+      },
+      {
+        heading: 'The Field That Keeps You Safe at 60 mph',
+        paragraphs: [
+          'Driving is the everyday skill that leans hardest on peripheral vision. A pedestrian stepping off a curb, a car drifting into your lane, a brake light two lanes over: all of these enter through your side vision first, while your central gaze stays on the road ahead. Licensing authorities in many countries set minimum horizontal field requirements for exactly this reason.',
+          'Sports run on the same channel. Point guards thread passes to teammates they never look at, and winger-position footballers track defenders at the edge of the frame. If your result here is narrower than expected, retest in a distraction-free room first, and see an eye doctor if it stays narrow, since gradual field loss is something you rarely notice from the inside.',
+        ],
+      },
+    ],
+    cta: 'Eyes locked on the center dot. Find out how wide your early-warning radar reaches.',
     goodScore: 'Normal human peripheral vision spans about 100–110 degrees per eye (approximately 200 degrees total). Narrowing below 90 degrees may indicate tunnel vision. Athletes often train to use their full peripheral field.',
     tips: [
       'Do not move your eyes — that defeats the test. True peripheral detection requires steady central fixation',
@@ -564,6 +1009,35 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click "I can hear this" when a tone is audible, "I cannot hear this" when it is not',
       'Your estimated hearing age appears based on the highest frequency you detect',
     ],
+    sections: [
+      {
+        heading: 'The Frequency Ladder by Decade',
+        paragraphs: [
+          'High-frequency hearing loss follows a predictable staircase. The tiny hair cells that detect treble sit at the entrance of the cochlea where every sound wave hits them first, so they wear out before anything else:',
+        ],
+        table: {
+          caption: 'Typical upper hearing limit by age',
+          headers: ['Age', 'Typical Upper Limit'],
+          rows: [
+            ['Under 18', '17,000-19,000+ Hz'],
+            ['20s', '16,000-18,000 Hz'],
+            ['30s', '15,000-17,000 Hz'],
+            ['40s', '14,000-16,000 Hz'],
+            ['50s', '12,000-14,000 Hz'],
+            ['60+', 'Often below 12,000 Hz'],
+          ],
+        },
+        note: 'Full breakdowns live in our guides to [normal hearing range by age](/blog/normal-hearing-range-by-age) and [hearing frequency by age](/blog/hearing-frequency-by-age).',
+      },
+      {
+        heading: 'The Mosquito Tone Story',
+        paragraphs: [
+          'The age gap in hearing became famous through the "mosquito tone," a 17.4 kHz sound originally deployed outside UK shops to disperse loitering teenagers, since adults could not hear it at all. Teenagers flipped the idea and turned the same frequency into ringtones that teachers in their 30s and 40s could not detect in class.',
+          'That story is this test in real life. If you can still catch tones above 16 kHz as an adult, your high-frequency hair cells are in great shape. Protect them: they do not grow back, and loud headphone sessions are the most common way younger people burn through them early.',
+        ],
+      },
+    ],
+    cta: 'Headphones on, volume moderate, room quiet. Find the exact frequency where your hearing stops.',
     goodScore: 'Children can hear up to 20,000 Hz. By age 25, most people lose 18,000+ Hz. By 40, 16,000 Hz is often the upper limit. Still hearing tones above 16,000 Hz as an adult indicates excellent hearing preservation.',
     tips: [
       'Always use headphones — earbuds or over-ear headphones both work better than speakers for this test',
@@ -589,6 +1063,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Compare left and right channel volume and clarity',
       'Note any hiss, distortion, or imbalance in specific frequency ranges',
     ],
+    sections: [
+      {
+        heading: 'What Each Signal Is Designed to Expose',
+        paragraphs: [
+          'Each part of this test isolates one failure mode. The left-right check catches the single most common headphone fault: one channel quieter than the other, which usually traces to a frayed cable rather than a dead driver. The frequency sweep walks from deep bass to high treble, and any point where the sound rattles, buzzes, or drops out entirely marks a physical problem at that frequency.',
+          'The stereo image check is the subtle one. Sounds should sit at precise points between your ears, not vaguely "somewhere left." Smeared imaging on otherwise working headphones often means the two drivers have aged differently, a defect no spec sheet will ever show you.',
+        ],
+      },
+      {
+        heading: 'Cables Fail First, Drivers Fail Loud',
+        paragraphs: [
+          'The mortality statistics of headphones are boring but useful: the cable and connector account for the overwhelming majority of failures, especially within the last few centimeters near the plug where bending concentrates. A fault that comes and goes when you wiggle the cable is a broken conductor, and on detachable-cable models a replacement cable is a ten-dollar fix.',
+          'Driver failures sound different: permanent crackle on bass notes, a blown rattling distortion at volume, or one side going completely silent regardless of cable position. Run this test when headphones are new to record a baseline, then re-run it when something sounds off. Comparing against your own baseline beats guessing every time.',
+        ],
+      },
+    ],
+    cta: 'Before you blame the song, the game, or your ears, run the signals above and rule out the hardware.',
     goodScore: 'Good headphones should have matched left and right channels, clean audio at all frequencies, and clear stereo separation. Any audible hum, crackle, or channel imbalance indicates a problem.',
     tips: [
       'If the left channel is quieter, check for debris in the earphone jack or a damaged cable',
@@ -613,6 +1104,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'A waveform should appear moving with your voice',
       'If the waveform does not move, your microphone is not picking up audio',
     ],
+    sections: [
+      {
+        heading: 'Reading the Waveform Like an Audio Engineer',
+        paragraphs: [
+          'The waveform tells you more than "working or broken" if you know what to look at. Speak at normal volume and watch the peaks: they should fill a healthy portion of the display without slamming into the top and bottom edges. Peaks that flatten against the edges mean clipping, your gain is too high, and your voice will sound crunchy and distorted to everyone on the call.',
+          'Now stop talking and watch the silence. A good setup falls to a near-flat line. A constant fuzzy ribbon of activity is your noise floor: fan hum, electrical interference, or a cheap capsule self-noising. If the quiet parts of your stream or call sound like a hiss, this is where it comes from.',
+        ],
+      },
+      {
+        heading: 'What to Expect From Each Mic Type',
+        table: {
+          caption: 'Typical microphone behavior on this test',
+          headers: ['Mic Type', 'Expected Result'],
+          rows: [
+            ['Built-in laptop mic', 'Works, visible noise floor, picks up keyboard'],
+            ['Headset boom mic', 'Clean voice peaks, low room noise'],
+            ['USB condenser', 'Tall detailed peaks, captures the whole room'],
+            ['Bluetooth headset', 'Works with slight visible delay in the waveform'],
+            ['Webcam mic', 'Functional but quiet, distant-sounding'],
+          ],
+        },
+        note: 'If the line stays flat on every mic you try, the block is almost always a browser or OS permission, not five broken microphones.',
+      },
+    ],
+    cta: 'Thirty seconds before your next call beats finding out mid-meeting. Hit start and say something.',
     goodScore: 'A healthy microphone shows clear waveform movement when you speak and near-silence when you stop. A flat line when speaking indicates no signal — check your mute button, cable, or system audio settings.',
     tips: [
       'If your mic is not detected, check that no other app (like a video call) has exclusive access to it',
@@ -639,6 +1155,29 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'If two balls collide, the game ends',
       'Complete each level by placing all required balls without collision',
     ],
+    sections: [
+      {
+        heading: 'The Skill Hiding Inside a Simple Game',
+        paragraphs: [
+          'Core Ball looks like pure luck until you notice what your brain is doing: tracking a rotating object, projecting where the gap will be a fraction of a second from now, and committing to a single irreversible click. That predict-then-commit loop is called anticipatory timing, and it is the same mechanism behind hitting a baseball, parrying in a fighting game, and timing a jump in a platformer.',
+          'Unlike a reaction test, where you respond to what already happened, this game makes you act on where things will be. That forward prediction is trainable, and players who stall at level 8 in their first session routinely clear level 20 within a week of short daily runs.',
+        ],
+      },
+      {
+        heading: 'Level Milestones',
+        table: {
+          caption: 'Core Ball level progression milestones',
+          headers: ['Level Reached', 'Milestone'],
+          rows: [
+            ['1-9', 'Learning the rhythm, most first sessions end here'],
+            ['10-19', 'Solid anticipatory timing'],
+            ['20-29', 'Advanced, handling speed and direction changes'],
+            ['30+', 'Elite territory, every gap is a needle thread'],
+          ],
+        },
+      },
+    ],
+    cta: 'One click per ball, no second chances. See which milestone you hit above.',
     goodScore: 'Completing 10+ levels without failure demonstrates strong timing. Reaching level 20+ is excellent. The difficulty increases as the ring fills and rotation speed changes.',
     tips: [
       'Watch the rotation speed for a full cycle before shooting — identify the rhythm',
@@ -650,7 +1189,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'How many levels does Core Ball have?', a: 'Core Ball is an endless progression game — there is no fixed final level. Each level requires one more ball than the previous, so the difficulty ramps indefinitely. The rotating ring also changes speed and direction on certain levels, adding an extra layer of timing complexity.' },
       { q: 'What is the highest Core Ball level recorded?', a: 'Community records vary, but reaching level 30+ is considered excellent and level 50+ is rare. The main limiting factor is the increasingly tight gaps between balls as the ring fills up on higher levels.' },
       { q: 'Is Core Ball good for improving reaction timing?', a: 'Yes. The game trains you to identify rhythmic patterns, predict future positions, and click at precise moments — the same cognitive loop used in rhythm games, FPS shooting, and other timing-critical activities. Regular play measurably improves click timing precision.' },
-      { q: 'Is this coreball game unblocked?', a: 'Yes. ToolsBracker runs entirely in your browser with no downloads or plugins. It works on school and work networks because it is a standard website.' },
+      { q: 'Is this coreball game unblocked?', a: 'Yes. The game loads as a normal web page, nothing to install and no plugins, so school and office networks that block game launchers will still run it fine.' },
       { q: 'How do you play coreball?', a: 'Click or tap to throw a ball onto the rotating ring. Time your throws to avoid hitting balls already on the ring. The game gets faster as you progress.' },
     ],
     relatedTools: ['snake-game', '2048-game', 'memory-match', 'reaction-time'],
@@ -665,6 +1204,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Avoid running into the walls or your own body',
       'The game ends on collision — aim for the highest score',
     ],
+    sections: [
+      {
+        heading: 'Half a Century of Snake',
+        paragraphs: [
+          'Snake descends from Blockade, a 1976 arcade game where two players left growing walls behind them until someone crashed. The formula mutated through decades of home computers before Nokia preinstalled a single-player version on its phones in the late 1990s, putting Snake in hundreds of millions of pockets and making it, for a while, the most-played video game on Earth.',
+          'The design has never needed updating because the difficulty curve is built into the rules themselves: your score is literally the obstacle. Every food pellet makes your snake longer, so the better you play, the harder the game gets. Few games have ever tied success and challenge together that cleanly.',
+        ],
+      },
+      {
+        heading: 'The Math of a Perfect Run',
+        paragraphs: [
+          'On a 20 by 20 board there are 400 cells, which means a theoretically perfect snake fills 400 segments. Nobody gets near that by improvising. Mid-game deaths almost always come from the same mistake: chasing food along the shortest path and walling yourself in with your own tail.',
+          'The fix is thinking in space, not distance. Strong players keep their body coiled in tight, ordered rows like a folded rope, leaving one open lane to travel. The food is never urgent. It does not despawn, and a longer route that preserves your escape lane always beats a shortcut that spends it.',
+        ],
+      },
+    ],
+    cta: 'Arrow keys ready. The board above is empty now, see how much of it you can fill.',
     goodScore: 'Beginner players often score 10–20 food items before losing. Experienced players reach 40–60 items. Skilled players can fill the majority of the board.',
     tips: [
       'Plan your path ahead — think 3–4 moves in advance, not just the next turn',
@@ -689,6 +1245,32 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'A new tile appears after each move',
       'Reach the 2048 tile to win — or keep going for higher scores',
     ],
+    sections: [
+      {
+        heading: 'A Weekend Project That Ate the Internet',
+        paragraphs: [
+          'Gabriele Cirulli, a 19-year-old Italian developer, built 2048 over a single weekend in March 2014 as a free, open-source riff on the games 1024 and Threes. It went viral within days, pulling millions of players in its first weeks, and Cirulli famously declined to monetize it heavily because he did not consider the concept original enough to profit from.',
+          'A detail most players never learn: every new tile that spawns is a 2 about 90% of the time and a 4 the remaining 10%. That spawn ratio is why patient setups beat greedy merges. The board fills more slowly than panic makes you think it does.',
+          'Because Cirulli released the code openly, thousands of clones and variants appeared within months, from 4D versions to ones using images instead of numbers. The version you are playing here keeps the original rules exactly: same grid, same spawn odds, same scoring.',
+        ],
+      },
+      {
+        heading: 'Tile Milestones on the Way Up',
+        table: {
+          caption: '2048 highest-tile milestones',
+          headers: ['Highest Tile', 'What It Says'],
+          rows: [
+            ['256-512', 'Casual play, merging without a plan'],
+            ['1024', 'Corner discipline forming'],
+            ['2048', 'The official win, strategy locked in'],
+            ['4096-8192', 'Strong player, very few wasted moves'],
+            ['16384+', 'Expert, near-perfect move efficiency'],
+          ],
+        },
+        note: 'The single most damaging move at any level is the desperation swipe away from your anchor corner. One bad direction can undo fifty good moves.',
+      },
+    ],
+    cta: 'Ninety percent of new tiles are 2s. Use that knowledge on the board above and push past your old best.',
     goodScore: 'Reaching the 2048 tile is the primary goal, achieved by roughly 1 in 3 casual players. Strong players reach 4096 or 8192. Theoretical maximum in a 4x4 grid is 131072.',
     tips: [
       'Keep your highest tile in one corner and build toward it consistently',
@@ -714,6 +1296,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Matching pairs stay face-up; non-matching pairs flip back down',
       'Complete the board by finding all pairs in the fewest clicks possible',
     ],
+    sections: [
+      {
+        heading: 'A Parlor Game Older Than Your Grandparents',
+        paragraphs: [
+          'Long before screens, this game was played with physical playing cards under the name Concentration, or Pelmanism in Britain, named after a turn-of-the-century memory training institute. It survived a hundred years essentially unchanged because the core loop is irresistible: every flip either pays off a memory or creates a new one to hold.',
+          'Cognitive scientists like the game because it cleanly separates two things: where a card is (spatial memory) and what was on it (visual identity), and you must bind both together to score. That binding operation is exactly what weakens first under fatigue and aging, which makes the game a gentle daily probe of how sharp that system is today.',
+        ],
+      },
+      {
+        heading: 'Flip Efficiency: The Number That Matters',
+        paragraphs: [
+          'Total clicks is the honest scoreboard. Each pair found in two flips means your memory did the work; each re-reveal of a card you already saw is a stored memory that failed to hold. On the 4x4 board, perfect information play after the first few reveals would solve everything in barely more than one flip pair per match.',
+          'A practical trick that lowers your click count immediately: when you flip a mismatch, do not look away in frustration. That half-second after a failed pair is the highest-value encoding moment in the whole game, because both cards are face up and your next decision depends on remembering them.',
+        ],
+      },
+    ],
+    cta: 'Every wasted flip is a memory that slipped. Deal the board above and count how few clicks you need.',
     goodScore: 'On a 4x4 board (8 pairs), under 20 clicks is excellent. 20–30 clicks is average. For a 6x6 board, under 40 clicks demonstrates strong visual memory.',
     tips: [
       'Mentally map where each card is after you flip it — verbalize the symbol and position',
@@ -741,6 +1340,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Your score is based on correct answers per minute',
       'Mistakes do not end the test but reduce your accuracy score',
     ],
+    sections: [
+      {
+        heading: 'Problems Per Minute: The Fluency Bands',
+        table: {
+          caption: 'Mental arithmetic speed bands',
+          headers: ['Correct / Minute', 'Band'],
+          rows: [
+            ['Under 15', 'Rusty, calculation still effortful'],
+            ['20-30', 'Average adult fluency'],
+            ['30-40', 'Quick, most facts retrieved instantly'],
+            ['40-60', 'Highly fluent, no conscious calculation'],
+            ['60+', 'Trained mental math territory'],
+          ],
+        },
+        note: 'Accuracy below about 90% makes the speed number meaningless. Fast wrong answers are the worst combination in real use.',
+      },
+      {
+        heading: 'Calculate Left to Right, Not Like Paper',
+        paragraphs: [
+          'School taught you to add columns right to left with carrying, which is great on paper and terrible in your head, because it forces you to store every digit until the end. Mental calculators work left to right instead: for 47 + 38, take 47 + 30 = 77, then 77 + 8 = 85. The answer builds in the order you would say it, so there is almost nothing to hold.',
+          'The same reframing works on multiplication. For 23 × 7, split it: 20 × 7 = 140, then 3 × 7 = 21, total 161. Each step is a fact you already know cold. Speed on this test is mostly about replacing stored-digit juggling with these running totals.',
+        ],
+      },
+    ],
+    cta: 'Left to right, running totals. Try the method on a live minute above and watch your count climb.',
     goodScore: 'Solving 20–30 simple problems per minute with high accuracy is average. Mentally fluent people reach 40–60 per minute. Mental math champions can process much faster with practiced techniques.',
     tips: [
       'Practice multiplication tables until they are instant recall — this eliminates calculation entirely for those facts',
@@ -845,6 +1469,30 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click Stop when you think the target time has elapsed',
       'Your estimate is compared to the actual time — see how close you are',
     ],
+    sections: [
+      {
+        heading: 'The Clock in Your Head Is Chemical',
+        paragraphs: [
+          'Your brain has no dedicated stopwatch organ. The leading model in timing research describes a pacemaker-accumulator system: neurons fire pulses at a steady rate, a counter accumulates them, and your sense of "five seconds" is really "this many pulses." Dopamine sets the pulse rate, which is why the same objective minute can feel wildly different depending on your state.',
+          'Stimulants like caffeine speed the pacemaker, so time feels like it drags and you tend to overestimate durations. Deep engagement does the reverse, swallowing pulses uncounted, which is why hours vanish inside a good game. Your error on this test is a readout of where that chemistry sits right now.',
+        ],
+      },
+      {
+        heading: 'Scoring Your Internal Clock',
+        table: {
+          caption: 'Time estimation error benchmarks',
+          headers: ['Error vs Target', 'Rating'],
+          rows: [
+            ['Within ±5%', 'Exceptional calibration'],
+            ['Within ±10%', 'Excellent'],
+            ['Within ±20%', 'Typical adult range'],
+            ['±30% or more', 'Notably skewed, retest when calm and rested'],
+          ],
+        },
+        note: 'Direction matters as much as size: consistently stopping early means your internal pacemaker is running fast, and consistently late means it is running slow.',
+      },
+    ],
+    cta: 'No counting allowed. Click start above and find out if your inner clock runs fast or slow today.',
     goodScore: 'Estimates within ±10% of the target time are excellent. Within ±20% is average. Consistently over- or under-estimating by more than 30% indicates unusual time perception.',
     tips: [
       'Do not count seconds — this uses a different brain system and biases the test',
@@ -873,6 +1521,30 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'The test records your scroll speed in real time',
       'Compare results between devices or after changing hardware settings',
     ],
+    sections: [
+      {
+        heading: 'Notched Wheels vs Free-Spin: Two Different Machines',
+        paragraphs: [
+          'Inside a standard mouse wheel sits a ratchet mechanism that clicks through fixed detents, each notch firing one scroll event. It is precise and predictable, which is why gamers prefer it for weapon switching, but it physically caps how fast you can move through a long page: your finger has to fight every detent.',
+          'Free-spin wheels remove the ratchet entirely and let the wheel coast on its own momentum like a flywheel. One hard flick can carry you through thousands of lines. Hybrid mice switch between the two modes with a button or automatically when you flick hard, which is why two people running this same test can post results an order of magnitude apart.',
+        ],
+      },
+      {
+        heading: 'Interpreting Your Scroll Numbers',
+        table: {
+          caption: 'Scroll speed result interpretation',
+          headers: ['Result', 'Likely Setup'],
+          rows: [
+            ['Under 300 px/s', 'Notched wheel, finger scrolling'],
+            ['300-1,000 px/s', 'Fast notched scrolling or trackpad swipes'],
+            ['1,000-5,000 px/s', 'Free-spin wheel or aggressive OS scroll settings'],
+            ['5,000+ px/s', 'Free-spin flick at full momentum'],
+          ],
+        },
+        note: 'OS settings multiply everything here: raising lines-per-notch in Windows or enabling pointer-coupled scrolling acceleration can double your numbers on identical hardware.',
+      },
+    ],
+    cta: 'Flick it like you mean it. The tracker above clocks your true pixels per second.',
     goodScore: 'A standard mouse wheel scrolls at 100–300 pixels per second casually. High-speed scrolling with a free-spinning mouse wheel (like Logitech MX Master) can exceed 1000 pixels per second.',
     tips: [
       'Enable free-spin mode on mice that support it (Logitech MX series) for dramatically faster scrolling',
@@ -899,6 +1571,23 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Targets shrink after each hit to increase difficulty',
       'Your accuracy percentage is shown after each round',
     ],
+    sections: [
+      {
+        heading: "Fitts's Law: Why Small Targets Feel So Brutal",
+        paragraphs: [
+          'In 1954, psychologist Paul Fitts quantified something every gamer feels: the time to hit a target depends on how far away it is and how small it is, and the relationship is logarithmic. Halve the target size and your required movement time does not just double, it scales with the precision demanded at the end of the motion.',
+          'That end-of-motion phase is where accuracy lives. A fast cursor movement is actually two movements: a big ballistic launch toward the target, then tiny corrective adjustments to land on it. Misses on small targets almost always happen because the launch was too hot and the correction phase ran out of time. Slowing your initial movement by even 10% gives the correction phase room to work.',
+        ],
+      },
+      {
+        heading: 'Accuracy and Speed Are One Skill, Trained in That Order',
+        paragraphs: [
+          'The fastest improvement path is counterintuitive: ignore speed completely for the first two weeks. Train slow enough that you hit 95%+ on every target size, letting your hand learn exact, repeatable motions. Speed added to a precise motion stays precise. Precision bolted onto a fast, sloppy motion never sticks.',
+          'This is the same progression behind serious FPS improvement, and it pairs naturally with the [Aim Trainer](/aim-trainer), which adds reaction pressure on top of the pure precision you build here. Use this test to isolate the precision component, then graduate to reactive targets.',
+        ],
+      },
+    ],
+    cta: 'Shrinking circles, no excuses. Measure your true precision above, slow and clean beats fast and lucky.',
     goodScore: 'Accuracy above 90% on medium targets is good. Above 85% on small targets is excellent. Professional FPS players maintain 90%+ accuracy even on the smallest target sizes.',
     tips: [
       'Slow down on small targets — precision is more important than speed for accuracy training',
