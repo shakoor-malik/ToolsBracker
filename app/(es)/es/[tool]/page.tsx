@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { TOOLS } from '@/lib/constants'
+import { TOOLS, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { TOOL_CONTENT_ES, TOOL_DESCS_ES } from '@/lib/tool-content-es'
 import { TOOL_CONTENT } from '@/lib/tool-content'
 import Header from '@/components/ui/Header'
@@ -29,6 +29,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // Thin summary translations stay out of the index until they match the
+    // English content depth (AdSense low-value-content mitigation)
+    robots: ES_INDEXED_TOOLS.has(toolId) ? undefined : { index: false, follow: true },
     alternates: {
       canonical: `https://toolsbracker.com/es/${toolId}`,
       languages: {
@@ -75,7 +78,6 @@ export default async function SpanishToolPage({
     applicationCategory: 'GameApplication',
     operatingSystem: 'Windows, macOS, Android, iOS',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '100' },
     inLanguage: 'es',
     isPartOf: { '@type': 'WebSite', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
   }
@@ -173,20 +175,11 @@ export default async function SpanishToolPage({
           </Link>
         </div>
 
-        <ToolPageClient tool={tool} h1={content?.h1} desc={TOOL_DESCS_ES[toolId]} locale="es" />
+        <ToolPageClient tool={tool} h1={content?.h1} desc={TOOL_DESCS_ES[toolId]} intro={content?.whatIs} locale="es" />
 
         {/* Spanish content block */}
         {content && (
           <div className="max-w-[860px] mx-auto px-6 md:px-8 py-10 space-y-10">
-            {content.whatIs && (
-              <section>
-                <h2 className="text-xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
-                  ¿Qué es?
-                </h2>
-                <p className="text-[#4a5568] leading-relaxed">{content.whatIs}</p>
-              </section>
-            )}
-
             {content.howTo && content.howTo.length > 0 && (
               <section>
                 <h2 className="text-xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>

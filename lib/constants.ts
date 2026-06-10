@@ -152,6 +152,16 @@ export const CATEGORY_HUB_MAP: Record<string, CategoryHub> = Object.fromEntries(
   CATEGORY_HUBS.map((h) => [h.id, h])
 )
 
+// Spanish tool pages with full-length translated content. All other /es/ tool
+// pages carry only a short summary and are noindexed until they reach parity.
+export const ES_INDEXED_TOOLS = new Set([
+  'cps-test',
+  'reaction-time',
+  'typing-speed',
+  'aim-trainer',
+  'number-memory',
+])
+
 export const SITE_CONFIG: SiteConfig = {
   name: 'ToolsBracker',
   tagline: 'Test Your Skills, Beat Your Records',

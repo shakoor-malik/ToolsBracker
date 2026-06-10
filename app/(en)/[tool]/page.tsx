@@ -1,13 +1,13 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { TOOLS, CATEGORY_HUB_MAP } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUB_MAP, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { TOOL_CONTENT } from '@/lib/tool-content'
 import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import ToolPageClient from '@/components/tools/ToolPageClient'
-import ToolContentBlock from '@/components/ui/ToolContentBlock'
+import ToolContentBlock, { parseInlineLinks } from '@/components/ui/ToolContentBlock'
 
 export async function generateStaticParams() {
   return TOOLS.map((tool) => ({ tool: tool.id }))
@@ -34,7 +34,8 @@ export async function generateMetadata({
       canonical: `https://toolsbracker.com/${toolId}`,
       languages: {
         'en': `https://toolsbracker.com/${toolId}`,
-        'es': `https://toolsbracker.com/es/${toolId}`,
+        // only point hreflang at Spanish pages that are actually indexable
+        ...(ES_INDEXED_TOOLS.has(toolId) ? { 'es': `https://toolsbracker.com/es/${toolId}` } : {}),
         'x-default': `https://toolsbracker.com/${toolId}`,
       },
     },
@@ -81,7 +82,6 @@ export default async function ToolPage({
     applicationCategory,
     operatingSystem: 'Windows, macOS, Android, iOS',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '100' },
     isPartOf: { '@type': 'WebSite', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
     author: { '@type': 'Organization', name: 'ToolsBracker', url: 'https://toolsbracker.com' },
   }
@@ -168,7 +168,7 @@ export default async function ToolPage({
           </ol>
         </nav>
 
-        <ToolPageClient tool={tool} h1={content?.h1} />
+        <ToolPageClient tool={tool} h1={content?.h1} intro={content ? parseInlineLinks(content.whatIs) : undefined} />
 
         {content && <ToolContentBlock tool={tool} content={content} />}
       </main>

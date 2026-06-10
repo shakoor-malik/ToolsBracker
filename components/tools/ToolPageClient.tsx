@@ -81,7 +81,7 @@ const TOOL_MAP: Record<string, React.ComponentType<{ onClose: () => void; onScor
   'mouse-accuracy': MouseAccuracyTest,
 }
 
-export default function ToolPageClient({ tool, h1, desc, locale = 'en' }: { tool: Tool; h1?: string; desc?: string; locale?: 'en' | 'es' }) {
+export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }: { tool: Tool; h1?: string; desc?: string; intro?: React.ReactNode; locale?: 'en' | 'es' }) {
   const router = useRouter()
   const isEs = locale === 'es'
   const homeHref = isEs ? '/es' : '/'
@@ -186,6 +186,13 @@ export default function ToolPageClient({ tool, h1, desc, locale = 'en' }: { tool
             <p className="text-sm text-[#4a5568] mt-0.5">{desc ?? tool.desc}</p>
           </div>
         </div>
+
+        {/* Above-the-fold intro — real content before the interactive widget */}
+        {intro && (
+          <div className="px-7 py-4 border-b border-[#f0f4ff]">
+            <p className="text-[14px] text-[#4a5568] leading-relaxed">{intro}</p>
+          </div>
+        )}
 
         {/* Tool content */}
         <div className="p-7">

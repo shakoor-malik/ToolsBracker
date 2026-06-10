@@ -10,7 +10,7 @@ interface Props {
   content: ToolContent
 }
 
-function parseInlineLinks(text: string): ReactNode {
+export function parseInlineLinks(text: string): ReactNode {
   const regex = /\[([^\]]+)\]\(([^)]+)\)/g
   const parts: ReactNode[] = []
   let lastIndex = 0
@@ -37,13 +37,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
   return (
     <div className="max-w-[860px] mx-auto px-6 md:px-8 pb-20 space-y-10">
 
-      {/* What is it */}
-      <section>
-        <h2 className="font-bold text-[22px] text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
-          What is the {tool.name}?
-        </h2>
-        <p className="text-[15px] text-[#4a5568] leading-relaxed">{parseInlineLinks(content.whatIs)}</p>
-      </section>
+      {/* whatIs renders above the tool widget via ToolPageClient intro */}
 
       {/* How to use */}
       <section>
@@ -133,7 +127,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
               </li>
             ))}
           </ul>
-          {!content.hideAChampsTip && <AChampsTipBox />}
+          {(tool.category === 'click' || tool.category === 'reaction') && !content.hideAChampsTip && <AChampsTipBox />}
         </section>
       </div>
 
@@ -184,8 +178,17 @@ export default function ToolContentBlock({ tool, content }: Props) {
         </section>
       )}
 
+      {/* Ownership / E-E-A-T byline */}
+      <p className="text-[13px] text-[#718096] text-center pt-2">
+        Built and maintained by{' '}
+        <Link href="/about/shakoor" className="text-[#667eea] hover:underline">
+          Abdul Shakoor
+        </Link>
+        . Every test runs locally in your browser, free with no signup.
+      </p>
+
       {/* Back to all tools */}
-      <div className="text-center pt-2">
+      <div className="text-center">
         <Link href="/" className="text-[13px] text-[#667eea] hover:underline">
           ← Back to all tools
         </Link>

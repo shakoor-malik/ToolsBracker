@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { TOOLS, CATEGORY_HUBS } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
@@ -35,7 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: TOP_TOOLS.has(tool.id) ? 0.95 : 0.85,
   }))
 
-  const esToolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
+  // Only Spanish pages with full content are listed; thin ones are noindexed
+  const esToolPages: MetadataRoute.Sitemap = TOOLS.filter((tool) => ES_INDEXED_TOOLS.has(tool.id)).map((tool) => ({
     url: `https://toolsbracker.com/es/${tool.id}`,
     lastModified: toolLastModified(tool.id),
     changeFrequency: 'weekly' as const,

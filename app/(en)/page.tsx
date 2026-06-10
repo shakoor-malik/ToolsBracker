@@ -42,11 +42,6 @@ const jsonLd = {
     price: '0',
     priceCurrency: 'USD',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '100',
-  },
   featureList: [
     'CPS Test',
     'Reaction Time Test',
