@@ -20,7 +20,7 @@ const post: BlogPost = {
     {
       heading: 'Know Your Target Range Before You Train',
       paragraphs: [
-        'Choosing the wrong technique for your target CPS is the single most common reason players stall. If you want 8 CPS, learning butterfly clicking is overkill. If you want 18 CPS, refining regular clicking will never get you there. Match your method to the number you are actually chasing. Here is what [what counts as a good CPS score](/blog/what-is-a-good-cps-score) looks like by technique.',
+        'Choosing the wrong technique for your target CPS is the single most common reason players stall. If you want 8 CPS, learning [butterfly clicking](/blog/how-to-butterfly-click) is overkill. If you want 18 CPS, refining regular clicking will never get you there. Match your method to the number you are actually chasing. Here is what [what counts as a good CPS score](/blog/what-is-a-good-cps-score) looks like by technique.',
       ],
       table: {
         headers: ['Target CPS', 'Best Technique', 'Realistic Timeline'],

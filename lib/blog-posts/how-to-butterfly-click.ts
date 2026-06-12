@@ -2,11 +2,11 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'how-to-butterfly-click',
-  title: 'How to Butterfly Click: Step-by-Step Guide for Minecraft PvP',
-  metaTitle: 'How to Butterfly Click: Step-by-Step Guide for Minecraft PvP',
+  title: 'How to Butterfly Click: 14-22 CPS Guide (2026)',
+  metaTitle: 'How to Butterfly Click: 14-22 CPS Guide (2026)',
   metaDescription: 'Learn how to butterfly click step by step. Two fingers, 14-22 CPS, built for Minecraft PvP. Test your butterfly clicking speed free on ToolsBracker.',
   publishDate: '2026-05-02',
-  lastModified: '2026-05-02',
+  lastModified: '2026-06-12',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/butterfly-click-guide.webp',

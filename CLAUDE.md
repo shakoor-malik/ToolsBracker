@@ -98,6 +98,7 @@ When creating a new blog post, decide whether to add `showInlineTool: true` base
 - red-green-color-blind-test
 - reverse-color-blind-test
 - what-is-a-good-wpm
+- mental-age-test
 
 **Adding a new tool:** Also add the tool to `TOOL_MAP` in `components/ui/BlogToolEmbed.tsx` alongside `components/ui/ActiveZone.tsx` and `components/tools/ToolPageClient.tsx`.
 

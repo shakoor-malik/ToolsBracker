@@ -9,6 +9,7 @@ const STABLE_TOOL_DATE = new Date('2026-03-15')
 // Tools with a recent content rewrite — overrides the dates above
 const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'reading-speed': new Date('2026-06-10'),
+  'mental-age-test': new Date('2026-06-12'),
 }
 
 function toolLastModified(toolId: string): Date {

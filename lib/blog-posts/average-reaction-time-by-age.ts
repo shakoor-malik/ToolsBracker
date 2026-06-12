@@ -6,7 +6,7 @@ const post: BlogPost = {
   metaTitle: 'Average Reaction Time by Age',
   metaDescription: 'The average human reaction time is 200-250ms. See reaction time benchmarks by age group, understand what counts as fast, and test yours free on ToolsBracker.',
   publishDate: '2026-04-28',
-  lastModified: '2026-04-28',
+  lastModified: '2026-06-12',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/reaction-time-blog.webp',
@@ -58,6 +58,13 @@ const post: BlogPost = {
       heading: 'What Counts as a Good Reaction Time?',
       paragraphs: [
         'For a full breakdown of what each score means by tier, see [what is a good reaction time](/blog/what-is-a-good-reaction-time).',
+      ],
+    },
+    {
+      heading: 'Reaction Time by Age: Why the Decline Happens',
+      paragraphs: [
+        'The slowdown is not your muscles. Nerve conduction speed barely changes through midlife. What changes is processing: your brain takes slightly longer to identify the stimulus and pick the response, and those small delays stack at every step of the chain. Researchers call this the processing speed theory of aging, and it shows up in every large reaction time dataset ever collected.',
+        'The encouraging part is how much of the curve you control. Your decade sets your baseline range, but sleep, fitness, and regular practice decide where you sit inside it. Deliberate training moves the number at any age, and the science covered in [does aim training actually work](/blog/does-aim-training-work) applies to raw reaction speed just as much as it does to your crosshair placement.',
       ],
     },
     {
