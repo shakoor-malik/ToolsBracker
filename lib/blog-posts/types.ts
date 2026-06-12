@@ -40,6 +40,7 @@ export interface BlogPost {
   ctaText?: string
   coverImage?: string
   coverImageAlt?: string
+  keywords?: string
   author?: string
   authorUrl?: string
   noIndex?: boolean

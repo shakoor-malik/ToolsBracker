@@ -10,6 +10,9 @@ const post: BlogPost = {
   lastModified: '2026-06-12',
   toolLink: '/mental-age-test',
   toolName: 'Mental Age Test',
+  coverImage: '/images/blog/mental-age-test.webp',
+  coverImageAlt: 'Mental age test concept showing cognitive abilities peaking at different ages across a lifespan',
+  keywords: 'mental age test, how does mental age test work, mental age test accuracy, what is mental age, fluid intelligence, crystallized intelligence',
   author: 'Abdul Shakoor',
   authorUrl: '/about/shakoor',
   showInlineTool: true,
@@ -30,13 +33,14 @@ const post: BlogPost = {
       paragraphs: [
         'The concept has a surprisingly serious origin story. The French education ministry asked Alfred Binet to find a way to identify schoolchildren who needed extra support, and the 1905 Binet-Simon scale solved it by expressing ability as an age level. A child who handled the puzzles most 10-year-olds could handle had a mental age of 10, whatever their birthday said.',
         'William Stern then turned the comparison into a quotient, and Lewis Terman popularized it worldwide through the Stanford-Binet test. The famous IQ formula, mental age divided by chronological age times 100, ruled intelligence testing for decades.',
-        'It eventually collapsed for one simple reason: adult cognition refuses to climb a neat yearly ladder. There is no set of puzzles that separates a typical 38-year-old from a typical 43-year-old, so David Wechsler replaced the ratio with deviation IQ, which compares you to your own age group instead. Clinical psychology moved on. The mental age idea survived as what it is today: a fun comparison, not a clinical measure.',
+        'It eventually collapsed for one simple reason: adult cognition refuses to climb a neat yearly ladder. There is no set of puzzles that separates a typical 38-year-old from a typical 43-year-old, so David Wechsler replaced the ratio with deviation IQ, which compares you to your own age group instead. The specific failure was mechanical: mental age scores plateau around age 15 because tests run out of harder tasks, while chronological age keeps climbing. An adult\'s ratio IQ would mathematically shrink every birthday regardless of actual ability. Clinical psychology moved on. The mental age idea survived as what it is today: a fun comparison, not a clinical measure.',
       ],
     },
     {
       heading: 'What Your Result Actually Reflects',
       paragraphs: [
         'The kernel of truth inside the novelty is real: cognitive performance genuinely does change with age, just not in one direction. Psychologists split it into fluid intelligence, the raw speed and flexibility that favors the young, and crystallized intelligence, the accumulated knowledge that keeps growing for decades. A two-minute browser test leans heavily on the fluid side, which is why quick reflexes pull your estimate down and careful, deliberate answering pushes it up.',
+        'Raymond Cattell formalized this split in 1963, and John Horn\'s 1967 research proved the two move in opposite directions across a lifetime. A landmark study by [Hartshorne and Germine 2015](https://journals.sagepub.com/doi/10.1177/0956797614567339) analyzed over 48,000 online participants and found that different cognitive abilities peak at completely different ages: processing speed at 18-19, short-term memory around 25, and working memory at 30-35. A two-minute browser test samples the early-peaking skills, which is why younger results are common even in sharp, high-functioning adults. Take the [Mental Age Test](/mental-age-test) and see which skills your score reflects most.',
         'Here is the practical translation of each outcome:',
       ],
       table: {
@@ -49,6 +53,22 @@ const post: BlogPost = {
       },
       trailingParagraphs: [
         'Processing speed is the ingredient that moves the most, and it is also the easiest to measure on its own. The [average reaction time by age](/blog/average-reaction-time-by-age) breakdown shows the same lifespan curve this test borrows from, decade by decade. Working memory is the other big input, and you can isolate it with the [number memory test](/number-memory) or compare yourself to the famous chimpanzee study in the [chimp test average score](/blog/chimp-test-average-score) guide.',
+      ],
+    },
+    {
+      heading: 'When Different Cognitive Skills Peak',
+      table: {
+        headers: ['Cognitive Skill', 'Peak Age', 'Source'],
+        rows: [
+          ['Processing speed', '18-19', 'Hartshorne & Germine, 2015'],
+          ['Short-term memory', '~25', 'Hartshorne & Germine, 2015'],
+          ['Working memory', '30-35', 'Hartshorne & Germine, 2015'],
+          ['Emotional recognition', '40-48', 'Hartshorne & Germine, 2015'],
+          ['Crystallized intelligence', 'Late 50s-60s', 'Cattell/Horn'],
+        ],
+      },
+      trailingParagraphs: [
+        'This is why no single number captures your full cognitive picture. You can have the processing speed of a 19-year-old and the vocabulary of a 45-year-old at the same time.',
       ],
     },
     {

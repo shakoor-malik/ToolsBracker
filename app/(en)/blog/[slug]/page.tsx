@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: post.metaTitle,
     description: post.metaDescription,
+    ...(post.keywords && { keywords: post.keywords }),
     alternates: {
       canonical: `https://toolsbracker.com/blog/${slug}`,
     },
