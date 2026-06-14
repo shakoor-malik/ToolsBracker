@@ -36,6 +36,7 @@ import howToImproveReadingSpeed from './how-to-improve-reading-speed'
 import averageReadingSpeed from './average-reading-speed'
 import mentalAgeTest from './mental-age-test'
 import whatIsAGoodApm from './what-is-a-good-apm'
+import digitSpanTest from './digit-span-test'
 
 import type { BlogPost } from './types'
 
@@ -76,6 +77,7 @@ export const BLOG_POSTS: BlogPost[] = [
   averageReadingSpeed,
   mentalAgeTest,
   whatIsAGoodApm,
+  digitSpanTest,
 ]
 
 export function getBlogPost(slug: string): BlogPost | undefined {
