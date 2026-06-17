@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
+import { TOTAL_BLOG_PAGES } from '@/lib/blog-pagination'
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
 const TOP_TOOL_DATE = new Date('2026-06-08')
@@ -11,6 +12,8 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'reading-speed': new Date('2026-06-10'),
   'mental-age-test': new Date('2026-06-12'),
   'apm-test': new Date('2026-06-14'),
+  'spacebar-test': new Date('2026-06-17'),
+  'math-speed-test': new Date('2026-06-17'),
 }
 
 function toolLastModified(toolId: string): Date {
@@ -52,6 +55,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
+  // Paginated blog index pages (/blog/page/2 ...). Page 1 is the /blog entry below.
+  const blogPaginationPages: MetadataRoute.Sitemap = Array.from(
+    { length: Math.max(0, TOTAL_BLOG_PAGES - 1) },
+    (_, i) => ({
+      url: `https://toolsbracker.com/blog/page/${i + 2}`,
+      lastModified: latestBlogDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })
+  )
+
   const staticPages: MetadataRoute.Sitemap = [
     { url: 'https://toolsbracker.com/about',            lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
     { url: 'https://toolsbracker.com/about/shakoor',    lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
@@ -83,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolPages,
     ...esToolPages,
     ...blogPages,
+    ...blogPaginationPages,
     ...staticPages,
   ]
 }

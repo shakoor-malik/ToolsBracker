@@ -33,7 +33,9 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'spacebar-test': {
-    metaDescription: 'Spacebar Speed Test — hit the spacebar as fast as possible. Measure your spacebar CPS, compare scores, and track your improvement over time. Free, no signup.',
+    pageTitle: 'Spacebar Speed Test: Check Your Spacebar CPS Instantly',
+    h1: 'Spacebar Speed Test',
+    metaDescription: 'Spacebar Speed Test — hit the spacebar as fast as possible. Measure your spacebar CPS, see the average score, and track your improvement. Free, no signup.',
     whatIs: 'The Spacebar Speed Test (also called spacebar CPS test or spacebar counter) measures how many times you can press the spacebar per second. It tests your thumb speed and keyboard responsiveness — a popular benchmark among gamers who rely on the spacebar for jumping, bunny-hopping, or blocking in games. Most users on ToolsBracker score between 5–9 spacebar presses per second.',
     howTo: [
       'Select your preferred test duration',
@@ -63,6 +65,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           'The spacebar is the most mechanically complex key on your board. It needs stabilizer bars to keep that long keycap level, and cheap stabilizers rattle and bind, eating precious milliseconds on every press. Membrane boards add another penalty: the rubber dome under the spacebar needs a full bottom-out before it registers, then a full return before it can fire again.',
           'A mechanical board with a linear switch resets the key partway up its travel, so your next press registers sooner. If your score feels stuck below 6 presses per second no matter how hard you grind, test on a friend\'s mechanical keyboard before blaming your thumb.',
+        ],
+      },
+      {
+        heading: 'What Is a Good Spacebar CPS?',
+        paragraphs: [
+          'A good spacebar CPS is anywhere from 8 presses per second upward. Hit 8 and you are already past most people, who sit in the 5 to 7 range on a first try. Cross 12 and you are in the territory serious clickers train for, the same way they grind their mouse CPS. The reason the number runs lower than mouse clicking is simple: your thumb fires one muscle group in one direction, so there is no butterfly or jitter trick to double it.',
+          'Where the score actually earns its keep is in games. In Minecraft, bridging and jump-resets ride on how fast you can tap space, so a quick thumb directly feeds the same fights your [mouse CPS](/cps-test) decides. Platformers like Geometry Dash and Terraria lean on rapid jump spam during the hardest sections. If a level keeps killing you on a wall of jumps, your spacebar speed is often the bottleneck, not your timing. Want the full picture of your hardware first? Run the [keyboard test](/keyboard-test) to confirm every press is registering before you chase a higher number.',
         ],
       },
     ],
@@ -1396,6 +1405,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           'School taught you to add columns right to left with carrying, which is great on paper and terrible in your head, because it forces you to store every digit until the end. Mental calculators work left to right instead: for 47 + 38, take 47 + 30 = 77, then 77 + 8 = 85. The answer builds in the order you would say it, so there is almost nothing to hold.',
           'The same reframing works on multiplication. For 23 × 7, split it: 20 × 7 = 140, then 3 × 7 = 21, total 161. Each step is a fact you already know cold. Speed on this test is mostly about replacing stored-digit juggling with these running totals.',
+        ],
+      },
+      {
+        heading: 'The Two Things That Actually Decide Your Speed',
+        paragraphs: [
+          'Fast mental math comes down to two separate skills, and most people are limited by one but not the other. The first is retrieval: pulling a fact like 7 × 8 = 56 straight from memory instead of working it out. Anything you have to compute, rather than recall, costs you a full second or more on a test that gives you a fresh problem every few seconds.',
+          'The second is working memory, the mental scratchpad that holds the running total while you finish the rest of the sum. This is the same capacity the [number memory test](/number-memory) measures, and it is why people who score well there often calculate faster too. When a multi-step problem like 34 × 6 makes you lose your place, it is your scratchpad overflowing, not your arithmetic. The science behind that limit is broken down in the [digit span guide](/blog/digit-span-test). Train the retrieval side until your tables are instant, keep your steps small so the scratchpad never fills, and the speed follows.',
         ],
       },
     ],

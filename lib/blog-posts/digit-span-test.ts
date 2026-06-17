@@ -8,7 +8,7 @@ const post: BlogPost = {
   metaDescription:
     'The average adult forward digit span is 7 items (Miller 1956) but Cowan revised this to 4 pure chunks. See average scores by age, WAIS norms, and how Chao Lu memorized 67,890 digits of pi.',
   publishDate: '2026-06-14',
-  lastModified: '2026-06-14',
+  lastModified: '2026-06-17',
   toolLink: '/number-memory',
   toolName: 'Number Memory Test',
   coverImage: '/images/blog/digit-span-test.webp',
@@ -73,7 +73,7 @@ const post: BlogPost = {
     {
       heading: 'What Affects Your Digit Span Score',
       paragraphs: [
-        'Intelligence and academic outcomes track with span more than people expect. Digit span correlates with full-scale IQ at around r=0.43 in typical children, rising to 0.6-0.8 once learning difficulties are included in the sample. Working memory in turn predicts reading comprehension, mathematical aptitude, and performance on the ACT and SAT, which is why it shows up in so many assessment batteries.',
+        'Intelligence and academic outcomes track with span more than people expect. Digit span correlates with full-scale IQ at around r=0.43 in typical children, rising to 0.6-0.8 once learning difficulties are included in the sample. Working memory in turn predicts reading comprehension, mathematical aptitude, and performance on the ACT and SAT, which is why it shows up in so many assessment batteries. It is also the scratchpad behind quick mental arithmetic, so a strong span tends to show up as a faster [math speed test](/math-speed-test) score too.',
         'ADHD has a recognizable signature here, specifically a deficit in visuo-spatial working memory, so digit span scores commonly sit below average in ADHD populations. Age matters too. Span peaks in late adolescence around 16, holds for decades, then declines after 65, and working memory fades faster than the crystallized knowledge you accumulate over a lifetime. The same lifespan slope shows up in [cognitive decline by age](/blog/average-reaction-time-by-age) for processing speed.',
         'Emotional state quietly moves the number as well. High negative emotionality and anxiety both interfere with working memory, so test anxiety alone can pull your measured span below your true capacity. On the WAIS-IV working memory composite, males score slightly higher on average, though the practical gap is small.',
       ],

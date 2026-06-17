@@ -8,7 +8,7 @@ const post: BlogPost = {
   metaDescription:
     'Is 8, 10, 12, or 14 CPS a good score? Direct answers by skill level, percentile rankings, and the clicking techniques that push your number higher.',
   publishDate: '2026-05-21',
-  lastModified: '2026-06-08',
+  lastModified: '2026-06-17',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/what-is-a-good-cps-score.webp',
@@ -53,7 +53,7 @@ const post: BlogPost = {
         ],
       },
       trailingParagraphs: [
-        'In Minecraft 1.8.9 there is no attack cooldown, meaning more clicks directly increases hit registration probability. At 6 CPS incoming knockback is already reduced to 0.4%. The Kohi click test was originally created on the Kohi Minecraft server specifically to help players practice for Hardcore Factions and Practice PvP game modes. It has since become the standard benchmark tool across the entire Minecraft PvP community.',
+        'In Minecraft 1.8.9 there is no attack cooldown, meaning more clicks directly increases hit registration probability. At 6 CPS incoming knockback is already reduced to 0.4%. The Kohi click test was originally created on the Kohi Minecraft server specifically to help players practice for Hardcore Factions and Practice PvP game modes. It has since become the standard benchmark tool across the entire Minecraft PvP community. Clicking is only half of the fight though. Bridging and jump-resets run on raw thumb speed, so it is worth checking your [spacebar CPS](/spacebar-test) alongside your mouse number.',
         'In tactical shooters like Valorant and CS:GO the story reverses. Precise synchronized clicks are preferred over volume. Clicking too fast causes aim drift and ruins recoil control. The practical ceiling for FPS accuracy sits at 6-10 CPS, not because players cannot click faster, but because clicking faster makes you less effective.',
       ],
     },

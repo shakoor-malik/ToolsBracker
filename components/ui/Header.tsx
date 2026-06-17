@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { TOOLS, CATEGORY_HUBS } from '@/lib/constants'
+import SearchModal from '@/components/ui/SearchModal'
 
 interface HeaderProps {
   locale?: 'en' | 'es'
@@ -11,9 +12,22 @@ interface HeaderProps {
 
 export default function Header({ locale = 'en' }: HeaderProps) {
   const [catOpen, setCatOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const pathname = usePathname()
 
   const isEs = locale === 'es'
+
+  // Open search with Ctrl/Cmd+K from anywhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   // For es→en: strip the /es prefix. For en→es: only deep-link to /es/[tool] if a Spanish page exists for that tool.
   const toolId = pathname.slice(1)
@@ -23,6 +37,8 @@ export default function Header({ locale = 'en' }: HeaderProps) {
     : isToolPage ? `/es${pathname}` : '/es'
 
   return (
+    <>
+    <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} locale={locale} />
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_0_rgba(102,126,234,0.06)]">
       <div className="max-w-[1300px] mx-auto px-6 md:px-8 h-16 flex items-center gap-7">
         {/* Brand */}
@@ -104,6 +120,19 @@ export default function Header({ locale = 'en' }: HeaderProps) {
 
         {/* Right side */}
         <div className="ml-auto flex items-center gap-3">
+          {/* Search trigger */}
+          <button
+            onClick={() => setSearchOpen(true)}
+            aria-label={isEs ? 'Buscar' : 'Search'}
+            className="flex items-center gap-2 text-[#94a3b8] hover:text-[#667eea] hover:border-[#667eea] border border-[#e2e8f0] rounded-xl px-2.5 py-2 lg:pr-3 transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <span className="hidden lg:inline text-sm font-medium">{isEs ? 'Buscar' : 'Search'}</span>
+            <span className="hidden lg:inline text-[10px] font-bold border border-[#e2e8f0] rounded px-1 py-0.5 leading-none">⌘K</span>
+          </button>
+
           <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#4a5568]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot" />
             33 {isEs ? 'herramientas activas' : 'tools live'}
@@ -130,5 +159,6 @@ export default function Header({ locale = 'en' }: HeaderProps) {
         </div>
       </div>
     </header>
+    </>
   )
 }

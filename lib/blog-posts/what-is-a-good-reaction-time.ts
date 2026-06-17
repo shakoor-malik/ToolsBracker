@@ -5,9 +5,9 @@ const post: BlogPost = {
   slug: 'what-is-a-good-reaction-time',
   title: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
   metaTitle: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
-  metaDescription: 'Is 200ms, 197ms, or 170ms reaction time good for gaming? Direct answers with skill-level benchmarks, age comparisons, and gaming context.',
+  metaDescription: 'Is 200ms, 180ms, or 230ms reaction time good? Direct verdicts on every common score from 150ms to 300ms, plus skill benchmarks, the 273ms average, and gaming context.',
   publishDate: '2026-05-05',
-  lastModified: '2026-06-08',
+  lastModified: '2026-06-17',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/what-is-a-good-reaction-time.webp',
@@ -47,6 +47,25 @@ const post: BlogPost = {
       ],
     },
     {
+      heading: 'Is 180ms, 230ms, or 273ms a Good Reaction Time?',
+      paragraphs: [
+        '180ms is a fast reaction time. You are in competitive gamer territory here, the same band where most ranked Valorant and CS2 players live. It is quick enough to win a lot of duels on pure reaction, though the pros who average around 160ms will still edge you on the cleanest flicks. If you hit 180ms consistently, your reaction speed is not the thing holding your rank back.',
+        '230ms is a good, above-average result. It beats the untrained crowd that clusters around 250-300ms, and it holds up fine in most online games. It also sits in the band where a proper warm-up and a faster monitor can shave it under 200ms without any real training. If 230ms is your cold first-try number, your trained floor is probably lower than that.',
+        '273ms is the exact average, and that is not a guess. Across more than 81 million tests the median human reaction time lands at 273ms. So if you scored 273ms you are dead center, faster than half the people who have ever taken the test and slower than the other half. It is completely normal and the single most common place for an untrained adult to land.',
+      ],
+      table: {
+        headers: ['Score', 'Verdict', 'Where it puts you'],
+        rows: [
+          ['180ms', 'Fast', 'Competitive ranked players'],
+          ['230ms', 'Above average', 'Better than most untrained adults'],
+          ['273ms', 'Exactly average', 'The median across 81M+ tests'],
+        ],
+      },
+      trailingParagraphs: [
+        'Age shifts that average more than anything else on this list. A 273ms score is right on the mark for an adult in their late twenties but well below average for a teenager. The [average reaction time by age](/blog/average-reaction-time-by-age) breakdown shows exactly how the number drifts each decade, and the [reaction time statistics](/blog/reaction-time-statistics) post has the full data behind the 273ms median.',
+      ],
+    },
+    {
       heading: 'Good Reaction Time for Gaming',
       paragraphs: [
         'In Valorant and CS2, under 200ms is where competitive players land. Pro players in those games average around 160-180ms, fast enough to win duels on pure reaction without relying on reads or pre-aimed crosshair placement alone.',
@@ -81,6 +100,18 @@ const post: BlogPost = {
     {
       q: 'Is 250ms reaction time good?',
       a: '250ms is an average reaction time for most people. It is not slow but it puts you at a disadvantage in fast-paced games like Valorant or CS2. With consistent practice most people can improve by 30-50ms.',
+    },
+    {
+      q: 'Is 180ms a good reaction time?',
+      a: 'Yes, 180ms is a fast reaction time and sits in competitive gamer territory. It is the range most ranked Valorant and CS2 players land in. Pro players push it to around 160ms, but at 180ms your reaction speed is rarely the thing limiting your gameplay.',
+    },
+    {
+      q: 'Is 230ms a good reaction time?',
+      a: '230ms is a good, above-average reaction time. It is faster than the untrained average of 250-300ms and holds up in most online games. A warm-up and a 144Hz monitor can often pull it under 200ms without dedicated training.',
+    },
+    {
+      q: 'Is 273ms a good reaction time?',
+      a: '273ms is exactly the average human reaction time, based on the median of over 81 million tests. It is completely normal and the most common result for an untrained adult. You are faster than half of all testers and can usually improve by 30-50ms with practice.',
     },
     {
       q: 'What is a good reaction time for Valorant?',
