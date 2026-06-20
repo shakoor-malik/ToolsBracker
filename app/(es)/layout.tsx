@@ -14,8 +14,7 @@ const inter = Inter({
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
   subsets: ['latin'],
-  display: 'optional',
-  preload: false,
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -76,23 +75,26 @@ export default function SpanishRootLayout({ children }: { children: React.ReactN
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
-          crossOrigin="anonymous"
-        />
-        {/* Monetag Multitag */}
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="251690"
-          async
-          data-cfasync="false"
-        />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://quge5.com" />
       </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">
         {children}
         <Analytics />
         <SpeedInsights />
+        {/* Google AdSense — deferred so it doesn't contend for bandwidth during LCP */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
+        {/* Monetag Multitag — lazy-loaded after the page is interactive */}
+        <Script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="251690"
+          data-cfasync="false"
+          strategy="lazyOnload"
+        />
         {process.env.NODE_ENV === 'production' && (
           <>
             <Script
