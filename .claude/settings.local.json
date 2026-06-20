@@ -41,7 +41,27 @@
       "Bash(echo \"EXIT_CODE: $?\")",
       "Bash(dir \"E:\\\\WEBSITE\\\\toolsbracker-app\\\\public\\\\images\\\\blog\")",
       "Bash(git init *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(curl -s \"https://www.google.com/search?q=site:toolsbracker.com\" -H \"User-Agent: Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\")",
+      "Bash(curl -s \"https://www.google.com/search?q=site:toolsbracker.com\" -H \"User-Agent: Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\")",
+      "Bash(npx tsc *)",
+      "mcp__claude_ai_Google_Drive__read_file_content",
+      "PowerShell(Get-ChildItem -Recurse -Directory -Exclude node_modules,.next,.git | Select-Object -ExpandProperty FullName | ForEach-Object { $_.Replace\\('E:\\\\WEBSITE\\\\ToolsBracker-main\\\\ToolsBracker-main\\\\',''\\) } | Where-Object { $_ -notmatch 'node_modules|\\\\.next|\\\\.git' })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://docs.google.com/spreadsheets/d/1wM_LNuQkMIaHHmT9zRFPpiAtYtJD3XNDzGExPKdQHQA/export?format=csv&gid=599573862\" -UseBasicParsing -MaximumRedirection 5; $r.Content | Out-File -Encoding utf8 \"$env:TEMP\\\\sheet_599573862.csv\"; \"Status: $\\($r.StatusCode\\), Length: $\\($r.Content.Length\\)\" } catch { \"FAILED: $\\($_.Exception.Message\\)\" })",
+      "PowerShell($id = \"1wM_LNuQkMIaHHmT9zRFPpiAtYtJD3XNDzGExPKdQHQA\"; $names = @\\(\"1. Quick Wins\",\"2. Tool Page Rewrites\",\"3. New Content Queue\",\"4. Weekly Schedule\",\"5. Per-Page Checklist\"\\); foreach \\($n in $names\\) { $enc = [uri]::EscapeDataString\\($n\\); try { $r = Invoke-WebRequest -Uri \"https://docs.google.com/spreadsheets/d/$id/gviz/tq?tqx=out:csv&sheet=$enc\" -UseBasicParsing; $safe = $n -replace '[^a-zA-Z0-9]','_'; $r.Content | Out-File -Encoding utf8 \"$env:TEMP\\\\tb_$safe.csv\"; \"$n -> OK \\($\\($r.Content.Length\\) chars\\)\" } catch { \"$n -> FAILED: $\\($_.Exception.Message\\)\" } })",
+      "PowerShell(npm run *)",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "PowerShell(node \"$env:TEMP\\\\wc2.js\"; Get-Content \"C:\\\\Users\\\\PC\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\E--WEBSITE-ToolsBracker-main-ToolsBracker-main\\\\b5988f6b-df76-4cf5-b891-ba37d1218444\\\\tasks\\\\bv3dlsp8g.output\" -Tail 5)",
+      "PowerShell(node \"$env:TEMP\\\\wc2.js\")",
+      "PowerShell(node \"$env:TEMP\\\\wc3.js\")",
+      "PowerShell(git ls-files \"public/images/blog/\" | Select-String -Pattern '\\\\.\\(jpg|jpeg\\)$' | Select-Object -First 5; node \"$env:TEMP\\\\wc3.js\")",
+      "PowerShell($f = \"C:\\\\Users\\\\PC\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\E--WEBSITE-ToolsBracker-main-ToolsBracker-main\\\\b5988f6b-df76-4cf5-b891-ba37d1218444\\\\tasks\\\\b7zvbnk9x.output\"; $deadline = \\(Get-Date\\).AddMinutes\\(4\\); while \\(\\(Get-Date\\) -lt $deadline\\) { $tail = Get-Content $f -Tail 5 -ErrorAction SilentlyContinue; if \\($tail -match 'prerendered as static content|Failed to compile|Error'\\) { break }; Start-Sleep -Seconds 5 }; $tail)",
+      "PowerShell(git add *)",
+      "PowerShell(node \"$env:TEMP\\\\audit-tools.js\")",
+      "PowerShell(Get-Content *)"
     ]
   }
 }
