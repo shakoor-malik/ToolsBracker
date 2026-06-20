@@ -107,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://quge5.com" />
         <script
           type="application/ld+json"
@@ -118,12 +117,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Analytics />
         <SpeedInsights />
-        {/* Google AdSense — deferred so it doesn't contend for bandwidth during LCP */}
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
         {/* Monetag Multitag — lazy-loaded after the page is interactive */}
         <Script
           src="https://quge5.com/88/tag.min.js"
