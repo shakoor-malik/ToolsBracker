@@ -81,6 +81,13 @@ export default function SpanishRootLayout({ children }: { children: React.ReactN
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
           crossOrigin="anonymous"
         />
+        {/* Monetag Multitag */}
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="251690"
+          async
+          data-cfasync="false"
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">
         {children}
