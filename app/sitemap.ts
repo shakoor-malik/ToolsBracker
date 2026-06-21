@@ -14,6 +14,18 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'apm-test': new Date('2026-06-14'),
   'spacebar-test': new Date('2026-06-17'),
   'math-speed-test': new Date('2026-06-17'),
+  // Depth pass: added unique third sections + cited data (2026-06-21)
+  'key-reaction': new Date('2026-06-21'),
+  'number-memory': new Date('2026-06-21'),
+  'sequence-memory': new Date('2026-06-21'),
+  'verbal-memory': new Date('2026-06-21'),
+  'right-click-test': new Date('2026-06-21'),
+  'double-click-test': new Date('2026-06-21'),
+  'whack-a-mole': new Date('2026-06-21'),
+  'hearing-test': new Date('2026-06-21'),
+  '2048-game': new Date('2026-06-21'),
+  'scroll-speed': new Date('2026-06-21'),
+  'keyboard-test': new Date('2026-06-21'),
 }
 
 function toolLastModified(toolId: string): Date {

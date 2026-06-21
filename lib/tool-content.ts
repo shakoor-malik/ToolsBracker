@@ -128,6 +128,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Run this test a dozen times and watch the pattern. If double clicks appear when you made a single deliberate click, the switch is worn and the problem will only get worse. Some mice let you raise the debounce time in their software as a temporary patch, but a failing switch eventually needs a replacement mouse or a soldering iron.',
         ],
       },
+      {
+        heading: 'Where the 500-Millisecond Limit Comes From',
+        paragraphs: [
+          'That 500ms cutoff is not a law of nature, it is a value your operating system ships with. Windows exposes it as a setting it literally calls the double-click time, defaulting to 500 milliseconds, and any two clicks closer together than that get bundled into one double-click event. Click slower than the window and the OS hands the program two separate single clicks instead.',
+          'You can move that line yourself, and it is worth knowing why you might. Drag the slider toward fast and a worn mouse that fires accidental doubles starts registering them as two clicks again, which can buy a dying mouse a few more weeks. Drag it toward slow and people with limited hand mobility get a more forgiving window, which is exactly why it sits in the accessibility-adjacent mouse settings. The practical move: run this test, note your natural gap, then set your system threshold a comfortable margin above it so your real double-clicks always land while stray ones do not.',
+        ],
+      },
     ],
     cta: 'Suspect a worn switch or just want your fastest gap? The test above gives you the answer in milliseconds.',
     goodScore: 'A fast double-click registers in under 150ms between the two clicks. The Windows default double-click threshold is 500ms. Competitive mouse users can double-click in 80–120ms consistently. If your double-click test shows gaps above 500ms, you may need to adjust your system\'s double-click sensitivity.',
@@ -141,6 +148,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'What is double-click speed in ms?', a: 'Double-click speed refers to the maximum time allowed between two clicks for the OS to register them as a double-click. Windows default is 500ms. Fast users can achieve under 150ms in a double-click test.' },
       { q: 'My mouse keeps double-clicking by accident — why?', a: 'This is called "double-click glitch" and is a common hardware fault where the switch registers two signals from one physical click. Use this double-click test to confirm the issue before replacing the mouse.' },
       { q: 'How do I fix my mouse double-click speed?', a: 'In Windows, go to Settings > Bluetooth & devices > Mouse > Additional mouse settings and adjust the double-click speed slider. On macOS, go to System Settings > Mouse and adjust tracking/clicking options.' },
+      { q: 'What is a normal double-click speed in milliseconds?', a: 'Most people double-click with a gap of 150 to 300 milliseconds between the two clicks, comfortably inside the 500ms default window every operating system uses. Under 150ms is fast, gamer-level finger control. If your natural gap creeps above 400ms, raising your system double-click time a little stops the OS from splitting your double-clicks into two single clicks.' },
     ],
     relatedTools: ['cps-test', 'right-click-test', 'mouse-accuracy', 'jitter-click-test'],
   },
@@ -178,6 +186,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Outside Minecraft, think of every game where you spam an ability or repeatedly aim-toggle. Building up your ring finger from 4 to 7 CPS is one of the few hand-speed gains that comes quickly, because the finger starts so undertrained that even a week of short daily bursts shows on the counter.',
         ],
       },
+      {
+        heading: 'The Anatomy Working Against Your Ring Finger',
+        paragraphs: [
+          'There is a physical reason your right-click number lags your left, and it is not weakness, it is wiring. Your ring finger is tethered to its neighbors by bands of connective tissue linking the tendons on the back of your hand, called the juncturae tendinum. Lay your hand flat and try to lift only the ring finger while the others stay down. Notice how little independent travel it has. That same tether limits how fast it can fire in isolation on a mouse button.',
+          'This is also why the early gains come fast. The ring finger is rarely asked to work alone in daily life, so it starts badly undertrained rather than badly built. Short, deliberate right-click bursts teach the muscles to recruit it independently, and most people climb from four to seven CPS inside a week or two before the curve flattens. After that the tendon anatomy sets a genuine ceiling that no amount of grinding fully removes, so do not be discouraged when progress stalls.',
+        ],
+      },
     ],
     cta: 'Your ring finger is probably better than you think. Run the right click test above and check it against the table.',
     goodScore: 'Most people achieve 4–6 right-click CPS since the ring finger is weaker than the index finger. Trained users can reach 7–9 right-click CPS.',
@@ -190,6 +205,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Is right-click speed important for gaming?', a: 'In games like Minecraft, right-click is used for placing blocks, and high right-click CPS improves bridging speed. In shooters, right-click is often the aim-down-sights control where consistent speed matters.' },
       { q: 'Why is right-click CPS lower than left-click?', a: 'The ring finger has less independent dexterity than the index finger due to shared tendons. With practice the gap narrows, but most people are naturally slower on the right button.' },
       { q: 'How do I increase my right-click speed?', a: 'Targeted ring-finger exercises help: tap the ring finger independently on a hard surface for 30 seconds daily, and practice right-clicking in 5-second bursts with deliberate focus on reducing travel distance. A mouse with a lighter right-button actuation force also helps significantly.' },
+      { q: 'Why can I right-click faster on some mice than others?', a: 'Right-button actuation force and travel vary a lot between mice. A lighter, crisper right switch lets your weaker ring finger trigger it with less effort, so your CPS climbs without any change in your hand. If your right-click score feels capped, testing on a mouse with lighter switches often unlocks a noticeable jump.' },
     ],
     relatedTools: ['cps-test', 'double-click-test', 'jitter-click-test', 'mouse-accuracy'],
   },
@@ -402,6 +418,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         },
         note: 'If your misses cluster on the edges of the board, you are staring at the center instead of letting peripheral vision do the spotting.',
       },
+      {
+        heading: 'The Edge Trick: Stop Staring at the Center',
+        paragraphs: [
+          'The single biggest score jump in this game comes from where you point your eyes, not how fast your hand is. Beginners lock their gaze on the middle and chase each mole with a hard, direct look, which means every target near the edge costs an extra eye movement before the hand can even start. Strong players soften their focus on the center and let peripheral vision flag the movement anywhere on the board.',
+          'This is a trainable advantage with real evidence behind it. Research by Green and Bavelier found that action-game players develop a wider useful field of view, the zone where they can detect and act on a target without moving their eyes, than people who do not play. That is exactly the skill this game rewards. Park your cursor near the center, hold a relaxed gaze, and react to the flash of motion in your periphery rather than hunting mole by mole. Your hits-per-round climb the moment you stop tunneling on one spot.',
+        ],
+      },
     ],
     cta: 'One round takes under a minute. See which band you fall into before the moles speed up on you.',
     goodScore: 'Beginners typically score 15–25 moles per round. Experienced players reach 30–45. Scores above 50 represent sharp reaction time and good cursor tracking.',
@@ -574,6 +597,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'A used keyboard is worth testing before money changes hands. Thirty seconds on this tester reveals problems a visual inspection never will, and a board that passes every key with consistent feel has plenty of life left regardless of its age.',
         ],
       },
+      {
+        heading: 'Ghosting, Rollover, and the USB Six-Key Wall',
+        paragraphs: [
+          'If a key fails to register only while you are holding several others, the fault is not a broken switch, it is rollover. Cheap keyboards share wiring between groups of keys arranged in a grid, and certain simultaneous combinations collide and get dropped, the effect gamers call ghosting. Run this tester while mashing W, A, Space and Shift together and a budget board will quietly swallow one of them.',
+          'The fix has a name: n-key rollover, or NKRO, where every switch reports independently no matter how many are held at once. There is a twist worth knowing. The basic USB boot protocol, the mode that lets a keyboard work in a BIOS screen before any drivers load, can only report six normal keys plus modifiers at a time, which is where the term "6KRO" comes from. True NKRO boards switch into a fuller USB report mode to break past that six-key wall. For ordinary typing it almost never matters, but for chord-heavy games it is the difference between an input landing and silently vanishing.',
+        ],
+      },
     ],
     cta: 'Spilled something? Bought second-hand? Tap through every key above and know for sure in under a minute.',
     goodScore: 'Every key on your keyboard should register. If any key does not highlight, it may have a hardware fault, debris under the keycap, or a driver issue.',
@@ -586,6 +616,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Why does my keyboard test show some keys not working?', a: 'Possible causes include debris under the keycap, a faulty switch, keyboard firmware issue, or a driver problem. Try cleaning first, then testing with another device to isolate the problem.' },
       { q: 'What is keyboard ghosting?', a: 'Ghosting occurs when a keyboard fails to register certain key combinations pressed simultaneously. Gaming keyboards with N-key rollover (NKRO) prevent ghosting by registering every key independently.' },
       { q: 'What is N-key rollover (NKRO) and do I need it?', a: 'N-key rollover means the keyboard can register every key pressed simultaneously, no matter how many are held at once. Most gaming keyboards offer 6-key or full N-key rollover. For gaming and fast typing, NKRO prevents missed inputs when multiple keys are pressed together — particularly important for chord-heavy games and shortcuts.' },
+      { q: 'How many keys should I be able to press at once?', a: 'On a basic keyboard, often only six normal keys plus modifiers register together, a limit that comes from the standard USB boot protocol. Gaming keyboards with n-key rollover (NKRO) lift that cap so every key reports independently. Press several keys at once on this tester: if one stops highlighting, your board has a rollover limit you may hit in fast-paced games.' },
     ],
     relatedTools: ['typing-speed', 'key-reaction', 'spacebar-test', 'apm-test'],
   },
@@ -622,6 +653,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Rhythm games push it even harder. An osu!mania or beatmap player is effectively running hundreds of key reaction trials per song, and top players develop keypress timing tight enough that their variance, not their average, becomes the limiting factor. If you main either genre, this test is a direct measure of your core mechanic.',
         ],
       },
+      {
+        heading: 'Simple Reaction vs Choice Reaction',
+        paragraphs: [
+          'This test measures simple reaction time: one signal, one key, no decision. That is the fastest kind of reaction a human produces, which is why your number here looks better than it feels in an actual match. The moment a game asks you to choose between options, the clock changes.',
+          'In 1952 the psychologist W. E. Hick measured exactly how much. His finding, now called Hick\'s Law, is that your reaction time climbs in proportion to the logarithm of the number of choices you face. Two equally likely options cost more than one, four cost more than two, and the penalty keeps stacking. A CS2 player deciding which of three angles to clear, or an osu!mania player choosing between four columns, is paying that tax on every input. Training the simple reaction you measure here lowers the floor, but the choice layer stacked on top is a separate skill, built only by repping the actual game.',
+        ],
+      },
     ],
     cta: 'Finger on the key, eyes on the screen. Find your keypress speed above and see how it compares to your mouse hand.',
     goodScore: 'Keyboard reaction time averages 200–270ms. Because pressing a key involves more travel than clicking, it is typically slightly slower than mouse reaction time. Under 180ms is excellent.',
@@ -634,6 +672,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Is keyboard reaction time different from mouse reaction time?', a: 'Yes. Key pressing requires slightly more finger travel than a mouse click, adding 10–30ms on average. The cognitive reaction time is the same, but the mechanical execution differs.' },
       { q: 'What is a good keyboard reaction time for gaming?', a: 'For competitive gaming, under 200ms keyboard reaction time is solid. Rhythm game players often achieve 150–180ms. The mechanical switch type also matters — linear and short-travel switches (like Cherry MX Speed or Razer Yellow) can shave 10–15ms off hardware latency versus heavier tactile switches.' },
       { q: 'Does monitor refresh rate affect keyboard reaction test results?', a: 'Yes, but less than for mouse-based reaction tests. A 60Hz monitor adds up to 16ms of display latency per frame. At 144Hz, this drops to under 7ms. If you are testing keyboard reaction time seriously, a high refresh rate monitor gives more precise stimulus timing and more accurate results.' },
+      { q: 'Why is my in-game reaction slower than my key reaction test score?', a: 'This test is a simple reaction: you already know which key to press, so you only wait for the signal. Games almost always demand a choice reaction, where you first identify what is happening and decide how to respond. Hick\'s Law shows that decision step adds time for every extra option on the table, which is why a 180ms test score can feel like 300ms when three things could happen at once.' },
     ],
     relatedTools: ['reaction-time', 'typing-speed', 'spacebar-test', 'keyboard-test'],
   },
@@ -672,6 +711,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           'The most famous digit span experiment ran at Carnegie Mellon, where researchers Chase and Ericsson paid an ordinary student, a distance runner known as SF, to practice digit recall for an hour at a time over two years. He started at a normal 7 digits. By the end he could recall sequences of around 80.',
           'His trick was encoding digit groups as running times: 3492 became "3 minutes 49.2 seconds, near world-record mile pace." The finding matters because his basic memory never changed. Tested on letters instead of digits, he dropped right back to normal. Capacity is fixed, but encoding is trainable without limit, which is exactly why chunking works on this test.',
+        ],
+      },
+      {
+        heading: 'Was Miller Wrong? The Modern Number Is Four',
+        paragraphs: [
+          'Miller\'s seven plus or minus two is the most quoted figure in all of psychology, and it is also half outdated. In 2001 the memory researcher Nelson Cowan reviewed decades of newer experiments and argued that the brain\'s true storage limit, once you strip out rehearsal and chunking, sits closer to four items, give or take one. The famous seven was inflated by tricks your brain runs automatically.',
+          'That gap explains your score perfectly. When you silently repeat the digits as they flash, you are using the phonological loop to refresh them, which props the number back up toward seven. When a sequence arrives too fast to rehearse, you fall back toward that raw limit of four. It is also why chunking is so powerful here: grouping 4 9 2 7 into "forty-nine, twenty-seven" turns four items into two, and suddenly there is room to spare. The full story of how the number shrank from seven to four is in the [digit span guide](/blog/digit-span-test).',
         ],
       },
     ],
@@ -724,6 +770,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         },
         note: 'Scores jump noticeably between your first and fifth session as you settle on a grouping strategy, so do not judge yourself on round one.',
       },
+      {
+        heading: 'How This Compares to the Clinical Corsi Test',
+        paragraphs: [
+          'The lab version of this test is the Corsi block-tapping task, used by neuropsychologists since 1971 to measure visuospatial span. There is one key difference. In the clinical Corsi test an examiner taps the blocks and you reproduce the order cold, whereas here the whole pattern flashes for you on a clean grid. That makes the on-screen version a little kinder, which is why people clear more steps here than the raw Corsi norms predict.',
+          'In the standardized data from [Kessels and colleagues (2000)](https://pubmed.ncbi.nlm.nih.gov/11296689/), the average healthy adult forward Corsi span is about five to six blocks. Reproducing a sequence backward drops roughly one block below that, because reversing the order forces you to actively manipulate the trace instead of replaying it. You can feel that gap yourself: take your best run here and try to recall it in reverse. The length you can hold falls immediately, and that drop is your visuospatial sketchpad switching from playback into real work.',
+        ],
+      },
     ],
     cta: 'The board is about to flash. Watch closely above and see how deep your sequence runs.',
     goodScore: 'Beginners typically reach sequences of 5–7 steps. The average person can reliably reproduce 8–10 steps. Above 12 steps is excellent visual-sequential memory.',
@@ -773,6 +826,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
             ['40+', 'Excellent, top-tier verbal memory'],
           ],
         },
+      },
+      {
+        heading: 'Why the Test Quietly Gets Harder as You Go',
+        paragraphs: [
+          'Almost nobody fails this test in the first ten words, and almost everybody fails it eventually. That is not just fatigue, it is built into the design. Every word you mark as seen joins a growing pile of familiar items, and that pile starts working against you. Psychologists call it proactive interference: the more similar things you have already stored, the harder it becomes to tell whether the word in front of you is genuinely new or merely feels familiar because of the crowd behind it.',
+          'Early on, a fresh word stands out cleanly against a near-empty background, so the call is obvious. By word forty, both the seen pile and the new pile have swollen, the familiarity signals blur together, and a brand-new word can trigger the same recognition glow as one you saw ten rounds ago. That misfire is the false alarm that ends most runs. Knowing the trap buys you a little edge: when a word feels only vaguely familiar rather than sharply remembered, that faint signal is usually interference, and the honest answer is new.',
+        ],
       },
     ],
     cta: 'Seen or new? It sounds trivial until word forty. Start the streak above.',
@@ -1080,6 +1140,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'That story is this test in real life. If you can still catch tones above 16 kHz as an adult, your high-frequency hair cells are in great shape. Protect them: they do not grow back, and loud headphone sessions are the most common way younger people burn through them early.',
         ],
       },
+      {
+        heading: 'How Loud Is Too Loud, in Actual Numbers',
+        paragraphs: [
+          'High-frequency loss is not only about age, it is about dose, and the dose is measurable. The US [NIOSH](https://www.cdc.gov/niosh/about/index.html) safe-exposure guideline is 85 decibels averaged over an eight-hour day. The catch is the exchange rate: every 3-decibel increase cuts the safe time in half. So 88 dB is fine for four hours, 91 dB for two, and a 100 dB concert or subway platform starts doing damage in well under fifteen minutes.',
+          'Headphones are where most younger people blow that budget without noticing. Plenty of phones push past 100 dB at full volume, so a single loud commute can exceed an entire day\'s safe dose. The hair cells that pick up the high tones in this test sit closest to the cochlea\'s entrance and take the hardest hit, and once they die they never regrow. Keeping headphone volume near 60 percent and taking quiet breaks is the whole prevention strategy, and it is the difference between still hearing 16 kHz at forty and losing it at twenty-five.',
+        ],
+      },
     ],
     cta: 'Headphones on, volume moderate, room quiet. Find the exact frequency where your hearing stops.',
     goodScore: 'Children can hear up to 20,000 Hz. By age 25, most people lose 18,000+ Hz. By 40, 16,000 Hz is often the upper limit. Still hearing tones above 16,000 Hz as an adult indicates excellent hearing preservation.',
@@ -1092,6 +1159,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'What frequencies can the average person hear?', a: 'The human hearing range is 20 Hz to 20,000 Hz. However, the upper limit decreases with age. Most adults in their 30s can hear up to approximately 15,000–17,000 Hz.' },
       { q: 'Is this hearing test medically accurate?', a: 'This is a casual screening tool, not a clinical audiogram. It gives a general indication of high-frequency hearing ability. For medical diagnosis of hearing loss, consult an audiologist.' },
       { q: 'What frequency can most adults hear?', a: 'Healthy young adults can hear up to 20,000 Hz. By age 25 most people lose the ability to hear above 18,000 Hz. By 50 most cannot hear above 14,000 Hz. This test plays frequencies from high to low to find your personal limit.' },
+      { q: 'Can I get my high-frequency hearing back once it is gone?', a: 'No. The tiny hair cells in the cochlea that detect high frequencies do not regenerate in humans, so noise-related and age-related high-frequency loss is permanent. That is why this test is most useful as an early-warning check: if you can still hear above 16 kHz, the goal is to protect what you have with moderate volume and hearing protection in loud places.' },
     ],
     relatedTools: ['headphone-test', 'microphone-test', 'color-blind-test'],
   },
@@ -1313,6 +1381,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         },
         note: 'The single most damaging move at any level is the desperation swipe away from your anchor corner. One bad direction can undo fifty good moves.',
       },
+      {
+        heading: 'What the Best 2048 Bots Taught Us About Strategy',
+        paragraphs: [
+          'Because Cirulli open-sourced the game, programmers spent years building bots to crush it, and the strongest ones quietly confirm the strategy humans stumble toward by feel. The best public solvers use an algorithm called expectimax, which weighs every possible move against the random tile that might spawn next. Tuned versions reach the 32768 tile in roughly 80 percent of games and even touch the near-mythical 65536 tile around 3 percent of the time, with no undos.',
+          'What matters is how they win. The bots reward themselves for keeping the largest tile pinned in one corner and the row beside it sorted in descending order, the snake pattern, and they almost never make the move that breaks it. That is the same advice every human guide gives, arrived at independently by a machine optimizing for score. The takeaway for your own runs is blunt: you rarely lose 2048 by missing a clever merge, you lose it the instant you panic-swipe away from your corner and let the big tile float free.',
+        ],
+      },
     ],
     cta: 'Ninety percent of new tiles are 2s. Use that knowledge on the board above and push past your old best.',
     goodScore: 'Reaching the 2048 tile is the primary goal, achieved by roughly 1 in 3 casual players. Strong players reach 4096 or 8192. Theoretical maximum in a 4x4 grid is 131072.',
@@ -1325,6 +1400,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Is 2048 solvable every time?', a: 'No. Some board states are unwinnable regardless of play. However, with good strategy (corner technique), you can reach 2048 in the majority of games.' },
       { q: 'What is the highest possible tile in 2048?', a: 'In a standard 4x4 grid, the theoretical maximum tile is 131072 (2^17). Reaching it requires near-perfect play throughout the entire game.' },
       { q: 'What happens after you reach the 2048 tile?', a: 'The game congratulates you but continues — you can keep merging tiles beyond 2048 to reach 4096, 8192, and higher. The game only ends when the board fills completely with no valid merges available, regardless of the highest tile you have reached.' },
+      { q: 'What is the best first move in 2048?', a: 'Pick one corner before you start and commit to building your biggest tile there for the entire game. Most strong players favor a bottom corner and only ever swipe down and sideways, treating the up swipe as an emergency they almost never use. Choosing the corner first is what turns random merging into a repeatable strategy.' },
     ],
     relatedTools: ['snake-game', 'coreball', 'memory-match', 'math-speed-test'],
   },
@@ -1593,6 +1669,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           ],
         },
         note: 'OS settings multiply everything here: raising lines-per-notch in Windows or enabling pointer-coupled scrolling acceleration can double your numbers on identical hardware.',
+      },
+      {
+        heading: 'The Hidden Number Behind Every Scroll: 120',
+        paragraphs: [
+          'Under the hood, a classic mouse wheel does not report distance, it reports notches, and each notch sends a fixed value Windows calls WHEEL_DELTA, equal to 120. Your operating system multiplies that by your lines-per-notch setting to decide how far the page jumps. This is why the same physical flick can crawl on one machine and rocket on another: you are changing the multiplier, not the wheel itself.',
+          'Modern high-resolution wheels broke that ceiling by reporting fractions of 120, sending many tiny steps instead of one chunky notch. The result is the smooth pixel-by-pixel glide you feel on a recent laptop trackpad or a premium mouse, and it is why those devices post wildly higher numbers on this test. If your scrolling feels jerky and stepped rather than fluid, you are almost certainly on older 120-step hardware, and no software setting fully smooths that out. Only newer hardware does.',
+        ],
       },
     ],
     cta: 'Flick it like you mean it. The tracker above clocks your true pixels per second.',
