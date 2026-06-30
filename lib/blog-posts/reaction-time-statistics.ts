@@ -3,8 +3,8 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'reaction-time-statistics',
   title: 'Reaction Time Statistics: World Records, Averages, and What Your Score Actually Means',
-  metaTitle: 'Reaction Time Statistics: Averages and World Records',
-  metaDescription: 'The average human reaction time is 273ms based on 81 million tests. World records, percentile tables, and what 200ms, 250ms, or 300ms actually means for you.',
+  metaTitle: 'Average Reaction Time Is 273ms — Not 200ms (81M Tests)',
+  metaDescription: 'Across 81M tests the median is 273ms, not the 200ms most people assume. See world records, percentiles and where you land. Test yours free, no signup.',
   publishDate: '2026-05-01',
   lastModified: '2026-05-01',
   toolLink: '/reaction-time',

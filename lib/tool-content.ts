@@ -2,8 +2,8 @@ import type { ToolContent } from './types'
 
 export const TOOL_CONTENT: Record<string, ToolContent> = {
   'cps-test': {
-    pageTitle: 'CPS Test — Free Click Speed Test (Instant Results)',
-    metaDescription: 'Free CPS Test — measure clicks per second online. Instant results, 1s to 100s test durations. See your skill rating and compare with gamers worldwide.',
+    pageTitle: 'CPS Test — Clicks Per Second (1s, 5s, 10s, 100s)',
+    metaDescription: 'Free CPS test to measure your clicks per second over 1, 5, 10, 30, 60 or 100 seconds. Instant score and rating, no signup. How fast can you click?',
     whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Based on data from thousands of tests on ToolsBracker, most users score between 6–10 CPS, with competitive players pushing well beyond that using advanced techniques.',
     howTo: [
       'Select your test duration (1, 2, 5, 10, 15, 30, 60, or 100 seconds)',
@@ -310,7 +310,8 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'reaction-time': {
-    metaDescription: 'Reaction Time Test — measure your visual reaction speed in milliseconds. Compare your score to average human and pro gamer benchmarks. Free online test.',
+    pageTitle: 'Reaction Time Test — Are You Faster Than 273ms?',
+    metaDescription: 'Free reaction time test — click the moment the screen turns green and measure your reflexes in ms. The average is 273ms. Can you beat it? No signup.',
     whatIs: 'The Reaction Time Test (also called a reflex test or response time test) measures how quickly you can respond to a visual stimulus — specifically, how fast you click after the screen changes color. It measures your visual reaction time in milliseconds, a key metric in competitive gaming, sports, and driving safety. Based on data from thousands of reaction time tests, the average user scores between 200–260ms, with trained gamers consistently reaching 150–200ms.',
     howTo: [
       'Click the start button to begin',

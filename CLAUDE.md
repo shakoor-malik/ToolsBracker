@@ -114,3 +114,7 @@ When creating a new blog post, decide whether to add `showInlineTool: true` base
 - Push to `main` → auto-deploys on Vercel
 - Run `npm run build` locally before pushing
 - See `.claude/deployment-agent.md` for full checklist
+
+## Performance
+- Page speed is judged per-URL on mobile field/CrUX data, not the homepage lab score. Tool pages inherit the layout, so fix layout-level issues there.
+- Load all third-party scripts (ads, analytics) via `next/script` with `strategy="lazyOnload"` (or `afterInteractive` for ads), NEVER a raw `<script>` in `<head>`. See [[homepage-speed-fix]].

@@ -3,8 +3,8 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'what-is-a-good-wpm',
   title: 'What Is a Good WPM? Typing Speed Benchmarks Explained',
-  metaTitle: 'What Is a Good WPM? Typing Speed Benchmarks Explained',
-  metaDescription: 'The average WPM is 40. What is a good wpm? 60+ is solid, 80+ is fast, 100+ is pro. Full breakdown by level, job type, and gamer — test yours free on ToolsBracker.',
+  metaTitle: 'Is Your WPM Good? 40 Average, 80 Fast, 100 Pro',
+  metaDescription: '40 WPM is average, 60+ is solid, 80+ is fast and 100+ is pro. See what a good WPM is by level, job and gamer. Test yours free, no signup.',
   publishDate: '2026-04-29',
   lastModified: '2026-04-29',
   toolLink: '/typing-speed',

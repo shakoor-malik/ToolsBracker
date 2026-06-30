@@ -74,20 +74,10 @@ export const metadata: Metadata = {
 export default function SpanishRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://quge5.com" />
-      </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">
         {children}
         <Analytics />
         <SpeedInsights />
-        {/* Monetag Multitag — lazy-loaded after the page is interactive */}
-        <Script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="251690"
-          data-cfasync="false"
-          strategy="lazyOnload"
-        />
         {process.env.NODE_ENV === 'production' && (
           <>
             <Script

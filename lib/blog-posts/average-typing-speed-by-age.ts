@@ -3,8 +3,8 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'average-typing-speed-by-age',
   title: 'Average Typing Speed by Age — WPM Benchmarks for Every Generation',
-  metaTitle: 'Average Typing Speed by Age: WPM Benchmarks',
-  metaDescription: 'Average typing speed by age: kids type 10-25 WPM, teens 30-45, adults peak at 50-70 WPM in their 20s-30s. Full WPM benchmarks by age group and profession. Test yours free.',
+  metaTitle: 'Average Typing Speed by Age: Is Yours Above 52 WPM?',
+  metaDescription: 'The global average is 52 WPM across 136M keystrokes. See typing speed by age from kids to 60+ and check whether you beat it. Test yours free, no signup.',
   publishDate: '2026-05-01',
   lastModified: '2026-05-01',
   toolLink: '/typing-speed',

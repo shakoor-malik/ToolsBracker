@@ -3,8 +3,8 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'average-reaction-time-by-age',
   title: 'Average Reaction Time by Age',
-  metaTitle: 'Average Reaction Time by Age',
-  metaDescription: 'The average human reaction time is 200-250ms. See reaction time benchmarks by age group, understand what counts as fast, and test yours free on ToolsBracker.',
+  metaTitle: 'Average Reaction Time by Age: Chart + Where You Rank (2026)',
+  metaDescription: 'Reaction time peaks at 24 and slows each decade after. See the full average reaction time by age chart and find where you rank. Test yours free, no signup.',
   publishDate: '2026-04-28',
   lastModified: '2026-06-12',
   toolLink: '/reaction-time',

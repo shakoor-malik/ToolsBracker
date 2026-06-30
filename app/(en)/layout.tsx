@@ -107,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://quge5.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
@@ -117,13 +116,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Analytics />
         <SpeedInsights />
-        {/* Monetag Multitag — lazy-loaded after the page is interactive */}
-        <Script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="251690"
-          data-cfasync="false"
-          strategy="lazyOnload"
-        />
         {process.env.NODE_ENV === 'production' && (
           <>
             <Script

@@ -4,8 +4,8 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'what-is-a-good-reaction-time',
   title: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
-  metaTitle: 'Is 200ms, 197ms, or 170ms Reaction Time Good?',
-  metaDescription: 'Is 200ms, 180ms, or 230ms reaction time good? Direct verdicts on every common score from 150ms to 300ms, plus skill benchmarks, the 273ms average, and gaming context.',
+  metaTitle: 'Is 200ms a Good Reaction Time? Gamer Benchmark Chart',
+  metaDescription: '200ms is competitive, under 180ms is pro and 250ms is average. See the full reaction time benchmark chart by skill. Test yours free, no signup.',
   publishDate: '2026-05-05',
   lastModified: '2026-06-17',
   toolLink: '/reaction-time',
