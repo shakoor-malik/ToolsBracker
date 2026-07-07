@@ -74,15 +74,21 @@ export const metadata: Metadata = {
 export default function SpanishRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <head>
+        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot; loader is inline and injects a deferred script, so it doesn't block render */}
+        <script
+          data-grow-initializer=""
+          dangerouslySetInnerHTML={{
+            __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">
         {children}
         <Analytics />
         <SpeedInsights />
         {process.env.NODE_ENV === 'production' && (
           <>
-            <Script id="grow-me-es" strategy="afterInteractive" data-grow-initializer="">
-              {`!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`}
-            </Script>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
               strategy="lazyOnload"
