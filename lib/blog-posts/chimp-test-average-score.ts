@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Find out what the average chimp test score is, what a good score looks like, and how your memory stacks up. Take the free test on ToolsBracker.',
   publishDate: '2026-05-06',
   lastModified: '2026-05-06',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/chimp-test',
   toolName: 'Chimp Memory Test',
   coverImage: '/images/blog/chimp-test-average-score.webp',

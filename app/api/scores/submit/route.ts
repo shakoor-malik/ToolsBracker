@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSupabase } from '@/lib/supabase'
 import { SCORE_CONFIG } from '@/lib/leaderboard'
+import { isNameAllowed } from '@/lib/moderation'
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,6 +19,9 @@ export async function POST(req: NextRequest) {
     const cleanName = String(player_name).trim()
     if (cleanName.length < 2 || cleanName.length > 20) {
       return NextResponse.json({ error: 'Name must be 2-20 characters' }, { status: 400 })
+    }
+    if (!isNameAllowed(cleanName)) {
+      return NextResponse.json({ error: 'That name is not allowed — please choose a different one' }, { status: 400 })
     }
 
     const cleanCountry = String(country).toUpperCase().slice(0, 2)

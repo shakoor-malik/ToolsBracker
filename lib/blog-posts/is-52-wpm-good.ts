@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Yes, 52 WPM is exactly the global average. See what every WPM score means, what percentile you are in, and how long to reach the next level.',
   publishDate: '2026-05-25',
   lastModified: '2026-05-25',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/typing-speed',
   toolName: 'Typing Speed Test',
   coverImage: '/images/blog/is-52-wpm-good.webp',

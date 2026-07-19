@@ -9,6 +9,8 @@ const post: BlogPost = {
     'A good CPS score is 6–10 for most and 14+ for pros using jitter or butterfly clicking. See every tier and find your rank. Test your CPS free, no signup.',
   publishDate: '2026-05-21',
   lastModified: '2026-06-17',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/what-is-a-good-cps-score.webp',

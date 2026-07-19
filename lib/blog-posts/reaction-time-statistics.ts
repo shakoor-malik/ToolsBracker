@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Across 81M tests the median is 273ms, not the 200ms most people assume. See world records, percentiles and where you land. Test yours free, no signup.',
   publishDate: '2026-05-01',
   lastModified: '2026-05-01',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/reaction-time-percentile.webp',

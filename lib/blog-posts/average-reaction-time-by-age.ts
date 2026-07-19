@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Reaction time peaks at 24 and slows each decade after. See the full average reaction time by age chart and find where you rank. Test yours free, no signup.',
   publishDate: '2026-04-28',
   lastModified: '2026-06-12',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/reaction-time-blog.webp',

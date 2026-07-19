@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Learn how to drag click step by step. The friction technique that hits 25-40 CPS in Minecraft PvP. Check mouse compatibility and test your drag click speed free.',
   publishDate: '2026-05-02',
   lastModified: '2026-05-02',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/drag-click-test',
   toolName: 'Drag Click Test',
   coverImage: '/images/blog/drag-click-guide.webp',

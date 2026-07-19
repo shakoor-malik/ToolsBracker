@@ -14,6 +14,7 @@ export default function AChampsCTA() {
         />
       </div>
       <div className="flex flex-col gap-2 text-center sm:text-left w-full sm:w-auto">
+        <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#a0aec0]">Affiliate Partner</p>
         <p className="text-white font-bold text-sm leading-snug">Take Your Training Off-Screen</p>
         <p className="text-[#a0aec0] text-xs leading-relaxed">
           Elite reaction sensors used by professional clubs. Use code{' '}
@@ -22,11 +23,14 @@ export default function AChampsCTA() {
         <a
           href="https://a-champs.com?sca_ref=11206237.kUOeLuEMXfA1ZW"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="sponsored noopener noreferrer"
           className="self-center sm:self-start mt-1 px-4 py-2 rounded-xl bg-[#667eea] text-white font-semibold text-sm hover:bg-[#5a6fd8] transition-colors"
         >
           Shop ROX Sensors
         </a>
+        <p className="text-[#718096] text-[10px] leading-relaxed">
+          Affiliate link — if you buy through it, we may earn a commission at no extra cost to you.
+        </p>
       </div>
     </div>
   )

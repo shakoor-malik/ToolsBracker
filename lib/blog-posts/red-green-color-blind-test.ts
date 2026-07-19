@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Learn what red-green color blindness is, the 4 subtypes, what people actually see, and take a free red green color blind test on ToolsBracker.',
   publishDate: '2026-05-13',
   lastModified: '2026-05-13',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/red-green-color-blind-test.webp',

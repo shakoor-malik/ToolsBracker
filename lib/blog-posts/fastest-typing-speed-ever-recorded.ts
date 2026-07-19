@@ -9,6 +9,8 @@ const post: BlogPost = {
     'The fastest verified typing speed is 317.79 WPM by przewodowy in 2026. See every record from 1888 to today, what happened to the Guinness record, and what separates elite from average typists.',
   publishDate: '2026-05-25',
   lastModified: '2026-05-25',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/typing-speed',
   toolName: 'Typing Speed Test',
   coverImage: '/images/blog/fastest-typing-speed-ever-recorded.webp',

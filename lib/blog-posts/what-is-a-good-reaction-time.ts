@@ -8,6 +8,8 @@ const post: BlogPost = {
   metaDescription: '200ms is competitive, under 180ms is pro and 250ms is average. See the full reaction time benchmark chart by skill. Test yours free, no signup.',
   publishDate: '2026-05-05',
   lastModified: '2026-06-17',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/what-is-a-good-reaction-time.webp',

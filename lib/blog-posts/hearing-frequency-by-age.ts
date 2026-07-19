@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out what hearing frequency range is normal at each age, why high frequencies decline first, and what sounds disappear as you get older.',
   publishDate: '2026-05-15',
   lastModified: '2026-05-15',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/hearing-test',
   toolName: 'Hearing Age Test',
   coverImage: '/images/blog/hearing-frequency-by-age.webp',

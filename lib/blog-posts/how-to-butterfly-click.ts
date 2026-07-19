@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Learn how to butterfly click step by step. Two fingers, 14-22 CPS, built for Minecraft PvP. Test your butterfly clicking speed free on ToolsBracker.',
   publishDate: '2026-05-02',
   lastModified: '2026-06-12',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/butterfly-click-guide.webp',

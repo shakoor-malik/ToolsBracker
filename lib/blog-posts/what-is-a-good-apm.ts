@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Good APM depends on your game. SC2 Grandmaster averages 193 APM. LoL Master players hit 176-206 APM. See exact benchmarks by game and rank, plus what pro players actually average.',
   publishDate: '2026-06-14',
   lastModified: '2026-06-14',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/apm-test',
   toolName: 'APM Test',
   coverImage: '/images/blog/what-is-a-good-apm.webp',

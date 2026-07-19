@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out if aim training actually works based on peer-reviewed research, what types of aim it improves, and how long it takes to see results.',
   publishDate: '2026-05-17',
   lastModified: '2026-05-17',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/aim-trainer',
   toolName: 'Aim Trainer',
   coverImage: '/images/blog/does-aim-training-work.webp',

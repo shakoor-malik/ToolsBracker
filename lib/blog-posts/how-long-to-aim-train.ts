@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out exactly how long to aim train per day based on peer-reviewed research. The answer might surprise you: 10 minutes is enough.',
   publishDate: '2026-05-18',
   lastModified: '2026-05-18',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/aim-trainer',
   toolName: 'Aim Trainer',
   coverImage: '/images/blog/how-long-to-aim-train.webp',

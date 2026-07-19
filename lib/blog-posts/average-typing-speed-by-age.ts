@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'The global average is 52 WPM across 136M keystrokes. See typing speed by age from kids to 60+ and check whether you beat it. Test yours free, no signup.',
   publishDate: '2026-05-01',
   lastModified: '2026-05-01',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/typing-speed',
   toolName: 'Typing Speed Test',
   coverImage: '/images/blog/average-typing-speed-by-age.webp',

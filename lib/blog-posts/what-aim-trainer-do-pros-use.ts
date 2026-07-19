@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out which aim trainers professional FPS players actually use, from TenZ on Aim Lab to KovaaK\'s community scenarios and free browser alternatives.',
   publishDate: '2026-05-19',
   lastModified: '2026-05-19',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/aim-trainer',
   toolName: 'Aim Trainer',
   coverImage: '/images/blog/what-aim-trainer-do-pros-use.webp',

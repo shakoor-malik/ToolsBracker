@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out what a reverse color blind test is, why only color blind people can see certain images, and take a free color blind test on ToolsBracker.',
   publishDate: '2026-05-09',
   lastModified: '2026-05-09',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/reverse-color-blind-test.webp',

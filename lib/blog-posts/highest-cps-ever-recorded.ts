@@ -9,6 +9,8 @@ const post: BlogPost = {
     'The Guinness World Record for CPS is 12.67 by Yigox in 2026. See all verified records, flagged fakes, and the physical limits of human clicking.',
   publishDate: '2026-05-21',
   lastModified: '2026-05-21',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/highest-cps-ever-recorded.webp',

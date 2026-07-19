@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   verification: {
     google: 'dOTmQ3iI_brDTcydZUSeav1foQb6cL44-a1mKS0LN9A',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-3049754600765037',
+  },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -73,14 +76,21 @@ export const metadata: Metadata = {
 
 export default function SpanishRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth">
       <head>
-        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot; loader is inline and injects a deferred script, so it doesn't block render */}
+        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot.
+            Rendered statically (not via a DOM-injecting loader) so pre-hydration head mutations
+            don't cause React hydration mismatches; defer keeps it non-blocking. */}
         <script
           data-grow-initializer=""
           dangerouslySetInnerHTML={{
-            __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+            __html: `window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));`,
           }}
+        />
+        <script
+          src="https://faves.grow.me/main.js"
+          defer
+          data-grow-faves-site-id="U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ="
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">

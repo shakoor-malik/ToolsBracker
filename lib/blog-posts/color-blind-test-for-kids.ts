@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out when kids should take a color blind test, what signs to look for, and how online tests work for children. Free test available on ToolsBracker.',
   publishDate: '2026-05-11',
   lastModified: '2026-05-11',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/color-blind-test-for-kids.webp',

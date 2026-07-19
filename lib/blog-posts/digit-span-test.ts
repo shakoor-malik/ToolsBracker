@@ -9,6 +9,8 @@ const post: BlogPost = {
     'The average adult forward digit span is 7 items (Miller 1956) but Cowan revised this to 4 pure chunks. See average scores by age, WAIS norms, and how Chao Lu memorized 67,890 digits of pi.',
   publishDate: '2026-06-14',
   lastModified: '2026-06-17',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/number-memory',
   toolName: 'Number Memory Test',
   coverImage: '/images/blog/digit-span-test.webp',

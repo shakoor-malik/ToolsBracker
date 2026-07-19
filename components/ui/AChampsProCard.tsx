@@ -15,7 +15,7 @@ export default function AChampsProCard() {
   return (
     <div className="mt-6 rounded-2xl border border-[#667eea]/30 bg-[#1a1a2e] overflow-hidden">
       <div className="px-5 pt-4 pb-0 flex items-center gap-2">
-        <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#667eea]">Pro Recommendation</span>
+        <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#667eea]">Affiliate Partner</span>
         <span className="w-1.5 h-1.5 rounded-full bg-[#667eea] animate-pulse" aria-hidden="true" />
       </div>
       <div className="flex flex-col sm:flex-row gap-5 p-5">
@@ -67,12 +67,15 @@ export default function AChampsProCard() {
             <a
               href="https://a-champs.com?sca_ref=11206237.kUOeLuEMXfA1ZW"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-[#667eea] text-white font-semibold text-[13px] hover:bg-[#5a6fd8] transition-colors"
             >
               Shop ROX Sensors
             </a>
           </div>
+          <p className="text-[#718096] text-[11px] leading-relaxed">
+            Affiliate link — if you buy through it, we may earn a commission at no extra cost to you.
+          </p>
         </div>
       </div>
     </div>

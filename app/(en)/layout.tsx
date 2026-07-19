@@ -71,6 +71,9 @@ export const metadata: Metadata = {
   verification: {
     google: 'dOTmQ3iI_brDTcydZUSeav1foQb6cL44-a1mKS0LN9A',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-3049754600765037',
+  },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -82,37 +85,58 @@ export const metadata: Metadata = {
   },
 }
 
+// Single site-wide Organization + WebSite graph. Page-level schemas
+// (WebApplication, Article, FAQ, etc.) reference these instead of redefining them.
 const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': ['WebSite', 'Organization'],
-  name: 'ToolsBracker',
-  url: 'https://toolsbracker.com',
-  logo: {
-    '@type': 'ImageObject',
-    url: 'https://toolsbracker.com/favicon-512x512.png',
-  },
-  sameAs: ['https://www.linkedin.com/company/toolsbracker'],
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: 'https://toolsbracker.com/?q={search_term_string}',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://toolsbracker.com/#organization',
+      name: 'ToolsBracker',
+      url: 'https://toolsbracker.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://toolsbracker.com/favicon-512x512.png',
+      },
+      sameAs: [
+        'https://web.facebook.com/profile.php?id=61589408786057',
+        'https://x.com/toolsbracker',
+        'https://www.instagram.com/toolsbracker/',
+        'https://www.pinterest.com/toolsbracker/',
+        'https://www.linkedin.com/company/toolsbracker',
+        'https://github.com/shakoor-malik/ToolsBracker',
+      ],
     },
-    'query-input': 'required name=search_term_string',
-  },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://toolsbracker.com/#website',
+      name: 'ToolsBracker',
+      url: 'https://toolsbracker.com',
+      description: '33 free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
+      publisher: { '@id': 'https://toolsbracker.com/#organization' },
+    },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot; loader is inline and injects a deferred script, so it doesn't block render */}
+        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot.
+            Rendered statically (not via a DOM-injecting loader) so pre-hydration head mutations
+            don't cause React hydration mismatches; defer keeps it non-blocking. */}
         <script
           data-grow-initializer=""
           dangerouslySetInnerHTML={{
-            __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+            __html: `window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));`,
           }}
+        />
+        <script
+          src="https://faves.grow.me/main.js"
+          defer
+          data-grow-faves-site-id="U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ="
         />
         <script
           type="application/ld+json"

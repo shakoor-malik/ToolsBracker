@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Learn how to improve your reaction time for gaming, sports, and everyday life. Science-backed methods that actually work, plus a free test on ToolsBracker.',
   publishDate: '2026-05-07',
   lastModified: '2026-05-07',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/reaction-time',
   toolName: 'Reaction Time Test',
   coverImage: '/images/blog/how-to-improve-reaction-time.webp',

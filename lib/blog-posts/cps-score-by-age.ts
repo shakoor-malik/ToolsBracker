@@ -9,6 +9,8 @@ const post: BlogPost = {
     'See average CPS scores by age group from under 13 to 70+, why clicking speed peaks at 24, and what the research says about decline and training.',
   publishDate: '2026-05-23',
   lastModified: '2026-05-23',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/cps-score-by-age.webp',

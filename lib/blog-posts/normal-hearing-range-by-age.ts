@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Learn what normal hearing range is by age in Hz and dB, how to read an audiogram, and what the speech banana means for your hearing health.',
   publishDate: '2026-05-15',
   lastModified: '2026-05-15',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/hearing-test',
   toolName: 'Hearing Age Test',
   coverImage: '/images/blog/normal-hearing-range-by-age.webp',

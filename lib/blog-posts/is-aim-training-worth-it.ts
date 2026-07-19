@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Is aim training actually worth your time? Research shows measurable improvement in 3-5 days. Here is the honest answer for FPS players of every skill level.',
   publishDate: '2026-05-20',
   lastModified: '2026-05-20',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/aim-trainer',
   toolName: 'Aim Trainer',
   coverImage: '/images/blog/is-aim-training-worth-it.webp',

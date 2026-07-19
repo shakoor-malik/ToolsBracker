@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Learn how color blind tests work, the different types including Ishihara and Farnsworth, and take a free color blind test on ToolsBracker. No signup needed.',
   publishDate: '2026-05-08',
   lastModified: '2026-05-08',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/color-blind-test.webp',

@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out how the EnChroma color blind test works, how accurate it is, and whether it can replace a clinical test. Take a free alternative on ToolsBracker.',
   publishDate: '2026-05-08',
   lastModified: '2026-05-08',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/enchroma-color-blind-test.webp',

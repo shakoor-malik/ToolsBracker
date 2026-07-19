@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: '40 WPM is average, 60+ is solid, 80+ is fast and 100+ is pro. See what a good WPM is by level, job and gamer. Test yours free, no signup.',
   publishDate: '2026-04-29',
   lastModified: '2026-04-29',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/typing-speed',
   toolName: 'Typing Speed Test',
   coverImage: '/images/blog/wpm-typing-speed-blog.webp',

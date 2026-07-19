@@ -28,7 +28,7 @@ export const SCORE_CONFIG: Record<string, ScoreConfig> = {
   'verbal-memory':     { unit: 'words',   direction: 'higher', min: 0,   max: 200,   label: 'Words' },
   'chimp-test':        { unit: 'level',   direction: 'higher', min: 1,   max: 20,    label: 'Level' },
   'mental-age-test':   { unit: 'yrs',     direction: 'lower',  min: 5,   max: 80,    label: 'Mental Age' },
-  'color-blind-test':  { unit: 'pts',     direction: 'higher', min: 0,   max: 38,    label: 'Score' },
+  'color-blind-test':  { unit: 'pts',     direction: 'higher', min: 0,   max: 6,     label: 'Score' },
   'color-hue-test':    { unit: 'err',     direction: 'lower',  min: 0,   max: 200,   label: 'Error' },
   'peripheral-vision': { unit: '%',       direction: 'higher', min: 0,   max: 100,   label: 'Accuracy' },
   'hearing-test':      { unit: 'Hz',      direction: 'higher', min: 4000,max: 22000, label: 'Max Hz' },

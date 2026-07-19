@@ -25,18 +25,18 @@ export default function AChampsTipBox() {
         />
       </div>
       <div className="flex flex-col gap-1.5 min-w-0">
-        <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#667eea]">Hardware Tip</span>
+        <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#667eea]">Hardware Tip · Affiliate</span>
         <p className="text-[13px] text-[#4a5568] leading-relaxed">
           Physical training with{' '}
           <a
             href="https://a-champs.com?sca_ref=11206237.kUOeLuEMXfA1ZW"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored noopener noreferrer"
             className="text-[#667eea] font-medium hover:underline"
           >
             A-Champs ROX sensors
           </a>{' '}
-          develops reaction speed faster than screen-only drills.
+          develops reaction speed faster than screen-only drills. Affiliate link — we may earn a commission at no extra cost to you.
         </p>
         <button
           onClick={handleCopy}

@@ -1010,7 +1010,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'View the screen at normal distance (50–75cm) and avoid tilting',
     ],
     faqs: [
-      { q: 'How accurate is this color blind test?', a: 'This test uses the Ishihara format which is the most widely used screening method for color vision deficiency. It gives a reliable indication of red-green color blindness. For a confirmed clinical diagnosis, consult an optometrist or ophthalmologist.' },
+      { q: 'How accurate is this color blind test?', a: 'This test uses the Ishihara plate format, the most widely used screening method for color vision deficiency. On a screen, accuracy depends on your monitor\'s color calibration and lighting, so treat the result as a first indication rather than a measurement. For a confirmed clinical diagnosis, consult an optometrist or ophthalmologist.' },
       { q: 'What percentage of people are color blind?', a: 'Approximately 8% of males and 0.5% of females have some form of color vision deficiency. Red-green color blindness is the most common form, affecting about 1 in 12 men.' },
       { q: 'Can color blindness be treated?', a: 'There is no cure for inherited color blindness, but special glasses and contact lenses (like EnChroma) enhance color contrast for some types. Gene therapy is being researched for certain forms.' },
       { q: 'What are the types of color blindness?', a: 'The most common type is red-green color blindness affecting 8% of men and 0.5% of women. Blue-yellow color blindness (tritanopia) is rarer. Complete color blindness (monochromacy) is extremely rare. Most color blind people see some color but struggle to distinguish specific pairs.' },

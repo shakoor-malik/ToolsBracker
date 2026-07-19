@@ -54,30 +54,8 @@ const jsonLd = {
   ],
 }
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'ToolsBracker',
-  url: 'https://toolsbracker.com',
-  logo: 'https://toolsbracker.com/favicon-512x512.png',
-  description: 'Free browser-based gaming tools for click speed, reaction time, typing, memory, and more. 33+ tests, no signup.',
-  sameAs: [
-    'https://web.facebook.com/profile.php?id=61589408786057',
-    'https://x.com/toolsbracker',
-    'https://www.instagram.com/toolsbracker/',
-    'https://www.pinterest.com/toolsbracker/',
-    'https://github.com/shakoor-malik/ToolsBracker',
-  ],
-}
-
-const webSiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'ToolsBracker',
-  url: 'https://toolsbracker.com',
-  description: '33 free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
-}
-
+// Organization and WebSite schema live in the root layout (single @graph) —
+// do not redefine them here.
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -107,8 +85,6 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
       <Header />

@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Learn how to increase your CPS score with proven training methods, grip tips, warm-up routines, and realistic timelines from beginner to pro level.',
   publishDate: '2026-05-22',
   lastModified: '2026-05-22',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
   coverImage: '/images/blog/how-to-increase-cps.webp',

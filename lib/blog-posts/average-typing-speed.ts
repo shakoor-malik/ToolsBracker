@@ -9,6 +9,8 @@ const post: BlogPost = {
     'The global average typing speed is 52 WPM based on 136 million keystrokes. See the full population distribution, why 40 WPM became the standard, and where you actually rank.',
   publishDate: '2026-05-24',
   lastModified: '2026-05-24',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/typing-speed',
   toolName: 'Typing Speed Test',
   coverImage: '/images/blog/average-typing-speed.webp',

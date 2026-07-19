@@ -7,6 +7,8 @@ const post: BlogPost = {
   metaDescription: 'Learn how to jitter click with this step-by-step guide. Master the jitter click technique to hit 10-14 CPS in Minecraft PvP. Test your speed free on ToolsBracker.',
   publishDate: '2026-04-30',
   lastModified: '2026-04-30',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/jitter-click-test',
   toolName: 'Jitter Click Test',
   coverImage: '/images/blog/jitter-click-guide.webp',

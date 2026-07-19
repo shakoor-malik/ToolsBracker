@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out the color vision requirements for military service and pilots, which tests are used, and whether color blindness disqualifies you.',
   publishDate: '2026-05-12',
   lastModified: '2026-05-12',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/color-blind-test',
   toolName: 'Color Blind Test',
   coverImage: '/images/blog/color-blind-test-military-pilots.webp',

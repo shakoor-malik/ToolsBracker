@@ -9,6 +9,8 @@ const post: BlogPost = {
     'Find out what a hearing age test is, how it works, and take the free hearing age test on ToolsBracker to discover your hearing age instantly.',
   publishDate: '2026-05-14',
   lastModified: '2026-05-14',
+  author: 'Abdul Shakoor',
+  authorUrl: '/about/shakoor',
   toolLink: '/hearing-test',
   toolName: 'Hearing Age Test',
   coverImage: '/images/blog/hearing-age-test.webp',
