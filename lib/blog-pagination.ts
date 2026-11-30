@@ -6,10 +6,11 @@ import type { BlogPost } from './blog-posts/types'
 // this count — that keeps every paginated URL above the thin-content line.
 export const POSTS_PER_PAGE = 12
 
-// Newest first, by publish date.
-export const SORTED_POSTS: BlogPost[] = [...BLOG_POSTS].sort(
-  (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-)
+// Newest first, by publish date. Noindexed posts stay live at their direct URL
+// but are kept out of the blog listing, pagination and page count (Phase 2).
+export const SORTED_POSTS: BlogPost[] = [...BLOG_POSTS]
+  .filter((p) => !p.noIndex)
+  .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
 
 export const TOTAL_BLOG_PAGES = Math.max(1, Math.floor(SORTED_POSTS.length / POSTS_PER_PAGE))
 

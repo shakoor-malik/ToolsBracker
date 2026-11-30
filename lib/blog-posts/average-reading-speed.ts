@@ -3,6 +3,7 @@ import type { BlogPost } from './types'
 // PILLAR POST - Reading Speed Cluster
 const post: BlogPost = {
   slug: 'average-reading-speed',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'Average Reading Speed: WPM by Age, Grade, and Profession',
   metaTitle: 'Average Reading Speed: WPM by Age, Grade, and Profession',
   metaDescription: 'The average adult reads 238 WPM for non-fiction according to a meta-analysis of 18,573 people. See reading speed benchmarks by age, grade level, and profession.',

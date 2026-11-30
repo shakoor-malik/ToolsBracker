@@ -3,6 +3,7 @@ import type { BlogPost } from './types'
 // SPOKE POST 1 - Color Blindness Cluster → links to pillar: /blog/color-blind-test
 const post: BlogPost = {
   slug: 'enchroma-color-blind-test',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'EnChroma Color Blind Test: How It Works and How Accurate Is It?',
   metaTitle: 'EnChroma Color Blind Test: How It Works and How Accurate Is It?',
   metaDescription:

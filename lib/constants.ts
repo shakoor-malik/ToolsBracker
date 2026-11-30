@@ -162,6 +162,14 @@ export const ES_INDEXED_TOOLS = new Set([
   'number-memory',
 ])
 
+// Off-niche game tools kept live for users but noindexed (Phase 2). They are
+// excluded from the sitemap and emit robots "noindex, follow" on their page.
+export const NOINDEX_TOOLS = new Set([
+  '2048-game',
+  'snake-game',
+  'memory-match',
+])
+
 export const SITE_CONFIG: SiteConfig = {
   name: 'ToolsBracker',
   tagline: 'Test Your Skills, Beat Your Records',

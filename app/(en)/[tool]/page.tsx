@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { TOOLS, CATEGORY_HUB_MAP, ES_INDEXED_TOOLS } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUB_MAP, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import { TOOL_CONTENT } from '@/lib/tool-content'
 import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
@@ -30,6 +30,8 @@ export async function generateMetadata({
     title,
     description,
     keywords: tool.keywords,
+    // Off-niche games: kept live for users but noindex, follow (Phase 2)
+    ...(NOINDEX_TOOLS.has(toolId) && { robots: { index: false, follow: true } }),
     alternates: {
       canonical: `https://toolsbracker.com/${toolId}`,
       languages: {

@@ -81,7 +81,7 @@ const post: BlogPost = {
         'No FDA-approved cure exists for congenital red-green color blindness as of 2025.',
         'The most promising research comes from Jay and Maureen Neitz at the University of Washington. Their team delivered functional opsin genes via gene therapy to adult squirrel monkeys that had lived with red-green CVD their whole lives. The monkeys gained color vision as adults. Human clinical trials are currently in development based on these results.',
         'EnChroma glasses and similar tinted lens products help some people differentiate colors better in specific lighting. They filter out wavelengths where the cone sensitivities overlap. They do not restore normal color vision and are not effective for everyone.',
-        'The FAA explicitly states that color-correcting lenses including the X-Chrom lens are not acceptable for pilot medical certification. For a detailed look at how accurate EnChroma glasses tests actually are, read our [EnChroma color blind test review](/blog/enchroma-color-blind-test).',
+        'The FAA explicitly states that color-correcting lenses including the X-Chrom lens are not acceptable for pilot medical certification. They change how you see colors on a test without restoring normal color vision, which is exactly why certification bodies reject them.',
       ],
     },
     {

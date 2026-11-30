@@ -65,7 +65,7 @@ const post: BlogPost = {
         'Not all hearing loss follows the same pattern, and knowing the difference helps you understand what your own results mean.',
         'Age-related presbycusis starts at the very highest frequencies and works progressively downward over decades. The frequency chart above reflects this pattern. Noise-induced hearing loss creates a specific dip at exactly 4,000 Hz called the 4kHz notch, the clinical signature of too much loud sound exposure. This notch can appear on an audiogram before you notice any difficulty in daily conversation.',
         'Many adults over 50 have mixed hearing loss combining both patterns. The age-related baseline plus accumulated noise exposure from concerts, headphones, and occupational environments accelerates the total loss faster than either cause alone would. Sounds above 90 dB SPL cause direct damage to outer hair cells, which is why protecting hearing before damage occurs matters more than any treatment afterward.',
-        'For the clinical dB thresholds used to measure these losses and how to read a full audiogram, the [normal hearing range by age](/blog/normal-hearing-range-by-age) guide covers the complete picture. To check where your own high-frequency hearing stands right now, take the free [hearing age test](/hearing-test) on ToolsBracker.',
+        'Clinical dB thresholds and a full audiogram give the complete picture, but you can check where your own high-frequency hearing stands right now with the free [hearing age test](/hearing-test) on ToolsBracker.',
       ],
     },
   ],

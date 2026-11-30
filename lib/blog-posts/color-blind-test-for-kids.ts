@@ -3,6 +3,7 @@ import type { BlogPost } from './types'
 // SPOKE POST 3 - Color Blindness Cluster → pillar: /blog/color-blind-test
 const post: BlogPost = {
   slug: 'color-blind-test-for-kids',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'Color Blind Test for Kids: Age, Signs, and What to Do',
   metaTitle: 'Color Blind Test for Kids: Age, Signs, and What to Do',
   metaDescription:

@@ -52,7 +52,7 @@ export async function generateMetadata({
     ...(post.noIndex && {
       robots: {
         index: false,
-        follow: false,
+        follow: true,
       },
     }),
   }

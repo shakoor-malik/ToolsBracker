@@ -3,6 +3,7 @@ import type { BlogPost } from './types'
 // SPOKE POST 1 - Hearing Age Cluster → pillar: /blog/hearing-age-test
 const post: BlogPost = {
   slug: 'normal-hearing-range-by-age',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'Normal Hearing Range by Age: Hz and dB Benchmarks Explained',
   metaTitle: 'Normal Hearing Range by Age: Hz and dB Benchmarks',
   metaDescription:

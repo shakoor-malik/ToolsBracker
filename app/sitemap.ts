@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
 import { TOTAL_BLOG_PAGES } from '@/lib/blog-pagination'
 
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
+  const toolPages: MetadataRoute.Sitemap = TOOLS.filter((tool) => !NOINDEX_TOOLS.has(tool.id)).map((tool) => ({
     url: `https://toolsbracker.com/${tool.id}`,
     lastModified: toolLastModified(tool.id),
     changeFrequency: 'weekly' as const,
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: TOP_TOOLS.has(tool.id) ? 0.9 : 0.8,
   }))
 
-  const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+  const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.filter((post) => !post.noIndex).map((post) => ({
     url: `https://toolsbracker.com/blog/${post.slug}`,
     lastModified: new Date(post.lastModified),
     changeFrequency: 'monthly' as const,

@@ -71,7 +71,7 @@ const post: BlogPost = {
         'These tests are not clinically validated. The [American Optometric Association](https://www.aoa.org) (AOA) opposes online vision tests generally, stating they fall below the medical standard of care.',
         'Screen calibration matters more here than with most online tests. Monitor brightness, color profiles, and ambient lighting all affect how the plate images render on your display. Clinical research describes reverse color blind plates as "unavoidably fragile" due to their dependency on precise color reproduction. A result on one screen may not match a result on another.',
         'That does not make them worthless. A reverse test is a curiosity check and a quick personal experiment. But it cannot tell you which type of CVD you have, how severe it is, or whether you need treatment. See an optometrist for any of that.',
-        'If you are already thinking about color blind glasses, read our [EnChroma color blind test review](/blog/enchroma-color-blind-test) before spending anything.',
+        'If you are already thinking about color blind glasses, get a proper clinical diagnosis from an optometrist before spending anything, since tinted lenses help some types of CVD and do nothing for others.',
       ],
     },
   ],

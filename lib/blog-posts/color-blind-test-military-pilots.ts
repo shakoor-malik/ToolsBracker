@@ -3,6 +3,7 @@ import type { BlogPost } from './types'
 // SPOKE POST 4 - Color Blindness Cluster → pillar: /blog/color-blind-test
 const post: BlogPost = {
   slug: 'color-blind-test-military-pilots',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'Color Blind Test for Military and Pilots: Full Requirements Guide',
   metaTitle: 'Color Blind Test for Military and Pilots',
   metaDescription:

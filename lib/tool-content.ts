@@ -993,12 +993,12 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
             ['Monochromacy', 'No color at all', 'Extremely rare'],
           ],
         },
-        note: 'For deeper dives, see our guides to the [red-green color blind test](/blog/red-green-color-blind-test) and [color blind testing for kids](/blog/color-blind-test-for-kids).',
+        note: 'For a deeper dive, see our guide to the [red-green color blind test](/blog/red-green-color-blind-test).',
       },
       {
         heading: 'When a Screening Result Actually Matters',
         paragraphs: [
-          'Plenty of people discover a mild deficiency here and shrug, because daily life adapts easily. But some careers screen for color vision formally: commercial pilots, electricians working with color-coded wiring, train operators, and certain military roles all have requirements. If you are heading toward one of those fields and missed plates on this test, get a clinical exam early so you know your options. Our article on [color blind tests for military and pilots](/blog/color-blind-test-military-pilots) covers exactly what each path requires.',
+          'Plenty of people discover a mild deficiency here and shrug, because daily life adapts easily. But some careers screen for color vision formally: commercial pilots, electricians working with color-coded wiring, train operators, and certain military roles all have requirements. If you are heading toward one of those fields and missed plates on this test, get a clinical exam early so you know exactly what each path requires and what your options are.',
         ],
       },
     ],
@@ -1132,7 +1132,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
             ['60+', 'Often below 12,000 Hz'],
           ],
         },
-        note: 'Full breakdowns live in our guides to [normal hearing range by age](/blog/normal-hearing-range-by-age) and [hearing frequency by age](/blog/hearing-frequency-by-age).',
+        note: 'A full breakdown by decade lives in our [hearing frequency by age](/blog/hearing-frequency-by-age) guide.',
       },
       {
         heading: 'The Mosquito Tone Story',
@@ -1564,8 +1564,8 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       {
         heading: 'Can You Improve Your Reading Speed?',
         paragraphs: [
-          'Yes, but within limits. Keith Rayner\'s research at UC San Diego concluded that 200 to 400 WPM is the ceiling for reading with full comprehension. The pacer method, using a finger or pen to guide your eyes down the page, can increase speed by 20 to 40% because it cuts down regressions, the little jumps back to re-read lines you already finished. Practice daily for at least 15 minutes and retest weekly to track your progress. For the full technique breakdown, read our guide on [how to improve your reading speed](/blog/how-to-improve-reading-speed).',
-          'Reading above 500 WPM comes at a cost. Just, Masson, and Carpenter (1980) found that readers pushing 600 to 700 WPM performed as poorly on comprehension tests as people who simply skimmed. The goal is faster reading with retained understanding, not a raw WPM number to show off. To see where your result lands for your age group, compare it against the [average reading speed](/blog/average-reading-speed) benchmarks.',
+          'Yes, but within limits. Keith Rayner\'s research at UC San Diego concluded that 200 to 400 WPM is the ceiling for reading with full comprehension. The pacer method, using a finger or pen to guide your eyes down the page, can increase speed by 20 to 40% because it cuts down regressions, the little jumps back to re-read lines you already finished. Practice daily for at least 15 minutes and retest weekly to track your progress.',
+          'Reading above 500 WPM comes at a cost. Just, Masson, and Carpenter (1980) found that readers pushing 600 to 700 WPM performed as poorly on comprehension tests as people who simply skimmed. The goal is faster reading with retained understanding, not a raw WPM number to show off.',
         ],
       },
     ],

@@ -2,6 +2,7 @@ import type { BlogPost } from './types'
 
 const post: BlogPost = {
   slug: 'how-to-improve-reading-speed',
+  noIndex: true,  // Phase 2: off-niche/weak, noindex+follow
   title: 'How to Improve Reading Speed: 5 Techniques That Actually Work',
   metaTitle: 'How to Improve Reading Speed: 5 Techniques That Actually Work',
   metaDescription: 'Learn how to increase your reading speed with 5 research-backed techniques. The pointer method alone adds 20-40% in minutes. Real science, not speed reading myths.',
