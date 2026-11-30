@@ -89,7 +89,7 @@ export default function MentalAgeTest({ onClose: _onClose, onScore }: ToolProps)
           <span className="text-4xl">🧪</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Mental Age Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">{QUESTIONS.length} quick logic puzzles. Answer as fast and accurately as possible.</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start Test</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>
       )}
 
@@ -135,7 +135,7 @@ export default function MentalAgeTest({ onClose: _onClose, onScore }: ToolProps)
           <span className="text-3xl">🧪</span>
           <div className="text-center">
             <div className="text-sm text-[#4a5568] mb-1">Your estimated mental age</div>
-            <div className="text-5xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{mentalAge}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{mentalAge}</div>
             <div className="text-sm text-[#4a5568] mt-1">{score}/{QUESTIONS.length} correct answers</div>
             <div className="text-xs text-[#4a5568] mt-2 opacity-70 max-w-xs mx-auto">
               Just for fun — this is an entertainment quiz, not a psychological or cognitive assessment.

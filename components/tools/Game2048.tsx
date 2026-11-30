@@ -164,7 +164,7 @@ export default function Game2048({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-4xl">🎮</span>
           <p className="font-bold text-lg text-[#1a1a2e]">2048</p>
           <p className="text-sm text-[#4a5568] text-center max-w-xs px-4">Combine tiles to reach 2048! Use arrow keys or swipe to move all tiles at once.</p>
-          <button onClick={startGame} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Play</button>
+          <button onClick={startGame} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Play</button>
         </div>
       )}
 
@@ -212,7 +212,7 @@ export default function Game2048({ onClose: _onClose, onScore }: ToolProps) {
             {(state === 'won' || state === 'lost') && (
               <div className="absolute inset-0 bg-black/60 rounded-xl flex flex-col items-center justify-center gap-3">
                 <div className="text-white text-2xl font-extrabold">{state === 'won' ? '🎉 You Win!' : 'Game Over!'}</div>
-                <div className="text-white text-xl">{score} pts</div>
+                <div className="rd-result-number text-white">{score}<span className="text-xl font-semibold ml-2">pts</span></div>
                 <div className="flex gap-2">
                   <button onClick={startGame} className="px-5 py-2 rounded-lg bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8]">Play Again</button>
                   <button onClick={shareScore} className="px-5 py-2 rounded-lg bg-white text-[#667eea] font-bold hover:bg-gray-100">Share</button>

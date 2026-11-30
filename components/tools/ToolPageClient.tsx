@@ -180,7 +180,7 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
             {tool.emoji}
           </div>
           <div>
-            <h1 className="font-bold text-2xl text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+            <h1 className="rd-h1 font-bold text-2xl text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               {h1 ?? tool.name}
             </h1>
             <p className="text-sm text-[#4a5568] mt-0.5">{desc ?? tool.desc}</p>
@@ -195,7 +195,7 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
         )}
 
         {/* Tool content */}
-        <div className="p-7">
+        <div className="rd-tool p-7">
           <ToolComponent onClose={() => router.push(homeHref)} onScore={cfg ? handleScore : undefined} />
         </div>
       </div>

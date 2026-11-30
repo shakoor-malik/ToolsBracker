@@ -48,7 +48,7 @@ export default function AboutPage() {
               </svg>
               <span className="text-[#1a1a2e] font-medium" aria-current="page">About Us</span>
             </nav>
-            <h1 className="text-4xl font-bold text-[#1a1a2e] mb-4" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+            <h1 className="rd-h1 text-4xl font-bold text-[#1a1a2e] mb-4" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               Built for Precision. Designed for Gamers.
             </h1>
             <p className="text-[#4a5568] text-lg leading-relaxed max-w-[640px]">
@@ -71,7 +71,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <article className="max-w-[860px] mx-auto px-6 md:px-8 py-12 text-[#4a5568] leading-relaxed">
+        <article className="rd-prose max-w-[860px] mx-auto px-6 md:px-8 py-12 text-[#4a5568] leading-relaxed">
 
           {/* Mission */}
           <section className="mb-12">

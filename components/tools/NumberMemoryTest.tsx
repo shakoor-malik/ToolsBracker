@@ -160,8 +160,8 @@ export default function NumberMemoryTest({ onClose: _onClose, onScore }: ToolPro
             <div className="text-sm text-[#4a5568] mt-1">You entered: <span className="font-bold text-red-500 tracking-widest">{input}</span></div>
           </div>
           <div className="text-center mt-2">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{maxLevel} digits</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{maxLevel}<span className="text-2xl font-semibold text-[#4a5568] ml-2">digits</span></div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
             <button onClick={startGame} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Try Again</button>

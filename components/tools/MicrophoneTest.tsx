@@ -87,7 +87,7 @@ export default function MicrophoneTest({ onClose: _onClose, onScore }: ToolProps
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">
             Test if your microphone is working. We'll visualize your input level in real time. Your audio is not recorded or sent anywhere.
           </p>
-          <button onClick={startTest} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start Test</button>
+          <button onClick={startTest} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>
       )}
 
@@ -137,7 +137,7 @@ export default function MicrophoneTest({ onClose: _onClose, onScore }: ToolProps
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🎤</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{Math.round(peakVolume)}%</div>
+            <div className="rd-result-number text-[#1a1a2e]">{Math.round(peakVolume)}<span className="text-2xl font-semibold text-[#4a5568]">%</span></div>
             <div className="text-sm text-[#4a5568] mt-1">peak microphone level</div>
             <div className="text-base font-semibold mt-2 text-[#667eea]">
               {peakVolume > 40 ? 'Microphone working well!' : peakVolume > 10 ? 'Microphone detected (low volume)' : 'Very low signal — check mic settings'}

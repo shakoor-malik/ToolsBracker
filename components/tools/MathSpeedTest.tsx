@@ -90,7 +90,7 @@ export default function MathSpeedTest({ onClose: _onClose, onScore }: ToolProps)
           <span className="text-4xl">➕</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Math Speed Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Solve as many arithmetic problems as possible in 60 seconds. Type your answer and press Enter.</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start</button>
         </div>
       )}
 
@@ -139,9 +139,9 @@ export default function MathSpeedTest({ onClose: _onClose, onScore }: ToolProps)
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">➕</span>
           <div className="text-center">
-            <div className="text-5xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{score}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{score}</div>
             <div className="text-sm text-[#4a5568] mt-1">correct in 60 seconds</div>
-            <div className={`text-base font-bold mt-2 ${score >= 40 ? 'text-purple-600' : score >= 25 ? 'text-blue-600' : score >= 15 ? 'text-emerald-600' : 'text-yellow-600'}`}>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${score >= 40 ? 'text-purple-600' : score >= 25 ? 'text-blue-600' : score >= 15 ? 'text-emerald-600' : 'text-yellow-700'}`}>
               {score >= 40 ? 'Math Genius! 🧠' : score >= 25 ? 'Excellent!' : score >= 15 ? 'Good job!' : 'Keep practicing!'}
             </div>
           </div>

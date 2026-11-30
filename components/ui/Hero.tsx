@@ -22,8 +22,8 @@ export default function Hero() {
           </div>
 
           <h1
-            className="font-extrabold leading-[1.05] tracking-tight mb-3"
-            style={{ fontFamily: 'var(--font-space-grotesk)', fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)' }}
+            className="rd-h1 font-extrabold leading-[1.05] tracking-tight mb-3"
+            style={{ fontFamily: 'var(--font-space-grotesk)' }}
           >
             Free CPS Test, Reaction Time &amp;{' '}
             <span className="gradient-text-hero">Gaming Benchmark</span>

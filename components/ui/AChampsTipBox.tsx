@@ -40,7 +40,7 @@ export default function AChampsTipBox() {
         </p>
         <button
           onClick={handleCopy}
-          aria-label="Copy discount code TOOLSBRACKER10"
+          aria-label="TOOLSBRACKER10 — copy discount code"
           className="self-start flex items-center gap-1.5 text-[12px] font-semibold text-[#667eea] hover:text-[#5a6fd8] transition-colors mt-0.5"
         >
           {copied ? (

@@ -28,11 +28,11 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       )}
 
       {/* Text */}
-      <div className="flex flex-col flex-1 p-5">
-        <h2 className="text-base font-bold text-[#1a1a2e] group-hover:text-[#667eea] transition-colors mb-2 leading-snug" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+      <div className="flex flex-col flex-1 p-6">
+        <h2 className="text-xl font-bold text-[#1a1a2e] group-hover:text-[#667eea] transition-colors mb-2.5 leading-snug" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
           {post.title}
         </h2>
-        <p className="text-sm text-[#4a5568] leading-relaxed mb-4 line-clamp-3">{post.metaDescription}</p>
+        <p className="text-[15px] text-[#4a5568] leading-relaxed mb-4 line-clamp-3">{post.metaDescription}</p>
         <div className="flex items-center justify-between mt-auto pt-1">
           <time className="text-xs text-[#4a5568]" dateTime={post.publishDate}>
             {new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}

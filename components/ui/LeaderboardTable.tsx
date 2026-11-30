@@ -57,7 +57,7 @@ export default function LeaderboardTable({ toolId, unit, direction, userCountry 
   return (
     <div className="mt-8">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-bold text-base text-[#1a1a2e]">🏆 Leaderboard</h3>
+        <h2 className="font-bold text-base text-[#1a1a2e]">🏆 Leaderboard</h2>
         <div className="flex gap-1">
           {FILTERS.map(f => (
             <button

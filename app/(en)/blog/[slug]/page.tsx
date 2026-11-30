@@ -183,7 +183,7 @@ export default async function BlogPostPage({
         <article className="rd-prose max-w-[760px] mx-auto px-6 md:px-8 pb-16">
           {/* Header */}
           <div className="pt-8 pb-10 border-b border-[#e2e8f0]">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#1a1a2e] leading-tight mb-6" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+            <h1 className="rd-h1 text-3xl md:text-4xl font-bold text-[#1a1a2e] leading-tight mb-6" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               {post.title}
             </h1>
             {post.coverImage && (

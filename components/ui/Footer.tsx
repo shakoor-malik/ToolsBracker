@@ -40,8 +40,8 @@ export default function Footer({ locale = 'en' }: FooterProps) {
         <div className="flex flex-wrap gap-10 justify-between mb-8">
           {/* Brand */}
           <div className="flex flex-col gap-3 max-w-[280px]">
-            <Link href={isEs ? '/es' : '/'} className="flex items-center gap-3" aria-label="ToolsBracker home">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center text-white font-bold text-sm shadow-[0_4px_14px_rgba(102,126,234,0.25)]">
+            <Link href={isEs ? '/es' : '/'} className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center text-white font-bold text-sm shadow-[0_4px_14px_rgba(102,126,234,0.25)]" aria-hidden="true">
                 TB
               </div>
               <div className="flex flex-col leading-none">
@@ -76,7 +76,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               {isEs ? 'Herramientas Populares' : 'Popular Tools'}
             </div>
             {popularTools.map((t) => (
-              <Link key={t.label} href={t.href} className="text-sm text-[#4a5568] hover:text-[#667eea] transition-colors">
+              <Link key={t.label} href={t.href} className="text-[15px] text-[#4a5568] hover:text-[#667eea] transition-colors">
                 {t.label}
               </Link>
             ))}
@@ -88,7 +88,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               {isEs ? 'Categorías' : 'Categories'}
             </div>
             {categories.map((l) => (
-              <Link key={l.label} href={l.href} className="text-sm text-[#4a5568] hover:text-[#667eea] transition-colors">
+              <Link key={l.label} href={l.href} className="text-[15px] text-[#4a5568] hover:text-[#667eea] transition-colors">
                 {l.label}
               </Link>
             ))}
@@ -104,7 +104,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               { label: isEs ? 'Todas las Herramientas' : 'All Tools', href: isEs ? '/es#herramientas' : '/#tools' },
               ...(!isEs ? [{ label: 'Features', href: '/#features' }] : []),
             ].map((l) => (
-              <Link key={l.label} href={l.href} className="text-sm text-[#4a5568] hover:text-[#667eea] transition-colors">
+              <Link key={l.label} href={l.href} className="text-[15px] text-[#4a5568] hover:text-[#667eea] transition-colors">
                 {l.label}
               </Link>
             ))}
@@ -127,7 +127,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
                 key={l.label}
                 href={l.href}
                 {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="text-sm text-[#4a5568] hover:text-[#667eea] transition-colors"
+                className="text-[15px] text-[#4a5568] hover:text-[#667eea] transition-colors"
               >
                 {l.label}
               </Link>
@@ -143,7 +143,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
               { label: isEs ? 'Política de Privacidad' : 'Privacy Policy', href: '/privacy-policy' },
               { label: isEs ? 'Términos de Servicio' : 'Terms of Service', href: '/terms-of-service' },
             ].map((l) => (
-              <Link key={l.label} href={l.href} className="text-sm text-[#4a5568] hover:text-[#667eea] transition-colors">
+              <Link key={l.label} href={l.href} className="text-[15px] text-[#4a5568] hover:text-[#667eea] transition-colors">
                 {l.label}
               </Link>
             ))}

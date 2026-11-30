@@ -15,7 +15,7 @@ export default function AChampsProCard() {
   return (
     <div className="mt-6 rounded-2xl border border-[#667eea]/30 bg-[#1a1a2e] overflow-hidden">
       <div className="px-5 pt-4 pb-0 flex items-center gap-2">
-        <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#667eea]">Affiliate Partner</span>
+        <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#a5b4fc]">Affiliate Partner</span>
         <span className="w-1.5 h-1.5 rounded-full bg-[#667eea] animate-pulse" aria-hidden="true" />
       </div>
       <div className="flex flex-col sm:flex-row gap-5 p-5">
@@ -37,15 +37,15 @@ export default function AChampsProCard() {
             >
               Take Your Training Off-Screen
             </p>
-            <p className="text-[#a0aec0] text-[13px] leading-relaxed mt-1.5">
+            <p className="text-[#cbd5e0] text-[13px] leading-relaxed mt-1.5">
               Elite reaction sensors used by professional clubs. Use code below for 10% off your order.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleCopy}
-              aria-label="Copy discount code TOOLSBRACKER10"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#667eea]/15 border border-[#667eea]/40 text-[#667eea] text-[12px] font-bold tracking-wide hover:bg-[#667eea]/25 transition-colors"
+              aria-label="TOOLSBRACKER10 — copy discount code"
+              className="flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg bg-[#667eea]/15 border border-[#667eea]/40 text-[#a5b4fc] text-[12px] font-bold tracking-wide hover:bg-[#667eea]/25 transition-colors"
             >
               {copied ? (
                 <>
@@ -73,7 +73,7 @@ export default function AChampsProCard() {
               Shop ROX Sensors
             </a>
           </div>
-          <p className="text-[#718096] text-[11px] leading-relaxed">
+          <p className="text-[#9aa4ba] text-[11px] leading-relaxed">
             Affiliate link — if you buy through it, we may earn a commission at no extra cost to you.
           </p>
         </div>

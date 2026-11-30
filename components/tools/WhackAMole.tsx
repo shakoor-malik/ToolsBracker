@@ -196,7 +196,7 @@ export default function WhackAMole({ onClose: _onClose, onScore }: ToolProps) {
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🔨</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{score} moles</div>
+            <div className="rd-result-number text-[#1a1a2e]">{score}<span className="text-2xl font-semibold text-[#4a5568] ml-2">moles</span></div>
             <div className="text-sm text-[#4a5568] mt-1">in {DURATION} seconds</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">

@@ -121,7 +121,7 @@ export default function MouseAccuracyTest({ onClose: _onClose, onScore }: ToolPr
           <span className="text-4xl">🎯</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Mouse Accuracy Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Click the shrinking circles before they disappear. {ROUNDS} targets — be fast and precise!</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start</button>
         </div>
       )}
 
@@ -160,9 +160,9 @@ export default function MouseAccuracyTest({ onClose: _onClose, onScore }: ToolPr
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🎯</span>
           <div className="text-center">
-            <div className="text-5xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{accuracy}%</div>
+            <div className="rd-result-number text-[#1a1a2e]">{accuracy}<span className="text-2xl font-semibold text-[#4a5568]">%</span></div>
             <div className="text-sm text-[#4a5568] mt-1">{hits}/{ROUNDS} hits · avg {avgMs}ms per click</div>
-            <div className={`text-base font-bold mt-2 ${accuracy >= 90 ? 'text-purple-600' : accuracy >= 70 ? 'text-blue-600' : accuracy >= 50 ? 'text-emerald-600' : 'text-yellow-600'}`}>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${accuracy >= 90 ? 'text-purple-600' : accuracy >= 70 ? 'text-blue-600' : accuracy >= 50 ? 'text-emerald-600' : 'text-yellow-700'}`}>
               {accuracy >= 90 ? 'Sharpshooter! 🎯' : accuracy >= 70 ? 'Good Accuracy' : accuracy >= 50 ? 'Average' : 'Keep Practicing'}
             </div>
           </div>

@@ -148,8 +148,8 @@ export default function RightClickTest({ onClose: _onClose, onScore }: ToolProps
         <div className="w-full min-h-[160px] rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🎉</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{cps} CPS</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{cps}<span className="text-2xl font-semibold text-[#4a5568] ml-1">CPS</span></div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
             <div className="text-sm text-[#4a5568] mt-1">{clicks} right-clicks in {duration}s</div>
           </div>
           <button onClick={tryAgain} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">

@@ -119,14 +119,13 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
           onClick={handleClick}
           className={`w-full min-h-[220px] rounded-2xl border-2 font-bold text-xl transition-all duration-150 flex items-center justify-center cursor-pointer ${bgClass} ${textClass}`}
           role="button"
-          aria-label="Reaction test area"
         >
           <div className="flex flex-col items-center gap-3 text-center px-4">
             {state === 'idle' && (
               <>
                 <span className="text-5xl">⚡</span>
                 <span className="text-xl">Click to start</span>
-                <span className="text-sm font-normal opacity-70">Click as soon as you see green</span>
+                <span className="text-sm font-normal">Click as soon as you see green</span>
                 {tooEarly && <span className="text-red-500 text-sm font-bold bg-white/80 px-3 py-1 rounded-lg">Too early! Wait for green.</span>}
               </>
             )}
@@ -151,10 +150,12 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
       {state === 'result' && reactionMs !== null && rating && (
         <div className="w-full min-h-[160px] rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">⚡</span>
-          <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{reactionMs} ms</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
-            {times.length > 1 && <div className="text-sm text-[#4a5568] mt-1">Average: {avg}ms over {times.length} tries</div>}
+          <div className="text-center flex flex-col items-center">
+            <div className="rd-result-number text-[#1a1a2e]">
+              {reactionMs}<span className="text-xl font-semibold text-[#4a5568] ml-1">ms</span>
+            </div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
+            {times.length > 1 && <div className="text-sm text-[#4a5568] mt-2">Average: {avg}ms over {times.length} tries</div>}
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
             <button onClick={handleClick} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Try Again</button>

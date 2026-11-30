@@ -63,7 +63,7 @@ export default function ShakoorPage() {
                 S
               </div>
               <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-1" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+                <h1 className="rd-h1 text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-1" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
                   Abdul Shakoor
                 </h1>
                 <p className="text-[#667eea] font-semibold text-base mb-3">Founder, ToolsBracker</p>
@@ -98,7 +98,7 @@ export default function ShakoorPage() {
           </div>
         </section>
 
-        <article className="max-w-[860px] mx-auto px-6 md:px-8 py-12">
+        <article className="rd-prose max-w-[860px] mx-auto px-6 md:px-8 py-12">
 
           {/* Bio */}
           <section className="mb-12">

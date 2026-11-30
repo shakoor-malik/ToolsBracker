@@ -14,7 +14,7 @@ export default function ToolCard({ tool, index }: ToolCardProps) {
       href={`/${tool.id}`}
       id={`card-${tool.id}`}
       aria-label={tool.name}
-      className="group relative bg-white border border-[#e2e8f0] rounded-2xl p-5 flex flex-col gap-3.5 transition-all duration-200 shadow-[var(--shadow-card)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-transparent"
+      className="group relative bg-white border border-[#e2e8f0] rounded-2xl p-6 flex flex-col gap-4 transition-all duration-200 shadow-[var(--shadow-card)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-transparent"
     >
       {/* Gradient top accent line */}
       <div
@@ -24,21 +24,21 @@ export default function ToolCard({ tool, index }: ToolCardProps) {
 
       {/* Top row */}
       <div className="flex items-center gap-3.5">
-        <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl border bg-[#f8f9ff] border-[#e2e8f0] group-hover:bg-[#f0f4ff] group-hover:border-[#667eea]/30 transition-all" aria-hidden="true">
+        <div className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl border bg-[#f8f9ff] border-[#e2e8f0] group-hover:bg-[#f0f4ff] group-hover:border-[#667eea]/30 transition-all" aria-hidden="true">
           {tool.emoji}
         </div>
         <div>
           <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4a5568]">
             Tool {num}
           </div>
-          <div className="font-bold text-[19px] text-[#1a1a2e] leading-tight" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+          <div className="font-bold text-[22px] text-[#1a1a2e] leading-tight" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
             {tool.name}
           </div>
         </div>
       </div>
 
       {/* Description */}
-      <p className="text-[13px] text-[#4a5568] leading-relaxed min-h-[2.5em]">{tool.desc}</p>
+      <p className="text-[15px] text-[#4a5568] leading-relaxed min-h-[2.5em]">{tool.desc}</p>
 
       {/* Footer */}
       <div className="flex items-center justify-between gap-3 mt-auto">

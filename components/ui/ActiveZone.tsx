@@ -144,7 +144,7 @@ export default function ActiveZone({ activeTool, onClose }: ActiveZoneProps) {
                 </div>
 
                 {/* Tool content */}
-                <div className="flex-1 p-7">
+                <div className="rd-tool flex-1 p-7">
                   {(() => {
                     const ToolComponent = getToolComponent(activeTool.id)
                     return <ToolComponent onClose={onClose} />

@@ -94,7 +94,7 @@ export default function MemoryMatch({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-4xl">🃏</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Memory Card Match</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Flip cards to find matching pairs. Complete the board in as few moves as possible!</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Play</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Play</button>
         </div>
       )}
 
@@ -127,9 +127,9 @@ export default function MemoryMatch({ onClose: _onClose, onScore }: ToolProps) {
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🃏</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{moves} moves</div>
+            <div className="rd-result-number text-[#1a1a2e]">{moves}<span className="text-2xl font-semibold text-[#4a5568] ml-2">moves</span></div>
             <div className="text-sm text-[#4a5568] mt-1">completed in {time}s</div>
-            <div className={`text-base font-bold mt-2 ${moves <= 12 ? 'text-purple-600' : moves <= 16 ? 'text-blue-600' : 'text-emerald-600'}`}>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${moves <= 12 ? 'text-purple-600' : moves <= 16 ? 'text-blue-600' : 'text-emerald-600'}`}>
               {moves <= 12 ? 'Perfect Memory! 🧠' : moves <= 16 ? 'Great Job!' : 'Well Done!'}
             </div>
           </div>

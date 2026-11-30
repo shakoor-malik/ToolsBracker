@@ -120,7 +120,7 @@ export default function PeripheralVisionTest({ onClose: _onClose, onScore }: Too
           <span className="text-4xl">👀</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Peripheral Vision Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Keep your eyes on the center dot. Click the dot that appears in your periphery. Don't look directly at it!</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start</button>
         </div>
       )}
 
@@ -152,7 +152,7 @@ export default function PeripheralVisionTest({ onClose: _onClose, onScore }: Too
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">👀</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{hits}/{ROUNDS}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{hits}<span className="text-2xl font-semibold text-[#4a5568]">/{ROUNDS}</span></div>
             <div className="text-sm text-[#4a5568] mt-1">dots detected in peripheral vision</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">

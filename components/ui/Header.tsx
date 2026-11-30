@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { TOOLS, INDEXED_CATEGORY_HUBS } from '@/lib/constants'
 import SearchModal from '@/components/ui/SearchModal'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 interface HeaderProps {
   locale?: 'en' | 'es'
@@ -42,8 +43,8 @@ export default function Header({ locale = 'en' }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_0_rgba(102,126,234,0.06)]">
       <div className="max-w-[1300px] mx-auto px-6 md:px-8 h-16 flex items-center gap-7">
         {/* Brand */}
-        <Link href={isEs ? '/es' : '/'} className="flex items-center gap-3 flex-shrink-0 group" aria-label="ToolsBracker home">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center text-white font-bold text-sm shadow-[0_4px_14px_rgba(102,126,234,0.35)] group-hover:shadow-[0_6px_20px_rgba(102,126,234,0.5)] transition-shadow">
+        <Link href={isEs ? '/es' : '/'} className="flex items-center gap-3 flex-shrink-0 group">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center text-white font-bold text-sm shadow-[0_4px_14px_rgba(102,126,234,0.35)] group-hover:shadow-[0_6px_20px_rgba(102,126,234,0.5)] transition-shadow" aria-hidden="true">
             TB
           </div>
           <div className="flex flex-col leading-none">
@@ -150,9 +151,11 @@ export default function Header({ locale = 'en' }: HeaderProps) {
             {isEs ? 'English' : 'ES'}
           </a>
 
+          <ThemeToggle />
+
           <Link
             href={isEs ? '/es#herramientas' : '/#tools'}
-            className="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-[0_4px_14px_rgba(102,126,234,0.35)] hover:shadow-[0_6px_20px_rgba(102,126,234,0.5)] hover:-translate-y-0.5 transition-all"
+            className="hidden sm:inline-flex bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shadow-[0_4px_14px_rgba(102,126,234,0.35)] hover:shadow-[0_6px_20px_rgba(102,126,234,0.5)] hover:-translate-y-0.5 transition-all"
           >
             {isEs ? 'Empezar' : 'Start Testing'}
           </Link>

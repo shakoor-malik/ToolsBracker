@@ -13,7 +13,7 @@ export default function BlogListing({ page }: { page: number }) {
       <div className="max-w-[1200px] mx-auto px-6 md:px-8 py-12">
         {/* Header */}
         <div className="mb-10 max-w-[760px]">
-          <h1 className="text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+          <h1 className="rd-h1 text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
             {isFirst ? 'Blog' : `Blog — Page ${page}`}
           </h1>
           {isFirst ? (
@@ -43,7 +43,7 @@ export default function BlogListing({ page }: { page: number }) {
 
         {/* Evergreen topic block — keeps every paginated URL above the thin-content line and adds internal links */}
         <section className="mt-16 pt-10 border-t border-[#e2e8f0]">
-          <h2 className="text-xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+          <h2 className="rd-h2 text-xl font-bold text-[#1a1a2e] mb-3" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
             Browse Tests by Topic
           </h2>
           <p className="text-[#4a5568] leading-relaxed mb-5 max-w-[760px]">

@@ -99,7 +99,7 @@ export default function TimePerceptionTest({ onClose: _onClose, onScore }: ToolP
           <span className="text-4xl">⏰</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Time Perception Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">A target time is shown. Click the button when you think that many seconds have passed. No clock — trust your instincts!</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start</button>
         </div>
       )}
 
@@ -143,8 +143,8 @@ export default function TimePerceptionTest({ onClose: _onClose, onScore }: ToolP
           <span className="text-3xl">⏰</span>
           <div className="text-center">
             <div className="text-sm text-[#4a5568] mb-1">Average error</div>
-            <div className="text-5xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{avgDiff.toFixed(2)}s</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{avgDiff.toFixed(2)}<span className="text-2xl font-semibold text-[#4a5568]">s</span></div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
           </div>
           <div className="w-full max-w-xs flex flex-col gap-1.5">
             {results.map((res, i) => (

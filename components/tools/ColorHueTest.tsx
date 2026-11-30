@@ -120,14 +120,14 @@ export default function ColorHueTest({ onClose: _onClose, onScore }: ToolProps) 
       )}
 
       {!submitted ? (
-        <button onClick={submit} className="w-full py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">
+        <button onClick={submit} className="rd-btn-xl w-full bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">
           Submit Arrangement
         </button>
       ) : (
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-5">
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{errors} errors</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{errors}<span className="text-2xl font-semibold text-[#4a5568] ml-2">errors</span></div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
             <div className="text-xs text-[#4a5568] mt-1">Green border = correct position</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">

@@ -139,7 +139,7 @@ export default function SnakeGame({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-4xl">🐍</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Snake Game</p>
           <p className="text-sm text-[#4a5568] text-center max-w-xs px-4">Use arrow keys or WASD to control the snake. Eat food, don't hit yourself!</p>
-          <button onClick={startGame} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Play</button>
+          <button onClick={startGame} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Play</button>
         </div>
       )}
 
@@ -172,7 +172,7 @@ export default function SnakeGame({ onClose: _onClose, onScore }: ToolProps) {
             {state === 'dead' && (
               <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center gap-3">
                 <div className="text-white text-xl font-extrabold">Game Over!</div>
-                <div className="text-white text-3xl font-extrabold">{score}</div>
+                <div className="rd-result-number text-white">{score}</div>
                 <button onClick={startGame} className="px-6 py-2 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8]">Play Again</button>
               </div>
             )}

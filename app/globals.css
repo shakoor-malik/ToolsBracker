@@ -215,61 +215,73 @@
 }
 
 /* ============================================================
-   REDESIGN-BIG design system (design-only, no content changes)
-   Goal: everything bigger, clearer, easy to read on mobile.
+   REDESIGN-BIG design system v2 (design-only, no content changes)
+   Bigger type, big tool UI, large cards, full dark mode.
    ============================================================ */
 
-/* Modest global type bump: rem-based sizes scale up ~6%. */
-html { font-size: 106.25%; } /* 17px base */
+/* Bigger base: 18px root, ~19px body. */
+html { font-size: 18px; }
+body { font-size: 1.0625rem; line-height: 1.7; }
 
 a, button, summary, [role="button"] { touch-action: manipulation; }
 
-/* .rd-prose: opt-in big readable typography for content regions.
-   Descendant selectors outrank single Tailwind utility classes, so these win
-   over inline text-[..] sizing without touching component markup. */
-.rd-prose { font-size: 1.0625rem; line-height: 1.7; }
-.rd-prose p,
-.rd-prose li { font-size: 1.0625rem; line-height: 1.75; }
-.rd-prose h2 { font-size: clamp(1.6rem, 3.2vw, 2rem); line-height: 1.2; }
-.rd-prose h3 { font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.25; }
+/* Heading scale helpers (applied to page H1/H2 in templates). */
+.rd-h1 { font-size: clamp(34px, 5vw, 44px) !important; line-height: 1.08 !important; }
+.rd-h2 { font-size: clamp(26px, 3.6vw, 30px) !important; line-height: 1.18 !important; }
 
-/* Big, scannable score tables with zebra rows. */
-.rd-prose table { font-size: 1rem; }
-.rd-prose thead th { font-size: 0.95rem; padding: 0.9rem 1rem; }
-.rd-prose tbody td { font-size: 1rem; padding: 0.85rem 1rem; line-height: 1.5; }
-.rd-prose tbody tr:nth-child(even) { background: #f5f7ff; }
+/* Big readable content regions (descendant selectors outrank single utilities). */
+.rd-prose { font-size: 1.0625rem; line-height: 1.7; }
+.rd-prose p, .rd-prose li { font-size: 1.0625rem; line-height: 1.75; }
+.rd-prose h2 { font-size: clamp(26px, 3.6vw, 30px); line-height: 1.2; }
+.rd-prose h3 { font-size: clamp(20px, 2.6vw, 24px); line-height: 1.25; }
+
+/* Big, scannable zebra score tables. */
+.rd-prose thead th { font-size: 1rem; padding: 0.95rem 1rem; }
+.rd-prose tbody td { font-size: 1rem; padding: 0.9rem 1rem; line-height: 1.5; }
+.rd-prose tbody tr:nth-child(even) { background: #f2f5ff; }
 .rd-prose tbody tr:nth-child(odd) { background: #ffffff; }
 
-/* Reusable big button + result helpers for tool heroes. */
-.rd-btn-xl {
-  min-height: 56px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  border-radius: 16px;
-  padding: 0 1.75rem;
-}
-.rd-result-number {
-  font-size: clamp(3.5rem, 12vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1;
-  font-family: var(--font-space-grotesk);
-}
-.rd-tier-badge {
-  display: inline-block;
-  font-weight: 800;
-  font-size: 1.05rem;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
+/* Tool play area: big targets, roomy on mobile. */
+.rd-tool { padding: 1.75rem; }
+@media (max-width: 640px) { .rd-tool { padding: 0.85rem; } }
+.rd-tool button, .rd-tool [role="button"] { min-height: 48px; }
+
+/* Big tool hero helpers. */
+.rd-btn-xl { min-height: 56px; font-size: 1.1rem; font-weight: 700; border-radius: 16px; padding: 0 1.75rem; }
+.rd-result-number { font-size: clamp(64px, 16vw, 84px); font-weight: 800; line-height: 1; font-family: var(--font-space-grotesk); }
+.rd-tier-badge { display: inline-block; font-weight: 800; font-size: 1.1rem; padding: 0.45rem 1.1rem; border-radius: 999px; }
+
+/* Visible focus ring. */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 3px solid #4f46e5; outline-offset: 2px; border-radius: 8px;
 }
 
-/* Visible focus ring for keyboard users. */
-a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 3px solid #667eea;
-  outline-offset: 2px;
-  border-radius: 8px;
-}
+/* -------- Contrast fixes (WCAG AA) applied site-wide -------- */
+/* Unlayered rules beat Tailwind's layered utilities. */
+.text-\[\#667eea\] { color: #4338ca; }   /* links/accents: 3.9 -> 6.4 on white, passes on tints too */
+.text-\[\#718096\] { color: #566070; }
+.text-\[\#a0aec0\] { color: #5b6472; }
+.text-\[\#94a3b8\] { color: #5b6472; }
+/* In-text links must not rely on color alone (WCAG 1.4.1): underline anchors. */
+a.text-\[\#667eea\] { text-decoration: underline; text-underline-offset: 2px; }
+/* Solid brand buttons: white-on-#667eea is only 3.66:1. Darken to #4f46e5 (6.3:1 vs white). */
+.bg-\[\#667eea\] { background-color: #4f46e5; }
+.hover\:bg-\[\#5a6fd8\]:hover { background-color: #4338ca; }
 
-@media (prefers-color-scheme: dark) {
-  .rd-prose tbody tr:nth-child(even) { background: #1b1f3a; }
-  .rd-prose tbody tr:nth-child(odd) { background: #141830; }
-}
+/* -------- Full dark mode (token-driven palette remap) -------- */
+.dark { color-scheme: dark; }
+.dark body, .dark { background-color: #0e1020; }
+.dark .bg-white { background-color: #15182b !important; }
+.dark .bg-\[\#f8f9ff\] { background-color: #191d33 !important; }
+.dark .bg-\[\#f0f4ff\] { background-color: #232850 !important; }
+.dark .bg-\[\#f9f6f2\] { background-color: #191d33 !important; }
+.dark .text-\[\#1a1a2e\] { color: #f1f3fb !important; }
+.dark .text-\[\#4a5568\] { color: #bac3d8 !important; }
+.dark .text-\[\#718096\], .dark .text-\[\#a0aec0\], .dark .text-\[\#94a3b8\] { color: #9aa4ba !important; }
+.dark .text-\[\#4338ca\] { color: #a5b4fc !important; }
+.dark .text-\[\#667eea\] { color: #a5b4fc !important; }
+.dark .border-\[\#e2e8f0\] { border-color: #2d3352 !important; }
+.dark .border-\[\#cbd5e0\] { border-color: #3a4268 !important; }
+.dark .rd-prose tbody tr:nth-child(even) { background: #1b2140 !important; }
+.dark .rd-prose tbody tr:nth-child(odd) { background: #151a30 !important; }
+.dark ::-webkit-scrollbar-track { background: #15182b; }

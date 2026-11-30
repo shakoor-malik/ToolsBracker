@@ -114,7 +114,7 @@ export default function KeyboardTest({ onClose: _onClose }: ToolProps) {
       <div className="flex justify-center">
         <button
           onClick={reset}
-          className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors"
+          className="rd-btn-xl bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors"
         >
           Reset
         </button>

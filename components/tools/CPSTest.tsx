@@ -145,13 +145,12 @@ export default function CPSTest({ onClose: _onClose, onScore }: ToolProps) {
               : 'border-[#667eea] bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white shadow-[0_8px_30px_rgba(102,126,234,0.4)] hover:shadow-[0_12px_40px_rgba(102,126,234,0.5)]',
           ].join(' ')}
           role="button"
-          aria-label={gameState === 'idle' ? 'Click to start CPS Test' : 'Click!'}
         >
           {gameState === 'idle' && (
             <div className="flex flex-col items-center gap-2">
               <span className="text-4xl">🖱️</span>
               <span>Click here to start!</span>
-              <span className="text-sm font-normal opacity-70">{duration} second test</span>
+              <span className="text-sm font-normal">{duration} second test</span>
             </div>
           )}
           {gameState === 'running' && (

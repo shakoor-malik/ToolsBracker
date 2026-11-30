@@ -108,7 +108,7 @@ export default function HearingTest({ onClose: _onClose, onScore }: ToolProps) {
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">
             We'll play tones from 8kHz to 20kHz. <strong>Use headphones for best results.</strong> Press play and tell us if you can hear it.
           </p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start Test</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>
       )}
 
@@ -170,7 +170,7 @@ export default function HearingTest({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-3xl">🎧</span>
           <div className="text-center">
             <div className="text-sm text-[#4a5568] mb-1">Highest frequency heard</div>
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+            <div className="rd-result-number text-[#1a1a2e]">
               {maxHeard > 0 ? `${maxHeard.toLocaleString()} Hz` : 'Below 8kHz'}
             </div>
             <div className="text-base font-semibold text-[#667eea] mt-2">Hearing Age: {getHearingAge(maxHeard)}</div>

@@ -203,7 +203,7 @@ export default function ColorBlindTest({ onClose: _onClose, onScore }: ToolProps
           <span className="text-4xl">👁️</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Color Blind Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">6 Ishihara-style plates. Identify the number in each plate. Best taken in good lighting.</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start Test</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>
       )}
 
@@ -235,7 +235,7 @@ export default function ColorBlindTest({ onClose: _onClose, onScore }: ToolProps
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">👁️</span>
           <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{correct}/6</div>
+            <div className="rd-result-number text-[#1a1a2e]">{correct}<span className="text-2xl font-semibold text-[#4a5568]">/6</span></div>
             <div className="text-sm text-[#4a5568] mt-2 max-w-xs">{result}</div>
             <div className="text-xs text-[#4a5568] mt-2 opacity-70 max-w-xs">
               This is a screening tool only — not a clinical diagnosis. Screen color settings and lighting affect results.

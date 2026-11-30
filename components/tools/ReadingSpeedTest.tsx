@@ -97,7 +97,7 @@ export default function ReadingSpeedTest({ onClose: _onClose, onScore }: ToolPro
           <span className="text-4xl">📖</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Reading Speed Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Read the passage at your normal pace, click "Done Reading," and answer a quick comprehension question.</p>
-          <button onClick={start} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start Reading</button>
+          <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Reading</button>
         </div>
       )}
 
@@ -139,8 +139,8 @@ export default function ReadingSpeedTest({ onClose: _onClose, onScore }: ToolPro
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">📖</span>
           <div className="text-center">
-            <div className="text-5xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{wpm} WPM</div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
+            <div className="rd-result-number text-[#1a1a2e]">{wpm}<span className="text-2xl font-semibold text-[#4a5568] ml-1">WPM</span></div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
             <div className="text-sm text-[#4a5568] mt-1">Comprehension: {correct ? '✓ Correct' : '✗ Incorrect'}</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">

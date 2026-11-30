@@ -187,7 +187,7 @@ export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-4xl">🎱</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Core Ball</p>
           <p className="text-sm text-[#4a5568] text-center max-w-xs px-4">Click to shoot balls into the rotating ring. Don't hit an existing ball!</p>
-          <button onClick={startGame} className="mt-1 px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Play</button>
+          <button onClick={startGame} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Play</button>
         </div>
       )}
 
@@ -205,7 +205,7 @@ export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
 
       {uiState === 'dead' && (
         <div className="flex flex-col items-center gap-3 w-full">
-          <div className="text-2xl font-extrabold text-[#1a1a2e]">Score: {score}</div>
+          <div className="rd-result-number text-[#1a1a2e]"><span className="text-xl font-semibold text-[#4a5568] mr-2">Score:</span>{score}</div>
           <div className="flex gap-3">
             <button onClick={startGame} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Play Again</button>
             <button onClick={shareScore} className="px-6 py-2.5 rounded-xl bg-white border border-emerald-400 text-emerald-700 font-semibold hover:bg-emerald-100 transition-colors flex items-center gap-2">
