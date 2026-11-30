@@ -87,3 +87,18 @@ export const BLOG_POSTS: BlogPost[] = [
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug)
 }
+
+/**
+ * Up to `limit` related posts for internal linking (Phase 8). Only indexable
+ * posts, never the post itself, never a noindexed one. Prefers posts that share
+ * the same tool (same topic), then fills with other recent indexable posts so
+ * every post gets at least a few related links and nothing is orphaned.
+ */
+export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
+  const current = getBlogPost(slug)
+  if (!current) return []
+  const indexable = BLOG_POSTS.filter((p) => p.slug !== slug && !p.noIndex)
+  const sameTopic = indexable.filter((p) => p.toolLink === current.toolLink)
+  const rest = indexable.filter((p) => p.toolLink !== current.toolLink)
+  return [...sameTopic, ...rest].slice(0, limit)
+}

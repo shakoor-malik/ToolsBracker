@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { BLOG_POSTS, getBlogPost } from '@/lib/blog-posts'
+import { BLOG_POSTS, getBlogPost, getRelatedPosts } from '@/lib/blog-posts'
 import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
@@ -95,6 +95,8 @@ export default async function BlogPostPage({
   const { slug } = await params
   const post = getBlogPost(slug)
   if (!post) notFound()
+
+  const relatedPosts = getRelatedPosts(slug, 3)
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -329,6 +331,26 @@ export default async function BlogPostPage({
                       <p className="font-semibold text-[#1a1a2e] mb-2">{faq.q}</p>
                       <p className="text-[#4a5568] leading-relaxed text-sm">{parseInlineLinks(faq.a)}</p>
                     </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Related reads (internal linking, indexable only) */}
+            {relatedPosts.length > 0 && (
+              <section>
+                <h2 className="text-xl md:text-2xl font-bold text-[#1a1a2e] mb-5" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+                  Related Reads
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {relatedPosts.map((rp) => (
+                    <Link
+                      key={rp.slug}
+                      href={`/blog/${rp.slug}`}
+                      className="block p-4 rounded-xl border border-[#e2e8f0] hover:border-[#667eea] transition-colors bg-white"
+                    >
+                      <span className="text-sm font-semibold text-[#1a1a2e] leading-snug">{rp.title}</span>
+                    </Link>
                   ))}
                 </div>
               </section>
