@@ -263,6 +263,10 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
   outline: 3px solid #4f46e5; outline-offset: 2px; border-radius: 8px;
 }
+/* Dark mode: #4f46e5 is only ~2.9:1 on the dark bg; use a lighter indigo ring. */
+.dark a:focus-visible, .dark button:focus-visible, .dark summary:focus-visible, .dark input:focus-visible {
+  outline-color: #a5b4fc;
+}
 
 /* -------- Contrast fixes (WCAG AA) applied site-wide -------- */
 /* Unlayered rules beat Tailwind's layered utilities. */
