@@ -108,11 +108,6 @@ export default function PrivacyPolicyPage() {
               Our hosting provider Vercel collects anonymous, aggregated performance and usage metrics. Vercel Analytics does not use cookies and does not track you across other websites.
             </p>
 
-            <h3 className="font-semibold text-[#1a1a2e] mb-2">Grow by Mediavine (Journey)</h3>
-            <p className="mb-4">
-              We use the Grow engagement framework by Mediavine, which may set identifiers to remember preferences and measure engagement. See the <a href="https://www.mediavine.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Mediavine Privacy Policy</a> for details.
-            </p>
-
             <h3 className="font-semibold text-[#1a1a2e] mb-2">Local Storage</h3>
             <p className="mb-4">
               We use your browser&apos;s local storage (not cookies) to save your personal best scores and a random session identifier used for leaderboard rate limiting. This data stays on your device and can be removed by clearing your browser data.
@@ -132,7 +127,6 @@ export default function PrivacyPolicyPage() {
               <li><strong>Google AdSense</strong> — advertising (when ads are displayed). <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Privacy Policy</a></li>
               <li><strong>Vercel</strong> — hosting, analytics, and performance monitoring. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Privacy Policy</a></li>
               <li><strong>Supabase</strong> — database hosting for leaderboard entries and contact form submissions. <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Privacy Policy</a></li>
-              <li><strong>Mediavine (Grow / Journey)</strong> — engagement framework. <a href="https://www.mediavine.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Privacy Policy</a></li>
             </ul>
             <p className="mt-3">
               Web fonts are self-hosted and served from our own domain — no font requests are sent to Google or any other third party.
@@ -158,7 +152,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Right to object</strong> — object to processing of your data, including for direct marketing.</li>
             </ul>
             <p>
-              For data we hold directly (leaderboard entries, contact submissions), email us at <a href="mailto:contact@toolsbracker.com" className="text-[#667eea] hover:underline">contact@toolsbracker.com</a>. For data held by our third-party processors (Google, Vercel, Supabase, Mediavine), you may also exercise rights directly with those providers.
+              For data we hold directly (leaderboard entries, contact submissions), email us at <a href="mailto:contact@toolsbracker.com" className="text-[#667eea] hover:underline">contact@toolsbracker.com</a>. For data held by our third-party processors (Google, Vercel, Supabase), you may also exercise rights directly with those providers.
             </p>
           </section>
 

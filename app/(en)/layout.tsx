@@ -124,20 +124,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot.
-            Rendered statically (not via a DOM-injecting loader) so pre-hydration head mutations
-            don't cause React hydration mismatches; defer keeps it non-blocking. */}
-        <script
-          data-grow-initializer=""
-          dangerouslySetInnerHTML={{
-            __html: `window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));`,
-          }}
-        />
-        <script
-          src="https://faves.grow.me/main.js"
-          defer
-          data-grow-faves-site-id="U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ="
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}

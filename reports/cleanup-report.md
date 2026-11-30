@@ -59,10 +59,10 @@ Phase 4 traffic-direction checks, neither of which changes any executed merge.
 - All blog `publishDate`/`lastModified` are within 2026-04-28 .. today.
 
 ### Owner / dashboard actions flagged (not code)
-- **Ads placement & CLS (Phase 9):** no manual `<ins adsbygoogle>` slots exist —
-  ads are auto-placed by Grow/Mediavine. "No ad within 150px of a play area" and
-  fixed-height CLS reservation must be set as exclusion rules in the Mediavine
-  dashboard, not in code.
+- **Ads placement & CLS (Phase 9):** no manual `<ins adsbygoogle>` slots exist.
+  Ad placement and fixed-height CLS reservation are controlled in the ad
+  provider's settings, not in code. (The third-party engagement script that was
+  here has since been removed; see the Part B commit.)
 - **`https://www` → apex is 307 (temporary):** a Vercel domain-level redirect is
   shadowing the `next.config` permanent rule. Set the www→apex redirect to
   permanent in Vercel domain settings. (`https` non-www and trailing-slash are

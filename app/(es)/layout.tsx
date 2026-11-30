@@ -77,22 +77,6 @@ export const metadata: Metadata = {
 export default function SpanishRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`} data-scroll-behavior="smooth">
-      <head>
-        {/* Journey by Mediavine (Grow) — must be a real script tag in <head> for their verification bot.
-            Rendered statically (not via a DOM-injecting loader) so pre-hydration head mutations
-            don't cause React hydration mismatches; defer keeps it non-blocking. */}
-        <script
-          data-grow-initializer=""
-          dangerouslySetInnerHTML={{
-            __html: `window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));`,
-          }}
-        />
-        <script
-          src="https://faves.grow.me/main.js"
-          defer
-          data-grow-faves-site-id="U2l0ZTo2OWRmYTZjNS01Y2RlLTQ5NjktYjE1ZS03MzliMzAzZThlMDQ="
-        />
-      </head>
       <body className="min-h-screen flex flex-col bg-white antialiased">
         {children}
         <Analytics />
