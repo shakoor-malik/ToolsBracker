@@ -680,7 +680,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
 
   'number-memory': {
     metaDescription: 'Free number memory test online. How many digits can you remember in sequence? Tests your digit span and short-term memory capacity. No signup needed.',
-    pageTitle: 'Number Memory Test | Free Digit Span Test Online',
+    pageTitle: 'Number Memory Test: How Many Digits Can You Recall?',
     h1: 'Number Memory Test',
     whatIs: 'The Number Memory Test measures your digit span — the longest sequence of numbers you can hold in working memory and correctly recall. It is based on the classic digit span task used in cognitive psychology to measure short-term memory capacity.',
     howTo: [
