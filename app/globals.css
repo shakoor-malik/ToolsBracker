@@ -300,3 +300,15 @@ a.text-\[\#667eea\] { text-decoration: underline; text-underline-offset: 2px; }
 .dark .rd-prose tbody tr:nth-child(even) { background: #1b2140 !important; }
 .dark .rd-prose tbody tr:nth-child(odd) { background: #151a30 !important; }
 .dark ::-webkit-scrollbar-track { background: #15182b; }
+
+/* Dark mode hover states. The base text overrides above use !important, so a
+   light hover background would leave light text on a light pill (invisible).
+   Keep hover backgrounds dark and force hover/group-hover text light. */
+.dark .hover\:bg-\[\#f8f9ff\]:hover,
+.dark .hover\:bg-\[\#f0f4ff\]:hover { background-color: #232850 !important; }
+.dark .hover\:bg-white:hover { background-color: #1b1f36 !important; }
+.dark .group:hover .group-hover\:bg-\[\#f0f4ff\] { background-color: #232850 !important; }
+.dark .hover\:text-\[\#1a1a2e\]:hover { color: #f1f3fb !important; }
+.dark .hover\:text-\[\#667eea\]:hover,
+.dark .hover\:text-\[\#4338ca\]:hover { color: #a5b4fc !important; }
+.dark .group:hover .group-hover\:text-\[\#667eea\] { color: #a5b4fc !important; }
