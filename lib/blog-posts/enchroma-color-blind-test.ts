@@ -24,7 +24,7 @@ const post: BlogPost = {
       paragraphs: [
         'EnChroma is a company known for making color blind glasses. They also offer a free online test on their site. It serves two purposes: it genuinely helps people identify color vision issues, and it helps EnChroma identify potential customers for their products.',
         'The test uses Ishihara-style colored dot plates. You look at circular images packed with dots and try to identify a number or shape hidden inside the pattern. People with red-green color vision deficiency will see a different number than expected, or nothing at all.',
-        'It takes about 2 minutes and requires no account. You can also take a free [color blind test](/color-blind-test) on ToolsBracker without visiting the EnChroma site. For a full breakdown of all color blind test types including Ishihara, Farnsworth-Munsell, and the anomaloscope, read our [color blind test guide](/blog/color-blind-test).',
+        'It takes about 2 minutes and requires no account. You can also take a free [color blind test](/color-blind-test) on ToolsBracker without visiting the EnChroma site. For a full breakdown of all color blind test types including Ishihara, Farnsworth-Munsell, and the anomaloscope, read our [color blind test guide](/color-blind-test).',
       ],
     },
     {
@@ -49,7 +49,7 @@ const post: BlogPost = {
       paragraphs: [
         'Yes, if you want a quick and free first check. It handles red-green color blindness detection reasonably well and the result comes back instantly. That is enough to decide whether a clinical exam is worth booking.',
         'It is not a replacement for an eye exam. A clinical test covers more types of CVD, measures severity, and gives you documented results if you need them for work, school, or aviation requirements. If you already suspect you have a significant deficiency, see a specialist.',
-        'For a deeper look at all the different types of color blind tests, see our [color blind test guide](/blog/color-blind-test).',
+        'For a deeper look at all the different types of color blind tests, see our [color blind test guide](/color-blind-test).',
       ],
     },
     {

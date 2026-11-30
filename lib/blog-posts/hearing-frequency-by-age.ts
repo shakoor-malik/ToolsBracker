@@ -38,7 +38,7 @@ const post: BlogPost = {
       },
       trailingParagraphs: [
         'These ranges have significant individual variation. Someone who spent years around loud machinery may track two decades ahead of their age group, while a lifelong ear-protector may still hear 15,000 Hz at 50.',
-        'The 17,400 Hz mosquito tone sits right at the boundary for people in their mid-20s. If you can still hear it clearly, your high-frequency hearing is in good shape. For more on how that tone became a teenage phenomenon, read the [hearing age test](/blog/hearing-age-test) guide.',
+        'The 17,400 Hz mosquito tone sits right at the boundary for people in their mid-20s. If you can still hear it clearly, your high-frequency hearing is in good shape. For more on how that tone became a teenage phenomenon, read the [hearing age test](/hearing-test) guide.',
       ],
     },
     {

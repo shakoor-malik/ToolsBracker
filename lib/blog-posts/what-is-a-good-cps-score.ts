@@ -41,6 +41,27 @@ const post: BlogPost = {
       ],
     },
     {
+      heading: 'Average CPS by Age',
+      paragraphs: [
+        'Clicking speed is partly a function of age. Finger-tapping research across the full lifespan (Ekşioğlu and İşeri 2015, Boğaziçi University) shows speed climbing through the teens, peaking in the 18-30 window, then declining gradually. Here is roughly where each age group lands:',
+      ],
+      table: {
+        headers: ['Age Group', 'Avg Tapping Speed', 'Approx CPS', 'Notes'],
+        rows: [
+          ['Under 10', 'Variable', '2-4 CPS', 'Motor system still developing'],
+          ['10-13', '3.5-4.0 Hz', '3-4 CPS', 'Developmental plateau'],
+          ['14-17', '4.5-5.2 Hz', '4-5 CPS', 'Co-movement inhibition maturing'],
+          ['18-30', '4.87-5.71 Hz', '5-6 CPS', 'Peak window'],
+          ['31-50', '4.5-5.3 Hz', '4-5 CPS', 'Stable, slight decline'],
+          ['51-70', '3.7-4.0 Hz', '3-4 CPS', 'Measurable decline'],
+          ['70+', '2.36-3.12 Hz', '2-3 CPS', 'Steepest decline'],
+        ],
+      },
+      trailingParagraphs: [
+        'Clicking speed peaks around age 24, and Yokoe et al. 2015 measured the loss at roughly 0.55 Hz per decade after that, a slow ramp rather than a cliff. Trained esports players in the 18-30 window reach 7.1-7.4 Hz because the motor cortex pre-programs click sequences instead of reacting shot by shot, well above the 5.1-6.1 Hz non-gamers average at the same age. Targeted practice can still lift speed 10-27% after 30 through neural efficiency gains.',
+      ],
+    },
+    {
       heading: 'CPS Score by Game: What You Actually Need',
       paragraphs: [
         'Different games need different CPS. A number that makes you a god in Minecraft PvP is overkill in Valorant, and a number that works for FPS will get you killed in faction servers. Context is everything.',
@@ -139,6 +160,14 @@ const post: BlogPost = {
     {
       q: 'Does clicking technique affect CPS score?',
       a: 'Significantly. Regular clicking produces 3-9 CPS. Jitter clicking reaches 9-14 CPS but carries higher injury risk. Butterfly clicking achieves 12-25+ CPS with moderate strain. Drag clicking can reach 25-100+ CPS but is classified as ergonomically hazardous and is banned on most competitive servers.',
+    },
+    {
+      q: 'What is the average CPS for a 14-year-old?',
+      a: 'Teenagers aged 14-17 typically produce 4.5-5.2 Hz in finger-tapping tests, roughly 4-5 CPS on a standard click test. With gaming practice, scores in this group often reach 6-8 CPS as finger co-movement inhibition finishes maturing and motor pathways get more efficient.',
+    },
+    {
+      q: 'At what age is CPS highest?',
+      a: 'Clicking speed peaks around age 24, inside the broader 18-30 peak window, based on lifespan finger-tapping research. After that it declines gradually at about 0.55 Hz per decade, driven mainly by dopaminergic timing changes in the striatum rather than muscle aging.',
     },
   ],
   ctaText:

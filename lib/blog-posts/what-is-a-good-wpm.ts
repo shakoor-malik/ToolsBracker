@@ -63,6 +63,32 @@ const post: BlogPost = {
       ],
     },
     {
+      heading: 'The Speed Barriers Most Typists Hit',
+      paragraphs: [
+        'There are three specific walls where typist progress stalls. Understanding what causes each one makes them easier to break.',
+        'The 40 WPM wall is the hunt-and-peck plateau. Every key needs a visual search-and-strike, and fingers travel the full keyboard for each character. The fix is home-row discipline until the fingers know where to go without looking.',
+        'The 60 WPM wall is a sequential motor loop problem. Each keystroke takes roughly 150 to 200ms, so above 60 WPM you cannot finish pressing one key before thinking about the next. Breaking through needs parallel execution: planning the next keystroke while the current one is still being pressed. That is a genuine cognitive shift, not just more volume.',
+        'The 80 to 100 WPM ceiling needs rollover typing, where you press the next key before the previous finger fully lifts. Fast typists use rollover for 40 to 70% of keystrokes, and minimizing finger travel (Fitts\'s Law) is why touch typists pull away the faster they go. Low-profile keyboards, by cutting key travel, can add up to 10 WPM purely on the mechanical side.',
+      ],
+    },
+    {
+      heading: 'How Long to Reach the Next Level',
+      paragraphs: [
+        'Improvement timelines depend more on how you practice than how long you sit at the keyboard. Deliberate practice on difficult letter combinations and unfamiliar word patterns beats repeating words you already know.',
+      ],
+      table: {
+        headers: ['From', 'To', 'Time', 'Hours Needed'],
+        rows: [
+          ['30 WPM', '50 WPM', '4-6 weeks', '30-40 hours'],
+          ['50 WPM', '70 WPM', '2-3 months', '~53 hours'],
+          ['70 WPM', '100 WPM', '6-12 months', '80+ hours'],
+        ],
+      },
+      trailingParagraphs: [
+        'A rough benchmark: around 100 hours of deliberate practice puts you faster than 95% of the population, about 20 minutes a day for a year. The keyword is deliberate. Drilling "the" and "and" a thousand more times will not move you past 55 WPM. Forcing yourself into uncomfortable letter pairings and training your eyes to read further ahead will.',
+      ],
+    },
+    {
       heading: 'What Actually Limits Your Typing Speed?',
       paragraphs: [
         'Most people assume their hands are the bottleneck. They\'re usually wrong. For most typists, the real limit is how fast the brain converts words into keystrokes, not how fast the fingers can move. That\'s the same mental processing your [reaction time](/reaction-time) measures.',
@@ -91,6 +117,22 @@ const post: BlogPost = {
     {
       q: 'What is a good WPM score on a typing test?',
       a: 'On a standard one-minute test, 60 WPM is good, 80 WPM is fast, and anything above 100 WPM puts you in the top few percent. Most typing tests measure net WPM after errors, so that score already accounts for any mistakes you made during the test.',
+    },
+    {
+      q: 'Is 52 WPM a good typing speed?',
+      a: 'Yes. 52 WPM is almost exactly the global average per the Dhakal et al. 2018 Aalto University study of 136 million keystrokes, placing you around the 50th percentile of all typists worldwide. For most office tasks and everyday communication it is completely sufficient.',
+    },
+    {
+      q: 'Is 100 WPM good?',
+      a: '100 WPM is exceptional, around the 99th percentile of general users and still the 97th percentile even on TypeRacer where enthusiasts practice daily. Only about 1.3% of deliberate-practice typists reach it, and getting there usually requires rollover technique and focused practice.',
+    },
+    {
+      q: 'Why is my typing speed lower when I am actually writing?',
+      a: 'Vanderbilt University research found copy-typing runs 5 to 15 WPM higher than real composition, because when you copy existing text you are not generating ideas at the same time. Your test score reflects your mechanical ceiling, not your practical writing output.',
+    },
+    {
+      q: 'How long does it take to improve from 50 to 70 WPM?',
+      a: 'Roughly 2 to 3 months of deliberate daily practice, around 53 hours total. The key is targeting difficult letter combinations and expanding your eye-hand span, not just repeating easy words. Mindless repetition produces a plateau; deliberate difficulty produces progress.',
     },
   ],
   ctaText: 'You\'ve got the benchmarks. Now find out exactly where your typing speed actually lands.',

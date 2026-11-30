@@ -13,13 +13,23 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // www → non-www (permanent 301, covers both http and https www variants)
+      // www → non-www (permanent, covers both http and https www variants)
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.toolsbracker.com' }],
         destination: 'https://toolsbracker.com/:path*',
         permanent: true,
       },
+      // Phase 1 merges: duplicate/cannibalizing posts folded into their target.
+      // Every destination is a live 200 page (no redirect chains).
+      { source: '/blog/reaction-time-statistics', destination: '/blog/average-reaction-time-by-age', permanent: true },
+      { source: '/blog/does-aim-training-work', destination: '/blog/is-aim-training-worth-it', permanent: true },
+      { source: '/blog/average-typing-speed', destination: '/blog/average-typing-speed-by-age', permanent: true },
+      { source: '/blog/is-52-wpm-good', destination: '/blog/what-is-a-good-wpm', permanent: true },
+      { source: '/blog/cps-score-by-age', destination: '/blog/what-is-a-good-cps-score', permanent: true },
+      { source: '/blog/color-blind-test', destination: '/color-blind-test', permanent: true },
+      { source: '/blog/hearing-age-test', destination: '/hearing-test', permanent: true },
+      { source: '/blog/mental-age-test', destination: '/mental-age-test', permanent: true },
     ]
   },
   async headers() {

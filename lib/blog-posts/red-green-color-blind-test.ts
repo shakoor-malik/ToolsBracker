@@ -36,7 +36,7 @@ const post: BlogPost = {
       },
       trailingParagraphs: [
         'Deuteranomaly is the most common form overall and accounts for roughly half of all red-green CVD cases. Protanopia is worth understanding separately: red does not just blend with green. It appears very dark, sometimes close to black, because the L-cones that process red wavelengths are absent entirely.',
-        'For a complete overview of all color vision deficiency types including blue-yellow and monochromacy, read our [color blind test guide](/blog/color-blind-test).',
+        'For a complete overview of all color vision deficiency types including blue-yellow and monochromacy, read our [color blind test guide](/color-blind-test).',
       ],
     },
     {

@@ -37,6 +37,41 @@ const post: BlogPost = {
       ],
     },
     {
+      heading: 'The Real Global Average: What the Data Shows',
+      paragraphs: [
+        'The 40 WPM number you see on job postings is a minimum threshold, not a midpoint. The [Aalto University and Cambridge 2018 study](https://dl.acm.org/doi/10.1145/3173574.3174220) collected 136 million keystrokes from 168,000 volunteers across 200 countries and found the actual global average at 52 WPM, about 30% above the bar most employers still use.',
+        'Independent data from TypeLit.io, drawn from over 30,000 real users, puts the mean at 51.8 WPM and the median at 49.7 WPM. Two independent sources converging that close is the strongest signal you will get outside a controlled lab.',
+        'Where you test changes the number too. Monkeytype shows around 62 WPM because it uses common words, skips punctuation, and lets you move past errors. TypeRacer runs lower because it uses literary passages and halts on each uncorrected mistake. A standardized [typing speed test](/typing-speed) with random words and punctuation gives the most honest number.',
+      ],
+    },
+    {
+      heading: 'Where You Fall in the Population Distribution',
+      paragraphs: [
+        'The distribution clusters rather than forming a smooth bell curve. The 40-60 WPM range holds the largest share of typists, and roughly 65% of people land somewhere between 40 and 80 WPM. The upper tiers thin out fast.',
+      ],
+      table: {
+        headers: ['WPM Range', '% of Typists', 'What It Means'],
+        rows: [
+          ['Under 40 WPM', '~20%', 'Below civil service baseline'],
+          ['40-60 WPM', '~45%', 'Average range, most populated'],
+          ['60-80 WPM', '~25%', 'Above average'],
+          ['80-100 WPM', '~7%', 'Skilled typist'],
+          ['100+ WPM', '~1-1.3%', 'Elite territory'],
+          ['120+ WPM', '~0.1%', 'World class'],
+        ],
+      },
+      trailingParagraphs: [
+        'Only 1 in 100 people types above 100 WPM. The gap between 80 and 100 WPM is harder to close than the one between 40 and 60, because progress in the upper range means eliminating errors rather than just moving faster.',
+      ],
+    },
+    {
+      heading: 'Mobile vs Desktop: The 16 WPM Gap',
+      paragraphs: [
+        'Aalto University\'s 2019 follow-up of 37,370 users measured the global mobile touchscreen average at 36.2 WPM. Against the desktop average of 52 WPM, that is a 16 WPM shortfall, and the cause is not screen size.',
+        'Physical keyboards build procedural motor memory through thousands of consistent keystrokes on a fixed, tactile surface. Touchscreens shift with hand position, offer no physical anchoring, and give no tactile feedback, which blocks the deep keystroke encoding that physical keys produce over time. Two-thumb typing, which 74% of mobile users rely on, averages 38 WPM, and autocorrect adds roughly 9 WPM by catching mistakes before they register.',
+      ],
+    },
+    {
       heading: 'WPM Benchmarks by Profession',
       paragraphs: [
         'Your job shapes your [typing speed](/typing-speed) more than almost anything else. Someone who types all day for years builds a different ceiling than someone who only types occasionally.',
@@ -112,6 +147,18 @@ const post: BlogPost = {
     {
       q: 'Does typing speed decrease with age?',
       a: 'Yes, gradually after age 35. But the decline is much smaller for people who type regularly. Experienced typists rely on muscle memory which compensates for slower reaction time. Regular daily typing is the best way to maintain speed as you age.',
+    },
+    {
+      q: 'What is the average typing speed?',
+      a: 'The empirical global average is 52 WPM, based on the 2018 Aalto University and University of Cambridge study of 136 million keystrokes from 168,000 volunteers across 200 countries. The commonly cited 40 WPM figure is a civil service hiring floor from the late 19th century, not a modern population measurement.',
+    },
+    {
+      q: 'What percentage of people type over 100 WPM?',
+      a: 'Only 1 to 1.3% of the general population types above 100 WPM, and above 120 WPM is roughly 0.1%, which is world-class territory. The large majority, around 65%, land between 40 and 80 WPM.',
+    },
+    {
+      q: 'What is the average mobile typing speed?',
+      a: 'The global average for touchscreen typing is 36.2 WPM, based on an Aalto University 2019 study of 37,370 users. That is roughly 25 to 30% slower than the desktop average of 52 WPM, mainly because touchscreens cannot build the same motor memory as physical keyboards.',
     },
   ],
   ctaText: 'Your age group has an average. Your actual score might surprise you. The only way to know is to test with random words on a timer that does not let you cheat.',

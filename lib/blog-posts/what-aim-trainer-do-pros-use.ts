@@ -82,7 +82,7 @@ const post: BlogPost = {
       ],
       trailingParagraphs: [
         'Before investing in any paid trainer, test your baseline accuracy with the free [aim trainer](/aim-trainer) on ToolsBracker. Browser-based, no download.',
-        'For the full science on whether aim training actually transfers to real games, read our [does aim training work](/blog/does-aim-training-work) guide.',
+        'For the full science on whether aim training actually transfers to real games, read our [does aim training work](/blog/is-aim-training-worth-it) guide.',
       ],
     },
   ],

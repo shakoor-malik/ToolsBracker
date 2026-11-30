@@ -88,7 +88,7 @@ const post: BlogPost = {
         "A positive result does not mean anything is wrong with your child's overall health. Color blindness has no cure, but it is manageable with the right support and completely compatible with a full and successful school life. Most color blind adults adapt over time without ever feeling held back.",
         "Talk to your child's school about accommodations. Teachers should label colored materials, use patterns alongside color coding, and avoid relying on color alone to convey information. These adjustments make a real difference in day-to-day learning.",
         'The AAP, the American Academy of Ophthalmology, and the American Association for Pediatric Ophthalmology and Strabismus have joint guidelines ensuring any child who fails a vision assessment is referred to a pediatric specialist for follow-up.',
-        'For a full guide to all types of color blind tests, read our [color blind test guide](/blog/color-blind-test).',
+        'For a full guide to all types of color blind tests, read our [color blind test guide](/color-blind-test).',
       ],
     },
     {

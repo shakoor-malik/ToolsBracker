@@ -25,7 +25,7 @@ const post: BlogPost = {
       paragraphs: [
         'Hertz measures frequency, the pitch of a sound. Decibels measure loudness, how much volume is needed before you can detect it. A hearing test gives you results in both, and you need both to understand what your score actually means.',
         'A healthy young person hears from 20 Hz to 20,000 Hz. Audiologists focus on 250 Hz to 8,000 Hz for clinical testing because this range covers the full spectrum of human speech. Most everyday speech sounds fall between 500 Hz and 4,000 Hz. Lose hearing in this band and conversations become difficult even if your low-frequency hearing stays intact.',
-        'High-frequency decline typically begins in adolescence. The highest frequencies go first, above 8,000 Hz, then gradually work downward over decades. Most people notice nothing until their 30s or 40s, well after the process has started. For a full breakdown of how frequency loss progresses by age group, the [hearing age test](/blog/hearing-age-test) guide covers the complete picture alongside typical Hz ranges at each decade.',
+        'High-frequency decline typically begins in adolescence. The highest frequencies go first, above 8,000 Hz, then gradually work downward over decades. Most people notice nothing until their 30s or 40s, well after the process has started. For a full breakdown of how frequency loss progresses by age group, the [hearing age test](/hearing-test) guide covers the complete picture alongside typical Hz ranges at each decade.',
       ],
     },
     {
@@ -94,7 +94,7 @@ const post: BlogPost = {
         'One pattern audiologists watch for is a specific dip in hearing sensitivity at exactly 4,000 Hz called the 4kHz notch. It is the clinical fingerprint of noise-induced hearing loss.',
         'The hair cells in your inner ear that respond to 4,000 Hz are uniquely vulnerable. The outer and middle ear transmit sound energy near this frequency with particular efficiency, which means these cells receive the full force of loud sounds before any other part of the cochlea. Research by Sadhra et al. and Le Prell et al. has documented this notch in studies of industrial workers and regular headphone users alike.',
         'The notch can appear on an audiogram before you notice any difficulty in daily conversation. If you listen to music at high volume regularly, your 4kHz threshold may already be dropping without any obvious symptoms. The [NIDCD hearing statistics](https://www.nidcd.nih.gov/health/statistics/quick-statistics-hearing) page shows how common noise-induced hearing loss has become among younger adults, a group audiologists now treat far more frequently than in previous decades.',
-        'If you want to pair hearing with another sensory check, the [color blind test](/blog/color-blind-test) takes under a minute with no signup. To see where your own high-frequency hearing currently stands, take the free [hearing age test](/hearing-test) on ToolsBracker. Earbuds in a quiet room give the most reliable result.',
+        'If you want to pair hearing with another sensory check, the [color blind test](/color-blind-test) takes under a minute with no signup. To see where your own high-frequency hearing currently stands, take the free [hearing age test](/hearing-test) on ToolsBracker. Earbuds in a quiet room give the most reliable result.',
       ],
     },
   ],

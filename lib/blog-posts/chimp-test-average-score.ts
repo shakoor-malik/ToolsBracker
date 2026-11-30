@@ -56,7 +56,7 @@ const post: BlogPost = {
       paragraphs: [
         'The highest recorded human scores on Human Benchmark reach around level 12-13. Most dedicated players plateau around level 8-9 after consistent practice. Getting into double digits already puts you in rare territory.',
         'Streamers like xQc have attempted the chimp test live on stream, bringing millions of viewers to try it themselves. Those viral moments are a big part of why this became one of the most searched memory challenges online.',
-        'For context on how cognitive speed connects to other benchmarks, see our [reaction time statistics](/blog/reaction-time-statistics) breakdown.',
+        'For context on how cognitive speed connects to other benchmarks, see our [reaction time statistics](/blog/average-reaction-time-by-age) breakdown.',
       ],
     },
     {

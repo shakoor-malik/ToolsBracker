@@ -54,7 +54,7 @@ const post: BlogPost = {
         'Think about why "the dress" spread across the internet in 2015. People genuinely love discovering that their perception of the same image differs from everyone else around them. A reverse color blind test creates a real "can you see this?" challenge you can drop into any group chat.',
         'There is also a scientific twist most people miss. Research by MJ Morgan and A. Adam published in 1992 found that dichromats can detect color-camouflaged objects that trichromats completely miss in natural settings. In certain situations, color blind vision is genuinely an advantage. Reverse tests are a direct visual demonstration of exactly this.',
         'Craig S. Kaplan at the University of Waterloo has studied dichromatic steganography, the principle of hiding digital information in images that only dichromats can perceive. Nicolas Burrus built the DaltonLens library to simulate how different types of CVD experience color. The science behind these viral images runs a lot deeper than a fun online quiz.',
-        'For a full guide to all types of color blind tests including clinical standards, read our [color blind test guide](/blog/color-blind-test).',
+        'For a full guide to all types of color blind tests including clinical standards, read our [color blind test guide](/color-blind-test).',
       ],
     },
     {

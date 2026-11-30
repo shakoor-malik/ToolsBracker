@@ -99,7 +99,7 @@ const post: BlogPost = {
         'Build game sense first. Beginners should focus on understanding before speed. As your decisions become automatic, mental bandwidth frees up and your APM rises on its own, exactly the consistency pattern Weber et al. tied to ballistic action sequences in expert play.',
       ],
       trailingParagraphs: [
-        'For FPS players, the [Aim Trainer](/aim-trainer) builds the precision component that underpins effective APM, since accurate clicks beat frantic ones. If you want the research-backed case for structured practice, our guide on [does aim training work](/blog/does-aim-training-work) breaks down how fast measurable gains actually appear.',
+        'For FPS players, the [Aim Trainer](/aim-trainer) builds the precision component that underpins effective APM, since accurate clicks beat frantic ones. If you want the research-backed case for structured practice, our guide on [does aim training work](/blog/is-aim-training-worth-it) breaks down how fast measurable gains actually appear.',
       ],
     },
   ],

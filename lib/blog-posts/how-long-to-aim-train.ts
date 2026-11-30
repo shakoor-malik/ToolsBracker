@@ -81,7 +81,7 @@ const post: BlogPost = {
       trailingParagraphs: [
         'Signs you should increase your session length: familiar scenarios feel consistently easy, your accuracy on standard drills stays above 80%, or you feel under-stimulated during training.',
         'Signs you may be overtraining: performance gets worse session to session despite consistent practice, you feel frustrated and tense during training, or your accuracy drops noticeably below your usual baseline. At that point rest is the most productive thing you can do.',
-        'For the full science on why aim training works at a neurological level, read the [does aim training work](/blog/does-aim-training-work) guide.',
+        'For the full science on why aim training works at a neurological level, read the [does aim training work](/blog/is-aim-training-worth-it) guide.',
       ],
     },
   ],

@@ -109,7 +109,7 @@ const post: BlogPost = {
         'International aviation medical standards are set by ICAO (International Civil Aviation Organization) in Annex 1 to the Convention on International Civil Aviation. The FAA aligns its requirements with this framework, so the same core standards apply across most commercial aviation globally.',
       ],
       trailingParagraphs: [
-        'For a full overview of all color blind test types including Ishihara, Farnsworth-Munsell, and anomaloscope, read our [color blind test guide](/blog/color-blind-test).',
+        'For a full overview of all color blind test types including Ishihara, Farnsworth-Munsell, and anomaloscope, read our [color blind test guide](/color-blind-test).',
       ],
     },
   ],

@@ -55,7 +55,7 @@ const post: BlogPost = {
         'Sequential finger tapping has a biological ceiling of roughly 88 WPM, set by synaptic transmission speed through the motor pathway. Every typist consistently above that threshold is already executing keystrokes in parallel without consciously doing so: the next key is being pressed before the previous finger fully lifts. At 100 WPM the rate is 8.33 keystrokes per second, still at the outer boundary where sequential execution can contribute. At 200 WPM it reaches 16.67 keystrokes per second, which is biochemically impossible to execute one at a time.',
         'Timothy A. Salthouse\'s 1984 research published in the Journal of Experimental Psychology quantified the psychomotor limits governing interkey intervals at the high end of skilled performance. Oulasvirta and Kristensson\'s 136 million keystroke study confirmed that rollover typing, pressing the next key before the previous finger releases, accounts for 40 to 70 percent of keystrokes among elite typists. That parallel execution pattern is what [what counts as good WPM](/blog/what-is-a-good-wpm) looks like at its upper boundary.',
         'Eye-hand span is the cognitive constraint that most typists hit before their fingers do. At 40 WPM a typist reads roughly four characters ahead of where their fingers are landing. At 70 WPM that buffer extends to six characters. At 150 WPM and above it expands to nine or more. Maintaining that visual lead while processing incoming text is what separates 300 WPM from 200 WPM more than any hardware specification.',
-        'The theoretical sustained ceiling for reading and reproducing natural prose is around 200 to 230 WPM, bounded by reading comprehension rates and word-recognition processing. Burst records above 300 WPM use short, high-frequency words that let the typist operate on pattern-fire alone, bypassing linguistic processing entirely. That is why [where your speed ranks](/blog/is-52-wpm-good) differs so sharply between a 15-second burst of common words and a sustained test on varied text.',
+        'The theoretical sustained ceiling for reading and reproducing natural prose is around 200 to 230 WPM, bounded by reading comprehension rates and word-recognition processing. Burst records above 300 WPM use short, high-frequency words that let the typist operate on pattern-fire alone, bypassing linguistic processing entirely. That is why [where your speed ranks](/blog/what-is-a-good-wpm) differs so sharply between a 15-second burst of common words and a sustained test on varied text.',
       ],
     },
     {
@@ -63,7 +63,7 @@ const post: BlogPost = {
       paragraphs: [
         'Mark Kislingbury holds the Guinness record for stenotype at 370 WPM, set on March 25 2022 in Houston using a LightSpeed steno writer at 95.4% accuracy. He previously set 360 WPM in 2004. Both records are real but they are not comparable to standard keyboard typing.',
         'A stenotype machine uses 22 unlabeled keys arranged for chording: pressing multiple keys simultaneously produces a complete syllable or word in a single stroke. The stroke-to-word ratio averages around 0.8, compared to approximately 5 individual keystrokes per word on a standard QWERTY keyboard. The input system itself operates on different mechanics entirely. Comparing stenotype WPM to keyboard WPM is like comparing rowing strokes per minute to running steps per minute as if they measure the same thing.',
-        'For context on the [global typing speed average](/blog/average-typing-speed) that most keyboard users actually land near, that number sits roughly 270 WPM below either of these record lines.',
+        'For context on the [global typing speed average](/blog/average-typing-speed-by-age) that most keyboard users actually land near, that number sits roughly 270 WPM below either of these record lines.',
       ],
     },
   ],
@@ -90,7 +90,7 @@ const post: BlogPost = {
     },
   ],
   ctaText:
-    'Curious how your speed compares? Take the free [Typing Speed Test](/typing-speed) on ToolsBracker. No signup, instant results, see exactly [where your speed ranks](/blog/is-52-wpm-good) among all typists.',
+    'Curious how your speed compares? Take the free [Typing Speed Test](/typing-speed) on ToolsBracker. No signup, instant results, see exactly [where your speed ranks](/blog/what-is-a-good-wpm) among all typists.',
 }
 
 export default post

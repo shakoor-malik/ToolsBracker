@@ -45,7 +45,7 @@ const post: BlogPost = {
         '200ms is still good. It sits right at the line between great and above average, and it holds up in most online games. Regular practice can push it toward 180ms.',
         '250ms is an average result. Nothing to be embarrassed about. Most people land here on a first test, and it improves with consistent sessions.',
         '300ms is slightly below the average of 273ms, but it is rarely your real baseline. Sleep deprivation, a 60Hz monitor, or testing while tired can each add 20-40ms to your score. Fix those before assuming your biology is the bottleneck.',
-        '150ms is exceptional. That is professional-level territory, and hitting it legitimately on a random-timing test requires serious training time. For a full data-backed breakdown of what these scores actually mean, see our [reaction time statistics](/blog/reaction-time-statistics) post.',
+        '150ms is exceptional. That is professional-level territory, and hitting it legitimately on a random-timing test requires serious training time. For a full data-backed breakdown of what these scores actually mean, see our [reaction time statistics](/blog/average-reaction-time-by-age) post.',
       ],
     },
     {
@@ -64,7 +64,7 @@ const post: BlogPost = {
         ],
       },
       trailingParagraphs: [
-        'Age shifts that average more than anything else on this list. A 273ms score is right on the mark for an adult in their late twenties but well below average for a teenager. The [average reaction time by age](/blog/average-reaction-time-by-age) breakdown shows exactly how the number drifts each decade, and the [reaction time statistics](/blog/reaction-time-statistics) post has the full data behind the 273ms median.',
+        'Age shifts that average more than anything else on this list. A 273ms score is right on the mark for an adult in their late twenties but well below average for a teenager. The [average reaction time by age](/blog/average-reaction-time-by-age) breakdown shows exactly how the number drifts each decade, and the [reaction time statistics](/blog/average-reaction-time-by-age) post has the full data behind the 273ms median.',
       ],
     },
     {
