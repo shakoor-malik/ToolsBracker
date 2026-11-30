@@ -68,6 +68,27 @@ const post: BlogPost = {
         'Clinical dB thresholds and a full audiogram give the complete picture, but you can check where your own high-frequency hearing stands right now with the free [hearing age test](/hearing-test) on ToolsBracker.',
       ],
     },
+    {
+      heading: 'Hearing Range in Decibels (dB HL)',
+      paragraphs: [
+        'Frequency is only half the picture. Hertz tells you which pitches you can detect, while decibels (dB HL) tell you how loud a sound has to be before you register it. A healthy young adult sits between -10 and 25 dB HL, and a hearing test reports both numbers because you need both to read a result properly.',
+      ],
+      table: {
+        headers: ['Hearing Level', 'dB HL Range', 'What It Means'],
+        rows: [
+          ['Normal', '-10 to 15 dB HL', 'No difficulty with everyday sounds'],
+          ['Slight', '16 to 25 dB HL', 'Soft speech may be missed'],
+          ['Mild loss', '26 to 40 dB HL', 'Quiet conversations become difficult'],
+          ['Moderate loss', '41 to 55 dB HL', 'Normal speech often missed'],
+          ['Moderately severe', '56 to 70 dB HL', 'Loud speech needed to follow along'],
+          ['Severe loss', '71 to 90 dB HL', 'Shouting is barely audible'],
+          ['Profound loss', '91+ dB HL', 'Near total hearing loss'],
+        ],
+      },
+      trailingParagraphs: [
+        'These classifications come from the [American Speech-Language-Hearing Association](https://www.asha.org/public/hearing/Noise/). Adults are screened at 25 dB HL and children at a stricter 20 dB HL, since even a slight threshold shift can affect language development. Audiologists summarize speech-frequency hearing with the Pure Tone Average (PTA), the mean of your thresholds at 500, 1,000 and 2,000 Hz, where 25 dB HL or better counts as normal.',
+      ],
+    },
   ],
   faqs: [
     {
@@ -93,6 +114,14 @@ const post: BlogPost = {
     {
       q: 'Can I test my hearing frequency range online?',
       a: "Yes. Online hearing tests like ToolsBracker's free hearing age test play tones at different frequencies to estimate your hearing age. For the most accurate results use earbuds in a quiet room. Online tests are good for initial screening but cannot replace a clinical audiogram from an audiologist.",
+    },
+    {
+      q: 'What is normal hearing in decibels (dB)?',
+      a: 'Normal hearing is defined as thresholds between -10 and 25 dB HL by the American Speech-Language-Hearing Association. Children are held to a stricter 20 dB HL because even slight losses affect language development. The WHO defines disabling hearing loss as greater than 35 dB in the better-hearing ear.',
+    },
+    {
+      q: 'What is Pure Tone Average (PTA)?',
+      a: 'Pure Tone Average is the mean of your hearing thresholds at 500, 1,000 and 2,000 Hz. Audiologists use it as a quick summary of speech-frequency hearing ability, and a PTA of 25 dB HL or better is considered normal for adults.',
     },
   ],
   ctaText:

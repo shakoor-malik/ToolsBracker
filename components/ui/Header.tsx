@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { TOOLS, CATEGORY_HUBS } from '@/lib/constants'
+import { TOOLS, INDEXED_CATEGORY_HUBS } from '@/lib/constants'
 import SearchModal from '@/components/ui/SearchModal'
 
 interface HeaderProps {
@@ -88,7 +88,7 @@ export default function Header({ locale = 'en' }: HeaderProps) {
 
             {catOpen && (
               <div className="absolute top-full left-0 mt-1.5 w-52 bg-white border border-[#e2e8f0] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] py-1.5 z-50">
-                {CATEGORY_HUBS.map((hub) => (
+                {INDEXED_CATEGORY_HUBS.map((hub) => (
                   <Link
                     key={hub.id}
                     href={`/${hub.slug}`}

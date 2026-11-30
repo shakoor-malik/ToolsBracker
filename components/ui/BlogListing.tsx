@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CATEGORY_HUBS } from '@/lib/constants'
+import { INDEXED_CATEGORY_HUBS } from '@/lib/constants'
 import { getPostsForPage, TOTAL_BLOG_PAGES, SORTED_POSTS } from '@/lib/blog-pagination'
 import BlogCard from '@/components/ui/BlogCard'
 import BlogPagination from '@/components/ui/BlogPagination'
@@ -52,7 +52,7 @@ export default function BlogListing({ page }: { page: number }) {
             related tests in one place, from click speed and reaction time to memory, vision, and audio.
           </p>
           <div className="flex flex-wrap gap-2.5">
-            {CATEGORY_HUBS.map((hub) => (
+            {INDEXED_CATEGORY_HUBS.map((hub) => (
               <Link
                 key={hub.id}
                 href={`/${hub.slug}`}

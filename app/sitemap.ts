@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
+import { TOOLS, INDEXED_CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ? new Date(Math.max(...BLOG_POSTS.map(p => new Date(p.lastModified).getTime())))
     : TOP_TOOL_DATE
 
-  const hubPages: MetadataRoute.Sitemap = CATEGORY_HUBS.map((hub) => ({
+  const hubPages: MetadataRoute.Sitemap = INDEXED_CATEGORY_HUBS.map((hub) => ({
     url: `https://toolsbracker.com/${hub.slug}`,
     lastModified: TOP_TOOL_DATE,
     changeFrequency: 'weekly' as const,

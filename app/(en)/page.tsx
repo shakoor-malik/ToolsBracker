@@ -7,6 +7,7 @@ import Footer from '@/components/ui/Footer'
 import BlogPreview from '@/components/ui/BlogPreview'
 import ToolsGrid from '@/components/ui/ToolsGrid'
 import { TOOLS } from '@/lib/constants'
+import { HOMEPAGE_FAQS } from '@/lib/homepage-faqs'
 
 export const metadata: Metadata = {
   title: 'Free CPS Test, Reaction Time Test & 33 Gaming Tools',
@@ -71,14 +72,16 @@ const itemListJsonLd = {
   })),
 }
 
+// Built from the same source as the visible FAQ so the structured data matches
+// the on-page text exactly.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'What is a CPS test?', acceptedAnswer: { '@type': 'Answer', text: 'A CPS (Clicks Per Second) test measures how many times you can click your mouse button within a set time period.' } },
-    { '@type': 'Question', name: 'Are these tools free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, all 33 tools on ToolsBracker are completely free to use forever.' } },
-    { '@type': 'Question', name: 'Do I need to create an account?', acceptedAnswer: { '@type': 'Answer', text: 'No account is required. Open the page, click a tool, and start testing immediately.' } },
-  ],
+  mainEntity: HOMEPAGE_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
 }
 
 export default function HomePage() {

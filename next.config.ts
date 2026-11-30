@@ -27,7 +27,9 @@ const nextConfig: NextConfig = {
       { source: '/blog/average-typing-speed', destination: '/blog/average-typing-speed-by-age', permanent: true },
       { source: '/blog/is-52-wpm-good', destination: '/blog/what-is-a-good-wpm', permanent: true },
       { source: '/blog/cps-score-by-age', destination: '/blog/what-is-a-good-cps-score', permanent: true },
+      { source: '/blog/how-to-increase-cps', destination: '/cps-test', permanent: true },
       { source: '/blog/color-blind-test', destination: '/color-blind-test', permanent: true },
+      { source: '/blog/red-green-color-blind-test', destination: '/color-blind-test', permanent: true },
       { source: '/blog/hearing-age-test', destination: '/hearing-test', permanent: true },
       { source: '/blog/mental-age-test', destination: '/mental-age-test', permanent: true },
     ]

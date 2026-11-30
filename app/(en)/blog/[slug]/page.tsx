@@ -27,6 +27,7 @@ export async function generateMetadata({
     title: post.metaTitle,
     description: post.metaDescription,
     ...(post.keywords && { keywords: post.keywords }),
+    authors: [{ name: post.author ?? 'ToolsBracker', url: `https://toolsbracker.com${post.authorUrl ?? '/about/shakoor'}` }],
     alternates: {
       canonical: `https://toolsbracker.com/blog/${slug}`,
     },
@@ -201,10 +202,21 @@ export default async function BlogPostPage({
             {post.postIntro && (
               <p className="mt-4 text-[#4a5568] leading-relaxed max-w-[680px]">{parseInlineLinks(post.postIntro)}</p>
             )}
-            <div className="mt-5 flex items-center gap-3 text-sm text-[#718096]">
+            <div className="mt-5 flex items-center gap-3 text-sm text-[#718096] flex-wrap">
               <time dateTime={post.publishDate}>
                 {new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
               </time>
+              {post.lastModified && post.lastModified !== post.publishDate && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Updated{' '}
+                    <time dateTime={post.lastModified}>
+                      {new Date(post.lastModified).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </time>
+                  </span>
+                </>
+              )}
               {post.author && (
                 <>
                   <span aria-hidden="true">·</span>

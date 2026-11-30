@@ -118,7 +118,7 @@ const post: BlogPost = {
     {
       heading: 'CPS Training and Health Risks',
       paragraphs: [
-        'Improving CPS takes consistent practice more than raw grinding time. Short intense sessions outperform long grinding sessions. For the full training protocol see [how to increase your CPS](/blog/how-to-increase-cps).',
+        'Improving CPS takes consistent practice more than raw grinding time. Short intense sessions outperform long grinding sessions. For the full training protocol see [how to increase your CPS](/cps-test).',
         'Health risks are real, especially for jitter clicking. Regular high-intensity clicking can lead to Carpal Tunnel Syndrome, De Quervain\'s Tendonitis (sometimes called Gamer\'s Thumb), or Lateral Epicondylitis (Gamer\'s Elbow). These are overuse injuries that build up gradually, which means you often do not notice the damage until it is already a problem.',
         'Safe practice: take 5-minute breaks every 30-45 minutes, warm up with wrist circles and finger stretches before sessions, and stop immediately if you feel any pain or numbness. No CPS score is worth a long-term injury. The Suzumura et al. 2022 study also established a clinical cutoff of 3.0 Hz for finger tapping as a screening threshold for Mild Cognitive Impairment, which puts into perspective how wide the normal human range actually is.',
       ],

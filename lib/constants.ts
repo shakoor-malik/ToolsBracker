@@ -38,7 +38,7 @@ export const TOOLS: Tool[] = [
   { id: 'microphone-test', name: 'Microphone Test', emoji: '🎤', desc: 'Quick browser microphone check', category: 'audio', keywords: ['microphone test', 'mic test'] },
 
   // Mini Games
-  { id: 'coreball', name: 'Core Ball', emoji: '🎱', desc: 'Throw balls into rotating ring', category: 'games', keywords: ['coreball', 'core ball game'] },
+  { id: 'coreball', name: 'Core Ball', emoji: '🎱', desc: 'Throw balls into rotating ring', category: 'fun', keywords: ['coreball', 'core ball game'] },
   { id: 'snake-game', name: 'Snake Game', emoji: '🐍', desc: 'Classic snake, eat and grow', category: 'games', keywords: ['snake game online'] },
   { id: '2048-game', name: '2048', emoji: '🔢', desc: 'Merge tiles to reach 2048', category: 'games', keywords: ['2048 game online'] },
   { id: 'memory-match', name: 'Memory Card Match', emoji: '🃏', desc: 'Find all matching card pairs', category: 'games', keywords: ['memory card game', 'memory match'] },
@@ -151,6 +151,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
 export const CATEGORY_HUB_MAP: Record<string, CategoryHub> = Object.fromEntries(
   CATEGORY_HUBS.map((h) => [h.id, h])
 )
+
+// Hubs that are indexed and linked in nav/sitemap. The mini-games (games) hub is
+// kept live for users but noindexed, so it is excluded here (Part A: only coreball
+// stays indexable and it now lives under Fun Tests).
+export const INDEXED_CATEGORY_HUBS: CategoryHub[] = CATEGORY_HUBS.filter((h) => h.id !== 'games')
 
 // Spanish tool pages with full-length translated content. All other /es/ tool
 // pages carry only a short summary and are noindexed until they reach parity.

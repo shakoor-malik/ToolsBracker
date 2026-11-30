@@ -90,15 +90,15 @@ When creating a new blog post, decide whether to add `showInlineTool: true` base
 - Post types: "How to Improve X", "How to X Click", "Average X by Age", "X Statistics", "X for Kids", "X for Military"
 
 **Current posts with `showInlineTool: true`:**
-- hearing-age-test
-- color-blind-test
 - average-reaction-time-by-age
 - chimp-test-average-score
 - what-is-a-good-reaction-time
-- red-green-color-blind-test
 - reverse-color-blind-test
 - what-is-a-good-wpm
-- mental-age-test
+
+(Removed: color-blind-test, hearing-age-test, mental-age-test and
+red-green-color-blind-test were merged into their tool pages and 301-redirected
+in the Nov cleanup, so they no longer exist as posts.)
 
 **Adding a new tool:** Also add the tool to `TOOL_MAP` in `components/ui/BlogToolEmbed.tsx` alongside `components/ui/ActiveZone.tsx` and `components/tools/ToolPageClient.tsx`.
 

@@ -1,0 +1,83 @@
+# ToolsBracker
+
+> Free, browser-based gaming benchmark tools. Test click speed (CPS), reaction time, typing speed (WPM), memory, aim, color vision and hearing. No signup, no download, instant results.
+
+## Main pages
+- [ToolsBracker home](https://toolsbracker.com): all 33 free speed and skill tests
+- [Blog](https://toolsbracker.com/blog): gaming benchmark guides and data
+- [About Abdul Shakoor](https://toolsbracker.com/about/shakoor): author and founder
+
+## Tool categories
+- [Click Tests](https://toolsbracker.com/click-tests)
+- [Reaction Tests](https://toolsbracker.com/reaction-tests)
+- [Typing Tests](https://toolsbracker.com/typing-tests)
+- [Memory Tests](https://toolsbracker.com/memory-tests)
+- [Vision Tests](https://toolsbracker.com/vision-tests)
+- [Audio Tests](https://toolsbracker.com/audio-tests)
+- [Fun Tests](https://toolsbracker.com/fun-tests)
+
+## Tools
+- [CPS Test](https://toolsbracker.com/cps-test): Clicks per second speed test
+- [Spacebar Speed Test](https://toolsbracker.com/spacebar-test): Hit spacebar as fast as you can
+- [Double Click Test](https://toolsbracker.com/double-click-test): Measure your double click speed
+- [Right Click Speed Test](https://toolsbracker.com/right-click-test): Right click CPS counter
+- [Jitter Click Test](https://toolsbracker.com/jitter-click-test): Jitter clicking speed test
+- [Drag Click Test](https://toolsbracker.com/drag-click-test): Drag clicking technique test
+- [Reaction Time Test](https://toolsbracker.com/reaction-time): Click when the screen turns green
+- [Aim Trainer](https://toolsbracker.com/aim-trainer): Click targets to improve accuracy
+- [Whack-a-Mole](https://toolsbracker.com/whack-a-mole): Classic reaction speed game
+- [APM Test](https://toolsbracker.com/apm-test): Actions per minute counter
+- [Typing Speed Test](https://toolsbracker.com/typing-speed): WPM typing speed and accuracy
+- [Keyboard Test](https://toolsbracker.com/keyboard-test): Check every key works
+- [Key Reaction Test](https://toolsbracker.com/key-reaction): Keyboard reaction speed
+- [Number Memory Test](https://toolsbracker.com/number-memory): Longest number sequence you can recall
+- [Sequence Memory](https://toolsbracker.com/sequence-memory): Remember and repeat patterns
+- [Verbal Memory Test](https://toolsbracker.com/verbal-memory): Remember seen and unseen words
+- [Chimp Test](https://toolsbracker.com/chimp-test): Number memory like a chimp
+- [Mental Age Test](https://toolsbracker.com/mental-age-test): Estimate your cognitive age
+- [Color Blind Test](https://toolsbracker.com/color-blind-test): Ishihara color vision test
+- [Color Hue Test](https://toolsbracker.com/color-hue-test): Arrange colors by hue order
+- [Peripheral Vision Test](https://toolsbracker.com/peripheral-vision): Spot objects in periphery
+- [Hearing Age Test](https://toolsbracker.com/hearing-test): High frequency hearing check
+- [Headphone Test](https://toolsbracker.com/headphone-test): Left/right channel and frequency
+- [Microphone Test](https://toolsbracker.com/microphone-test): Quick browser microphone check
+- [Core Ball](https://toolsbracker.com/coreball): Throw balls into rotating ring
+- [Math Speed Test](https://toolsbracker.com/math-speed-test): Arithmetic as fast as possible
+- [Reading Speed Test](https://toolsbracker.com/reading-speed): Words per minute reading speed
+- [Time Perception Test](https://toolsbracker.com/time-perception): Estimate elapsed time accurately
+- [Scroll Speed Test](https://toolsbracker.com/scroll-speed): How fast can you scroll?
+- [Mouse Accuracy Test](https://toolsbracker.com/mouse-accuracy): Click shrinking circles accurately
+- [{ id: ](https://toolsbracker.com/all): { id: 
+- [{ id: ](https://toolsbracker.com/click): { id: 
+- [{ id: ](https://toolsbracker.com/reaction): { id: 
+- [{ id: ](https://toolsbracker.com/keyboard): { id: 
+- [{ id: ](https://toolsbracker.com/memory): { id: 
+- [{ id: ](https://toolsbracker.com/vision): { id: 
+- [{ id: ](https://toolsbracker.com/audio): { id: 
+- [{ id: ](https://toolsbracker.com/games): { id: 
+- [{ id: ](https://toolsbracker.com/fun): { id: 
+
+## Guides
+- [Average Reaction Time by Age, Plus Stats and World Records'](https://toolsbracker.com/blog/average-reaction-time-by-age)
+- [Average Typing Speed by Age: WPM Benchmarks by Generation'](https://toolsbracker.com/blog/average-typing-speed-by-age)
+- [Chimp Test Average Score: How Do You Compare?'](https://toolsbracker.com/blog/chimp-test-average-score)
+- [Digit Span Test: Average Scores, What They Mean and the World Record'](https://toolsbracker.com/blog/digit-span-test)
+- [What Is the Fastest Typing Speed Ever Recorded?'](https://toolsbracker.com/blog/fastest-typing-speed-ever-recorded)
+- [Hearing Frequency by Age: What Hz Can You Hear at Each Decade?'](https://toolsbracker.com/blog/hearing-frequency-by-age)
+- [Highest CPS Ever Recorded: World Records and Limits'](https://toolsbracker.com/blog/highest-cps-ever-recorded)
+- [How Long Should You Aim Train Per Day? The Science-Backed Answer'](https://toolsbracker.com/blog/how-long-to-aim-train)
+- [How to Butterfly Click: 14-22 CPS Guide (2026)'](https://toolsbracker.com/blog/how-to-butterfly-click)
+- [How to Drag Click: Step-by-Step Guide to 25-40 CPS'](https://toolsbracker.com/blog/how-to-drag-click)
+- [How to Improve Reaction Time (7 Methods That Work)'](https://toolsbracker.com/blog/how-to-improve-reaction-time)
+- [How to Jitter Click: Step-by-Step Guide'](https://toolsbracker.com/blog/how-to-jitter-click)
+- [Does Aim Training Work and Is It Worth It for FPS?'](https://toolsbracker.com/blog/is-aim-training-worth-it)
+- [Jitter Click vs Butterfly Click vs Drag Click: Best for Minecraft PvP'](https://toolsbracker.com/blog/jitter-vs-butterfly-vs-drag-click)
+- [Reverse Color Blind Test: What It Is and How It Works'](https://toolsbracker.com/blog/reverse-color-blind-test)
+- [Sequence Memory Test: Average Score and What It Actually Measures'](https://toolsbracker.com/blog/sequence-memory-test)
+- [Simple vs Choice Reaction Time: Why Your Test Score Lies'](https://toolsbracker.com/blog/simple-vs-choice-reaction-time)
+- [Verbal Memory Test: What\'s a Good Score and Why You Forget the Middle Words'](https://toolsbracker.com/blog/verbal-memory-test)
+- [What Aim Trainer Do Pros Use? KovaaK\'s, Aim Lab, and More'](https://toolsbracker.com/blog/what-aim-trainer-do-pros-use)
+- [What Is a Good APM? Benchmarks for StarCraft, LoL, Dota 2 and More'](https://toolsbracker.com/blog/what-is-a-good-apm)
+- [Is 8, 10, 12 or 14 CPS Good? Answer + Where You Rank'](https://toolsbracker.com/blog/what-is-a-good-cps-score)
+- [Is 200ms, 197ms, or 170ms Reaction Time Good?'](https://toolsbracker.com/blog/what-is-a-good-reaction-time)
+- [What Is a Good WPM? Typing Speed Benchmarks Explained'](https://toolsbracker.com/blog/what-is-a-good-wpm)

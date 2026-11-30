@@ -33,6 +33,7 @@ export default function ShakoorPage() {
     },
     sameAs: [
       'https://github.com/shakoor-malik',
+      'https://www.linkedin.com/company/toolsbracker',
     ],
   }
 

@@ -4,7 +4,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   'cps-test': {
     pageTitle: 'CPS Test: Clicks Per Second (1s, 5s, 10s, 100s)',
     metaDescription: 'Free CPS test to measure your clicks per second over 1, 5, 10, 30, 60 or 100 seconds. Instant score and rating, no signup. How fast can you click?',
-    whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Based on data from thousands of tests on ToolsBracker, most users score between 6–10 CPS, with competitive players pushing well beyond that using advanced techniques.',
+    whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Most people score between 6 and 10 CPS, with competitive players pushing well beyond that using advanced techniques.',
     howTo: [
       'Select your test duration (1, 2, 5, 10, 15, 30, 60, or 100 seconds)',
       'Click the large button to start the timer',
@@ -12,6 +12,41 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Read your CPS score and rating on the result screen',
     ],
     goodScore: 'The average person scores 6–8 CPS in this click speed test. Casual gamers typically reach 8–10 CPS. Competitive Minecraft PvP players aim for 10–14 CPS. Scores above 14 CPS are considered elite and usually require advanced techniques like jitter clicking or butterfly clicking. In a 10-second CPS test, a score of 10+ puts you in the top 25% of users.',
+    sections: [
+      {
+        heading: 'How to Click Faster',
+        paragraphs: [
+          'Raising your CPS comes down to three things: the right technique for your target range, a structured training protocol, and enough recovery between sessions. Most players plateau at 7 to 9 CPS not because they lack talent but because they grind the wrong way. Match your method to the number you are actually chasing before you start.',
+        ],
+        table: {
+          headers: ['Target CPS', 'Best Technique', 'Realistic Timeline'],
+          rows: [
+            ['5-9 CPS', 'Regular clicking', '3-4 weeks'],
+            ['9-14 CPS', 'Jitter clicking', '6-8 weeks'],
+            ['12-25+ CPS', 'Butterfly clicking', '8-12 weeks'],
+            ['25+ CPS', 'Drag clicking', 'Friction-based, not trainable'],
+          ],
+        },
+        note: 'Drag clicking comes from stick-slip friction between fingertip and button, not from trained motor output, so it cannot be progressively trained the way the other techniques can.',
+      },
+      {
+        heading: 'A CPS Training Protocol That Works',
+        paragraphs: [
+          'Grinding two-hour click sessions builds fatigue and bad mechanics, not speed. Short maximum-effort bursts with real rest between them work better, because your central nervous system throttles output once fatigue accumulates and continuous grinding just reinforces sloppy timing.',
+          'Structure each session under an hour: 5 minutes warm-up, 10 to 15 minutes of focused click tests, 20 to 30 minutes of in-game integration, 2 minutes cool-down. Rest exactly 60 seconds between test sets, the recovery window your fast-twitch finger flexors rely on. Run 5 to 6 sessions a week with 1 to 2 full rest days for connective-tissue repair.',
+          'Use a metronome for progressive overload. Start at a stable rate, for example 4 Hz which is 8 CPS, hold perfect rhythm for 30 seconds, then increase by 0.5 Hz. Train only one clicking method per day, since mixing jitter and butterfly practice in one session lets competing movement patterns overwrite each other before either solidifies.',
+        ],
+      },
+      {
+        heading: 'Breaking the 7 to 9 CPS Wall',
+        paragraphs: [
+          'The plateau at 7 to 9 CPS is physiological, not a talent ceiling. As you accelerate, the opposing muscle in your finger starts contracting before the main one fully relaxes, and the resulting joint stiffness acts as a brake. More reps at the same speed only reinforce the faulty timing.',
+          'Fix it with placement and grip. Rest your fingertip at the top edge of the mouse button so the shell works as a lever and each click needs less force, and keep your forearm flat at about 90 degrees with a neutral wrist. Claw grip shortens functional tendon length and suits fast clicking, palm grip loads the flexors and caps your speed, and fingertip grip is the most mobile but tires fastest.',
+          'Warm up for 5 minutes first with wrist circles, individual finger lift-offs, and prayer stretches. Stop immediately at any sharp or burning joint pain, coordination loss, or persistent tremor, since those are connective-tissue warnings rather than ordinary muscle soreness.',
+        ],
+        note: 'Going from 4-5 CPS up to 8-10 CPS takes roughly 3 to 4 weeks of structured practice, 12-14 CPS takes 6 to 8 weeks, and a consistent 15+ CPS with butterfly clicking takes 8 to 12 weeks.',
+      },
+    ],
     tips: [
       'Warm up your fingers before the CPS test — 30 seconds of light stretching reduces stiffness',
       'Use your index and middle finger alternately (butterfly clicking) to nearly double your speed',
@@ -28,8 +63,13 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Why does CPS matter in Minecraft PvP?', a: 'In Minecraft\'s combat system, a higher CPS means more hits registered per second, giving you a damage and knockback advantage over opponents who click slower. Most servers allow up to 20 CPS before triggering anti-cheat systems.' },
       { q: 'What is the Kohi click test?', a: 'The Kohi click test is a CPS test that originated on the Kohi Minecraft server, one of the most popular competitive PvP servers. Players used it to practice fast clicking for combat. The Kohi format is a 10-second test — the same format used here on ToolsBracker. If someone tells you to "take the Kohi test", this is it.' },
       { q: 'Is this CPS test unblocked?', a: 'Yes. ToolsBracker runs entirely in your browser with no downloads or plugins. It works on school and work networks because it is a standard website, not a game client or blocked application.' },
+      { q: 'How long does it take to increase CPS?', a: 'Going from 4-5 CPS to 8-10 CPS takes roughly 3-4 weeks of structured daily practice. Reaching 12-14 CPS takes 6-8 weeks, and a consistent 15+ CPS with butterfly clicking takes 8-12 weeks. These timelines assume 5-6 short sessions per week with proper rest, not random grinding.' },
+      { q: 'Why am I stuck at 7-8 CPS?', a: 'The 7-9 CPS ceiling is caused by reciprocal inhibition failure: your antagonist muscle starts contracting before the agonist fully relaxes, creating joint stiffness that acts as a physical brake. Breaking through means refining your finger tendon mechanics or switching to jitter or butterfly technique.' },
+      { q: 'Does grip affect CPS?', a: 'Yes, significantly. Claw grip shortens functional tendon length and is optimized for jitter and butterfly clicking. Palm grip maximizes static load on the flexors and makes high CPS very hard. Fingertip grip gives the most mobility but fatigues the fastest.' },
+      { q: 'How many minutes a day should I practice CPS?', a: '10-15 minutes of focused clicking practice per day is the recommended block, with a full session including warm-up and in-game integration staying under one hour. Sessions over 1-2 hours cause motor pattern drift, where your CNS recruits the wrong muscles to compensate for fatigue.' },
+      { q: 'Does mouse DPI affect CPS score?', a: 'Not directly. DPI affects cursor movement, not click registration speed. More important for fast clicking: disable Enhance Pointer Precision in Windows and enable hardware acceleration in your browser so clicks are not dropped during fast sessions.' },
     ],
-    relatedTools: ['jitter-click-test', 'butterfly-click-test', 'double-click-test', 'spacebar-test', 'reaction-time'],
+    relatedTools: ['jitter-click-test', 'drag-click-test', 'double-click-test', 'spacebar-test', 'reaction-time'],
   },
 
   'spacebar-test': {
@@ -996,7 +1036,24 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
             ['Monochromacy', 'No color at all', 'Extremely rare'],
           ],
         },
-        note: 'For a deeper dive, see our guide to the [red-green color blind test](/blog/red-green-color-blind-test).',
+      },
+      {
+        heading: 'Red-Green Color Blindness: Protan vs Deutan',
+        paragraphs: [
+          'Red-green color blindness is by far the most common form, affecting about 8% of males and 0.5% of females. One myth worth killing first: red-green color blind people do not see the world in black and white. They see a full range of colors and only struggle with specific pairs like cyan and gray, rose-pink and gray, or certain reds and greens. Seeing only gray is achromatopsia, a far rarer and separate condition.',
+          'It splits into two families. Deutan types involve the green-sensitive M-cone, protan types involve the red-sensitive L-cone, and each family has a milder anomalous form where the cone is mis-tuned and a severe form where the cone is missing entirely.',
+        ],
+        table: {
+          caption: 'The four red-green subtypes',
+          headers: ['Type', 'Cone Affected', 'What Happens', 'Severity'],
+          rows: [
+            ['Deuteranomaly', 'M-cone (green) shifted', 'Green looks more red, most common subtype', 'Mild to moderate'],
+            ['Deuteranopia', 'M-cone (green) missing', 'Cannot distinguish red from green', 'Severe'],
+            ['Protanomaly', 'L-cone (red) anomalous', 'Red appears greener and less bright', 'Mild to moderate'],
+            ['Protanopia', 'L-cone (red) missing', 'Red appears very dark, close to black', 'Severe'],
+          ],
+        },
+        note: 'The Ishihara plates above screen for red-green deficiency specifically (the 14-plate edition has about 97% sensitivity), but they cannot tell protan from deutan. That distinction needs an anomaloscope, the clinical gold standard where you adjust a red-green light mix to match an orange reference.',
       },
       {
         heading: 'When a Screening Result Actually Matters',
@@ -1022,6 +1079,9 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'Can kids take a color blind test?', a: 'Yes. Online tests work for children old enough to identify numbers, typically age 4 and above. Schools often screen around age 5, and early detection helps with classroom accommodations.' },
       { q: 'Does the military test for color blindness?', a: 'Yes. Many military and aviation roles require specific color vision standards. The FAA updated its requirements in January 2025, now requiring the CAD test or Rabin Cone Contrast Test for new commercial pilot certification.' },
       { q: 'How often should you take a color blind test?', a: 'For most people, once in childhood and once as an adult is enough unless you notice changes in how you perceive colors. Color blindness is usually inherited and stable, but acquired CVD can develop with age, medication, or eye disease, so see an optometrist if colors start looking different than they used to.' },
+      { q: 'What are the 4 types of red-green color blindness?', a: 'Deuteranomaly (most common, green appears shifted toward red), deuteranopia (M-cones missing, cannot distinguish red from green), protanomaly (red appears shifted and less bright), and protanopia (L-cones missing, red appears very dark). Deuteranomaly and deuteranopia are deutan types; protanomaly and protanopia are protan types.' },
+      { q: 'Do red-green color blind people see in black and white?', a: 'No. Seeing only in black and white is achromatopsia, an extremely rare condition affecting around 1 in 30,000 people. Red-green color blind people see a full range of colors but struggle to distinguish specific pairs like cyan and gray, rose-pink and gray, or blue and purple.' },
+      { q: 'What is a red green color blind test?', a: 'It uses Ishihara plates, colored dot patterns hiding numbers, to check whether you can distinguish red from green. The 14-plate version has about 97% sensitivity for red-green deficiency and is the most common initial screening tool worldwide.' },
     ],
     relatedTools: ['color-hue-test', 'peripheral-vision', 'hearing-test'],
   },
