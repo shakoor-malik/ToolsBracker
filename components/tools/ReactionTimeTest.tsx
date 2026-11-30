@@ -2,15 +2,23 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { ToolProps } from '@/lib/types'
+import { reactionTier } from '@/lib/stats'
 
 type State = 'idle' | 'waiting' | 'ready' | 'result'
 
+// Colors per canonical tier (labels come from lib/stats.ts so every surface agrees).
+const TIER_COLORS: Record<string, string> = {
+  'Elite': 'text-purple-600',
+  'Pro level': 'text-blue-600',
+  'Good': 'text-emerald-600',
+  'Average': 'text-yellow-600',
+  'Below average': 'text-orange-600',
+  'Slow': 'text-[#4a5568]',
+}
+
 function getRating(ms: number) {
-  if (ms < 150) return { label: 'Superhuman', color: 'text-purple-600' }
-  if (ms < 200) return { label: 'Elite', color: 'text-blue-600' }
-  if (ms < 250) return { label: 'Good', color: 'text-emerald-600' }
-  if (ms < 350) return { label: 'Average', color: 'text-yellow-600' }
-  return { label: 'Slow — try again!', color: 'text-[#4a5568]' }
+  const label = reactionTier(ms)
+  return { label, color: TIER_COLORS[label] ?? 'text-[#4a5568]' }
 }
 
 export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolProps) {

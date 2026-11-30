@@ -20,7 +20,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
     faqs: [
       { q: 'What is a good CPS score?', a: 'For casual players, 6–8 CPS is normal. Competitive gamers aim for 10–14 CPS. Anything above 14 CPS in a fair click speed test is elite-level and usually involves jitter or butterfly clicking.' },
-      { q: 'What is the world record CPS?', a: 'The unofficial world record for CPS in a 10-second test is around 14–16 CPS achieved through butterfly clicking. Some claim higher using auto-clicker software, but those do not count in legitimate tests.' },
+      { q: 'What is the world record CPS?', a: 'The Guinness World Record for most mouse clicks in 60 seconds is 760 clicks, which averages 12.67 CPS, set by Yiğit "Yigox" Arslan in Istanbul in 2026. Higher numbers claimed online usually come from auto-clicker software or exploits and do not count in legitimate tests.' },
       { q: 'Does a better mouse improve CPS?', a: 'Yes. A gaming mouse with a 1000 Hz polling rate and a light trigger weight allows clicks to register faster and more consistently than a standard office mouse.' },
       { q: 'What clicking technique gives the highest CPS?', a: 'Butterfly clicking (alternating two fingers on one button) produces the highest CPS for most people, often reaching 15–20 CPS. Our [butterfly clicking guide](/blog/how-to-butterfly-click) covers the full technique step by step. Drag clicking can also produce very high numbers but stresses the mouse hardware.' },
       { q: 'Is this CPS test accurate?', a: 'Yes. The test uses the browser\'s performance.now() API which has sub-millisecond precision. Results may vary slightly by browser but are reliable for benchmarking.' },
@@ -36,7 +36,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     pageTitle: 'Spacebar Speed Test: Check Your Spacebar CPS Instantly',
     h1: 'Spacebar Speed Test',
     metaDescription: 'Spacebar Speed Test — hit the spacebar as fast as possible. Measure your spacebar CPS, see the average score, and track your improvement. Free, no signup.',
-    whatIs: 'The Spacebar Speed Test (also called spacebar CPS test or spacebar counter) measures how many times you can press the spacebar per second. It tests your thumb speed and keyboard responsiveness — a popular benchmark among gamers who rely on the spacebar for jumping, bunny-hopping, or blocking in games. Most users on ToolsBracker score between 5–9 spacebar presses per second.',
+    whatIs: 'The Spacebar Speed Test (also called spacebar CPS test or spacebar counter) measures how many times you can press the spacebar per second. It tests your thumb speed and keyboard responsiveness — a popular benchmark among gamers who rely on the spacebar for jumping, bunny-hopping, or blocking in games. Most people score between 5 and 9 spacebar presses per second.',
     howTo: [
       'Select your preferred test duration',
       'Press the spacebar to start the timer',
@@ -312,7 +312,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   'reaction-time': {
     pageTitle: 'Reaction Time Test — Are You Faster Than 273ms?',
     metaDescription: 'Free reaction time test — click the moment the screen turns green and measure your reflexes in ms. The average is 273ms. Can you beat it? No signup.',
-    whatIs: 'The Reaction Time Test (also called a reflex test or response time test) measures how quickly you can respond to a visual stimulus — specifically, how fast you click after the screen changes color. It measures your visual reaction time in milliseconds, a key metric in competitive gaming, sports, and driving safety. Based on data from thousands of reaction time tests, the average user scores between 200–260ms, with trained gamers consistently reaching 150–200ms.',
+    whatIs: 'The Reaction Time Test (also called a reflex test or response time test) measures how quickly you can respond to a visual stimulus — specifically, how fast you click after the screen changes color. It measures your visual reaction time in milliseconds, a key metric in competitive gaming, sports, and driving safety. The median visual reaction time is 273ms across more than 81 million tests on [Human Benchmark](https://humanbenchmark.com/tests/reactiontime/statistics), while trained gamers typically land in the 150 to 200ms range.',
     howTo: [
       'Click the start button to begin',
       'Wait for the screen to change from red to green',

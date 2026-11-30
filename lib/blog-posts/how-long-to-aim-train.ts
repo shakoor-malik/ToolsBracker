@@ -70,7 +70,7 @@ const post: BlogPost = {
     {
       heading: 'Weekly Structure and When to Increase Volume',
       paragraphs: [
-        'Research caps effective training at 10 hours per week maximum before diminishing returns and fatigue become counterproductive. For most players, 10 to 15 minutes daily sits well within that ceiling and produces consistent results without burnout.',
+        'For most players, 10 to 15 minutes of focused aim training per day produces consistent results without burnout. Long marathon sessions tend to bring diminishing returns as fatigue sets in and your accuracy drifts.',
         'A simple weekly structure that works:',
       ],
       list: [
@@ -96,7 +96,7 @@ const post: BlogPost = {
     },
     {
       q: 'How many days a week should you aim train?',
-      a: 'Daily training produces the best results based on research. If that is not possible, 5 days per week with rest days allows for sleep-based motor memory consolidation. Research caps effective volume at 10 hours per week maximum before fatigue becomes counterproductive.',
+      a: 'Daily training produces the best results. If that is not possible, 5 days per week with rest days allows for sleep-based motor memory consolidation. Keep sessions short and focused, since fatigue from long sessions makes your accuracy drift and cancels out the gains.',
     },
     {
       q: 'What is the difference between warm-up and deliberate practice in aim training?',
