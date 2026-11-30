@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL('https://toolsbracker.com'),
   title: {
-    default: 'ToolsBracker — Free Online Speed & Skill Tests',
+    default: 'ToolsBracker: Free Online Speed & Skill Tests',
     template: '%s | ToolsBracker',
   },
   description:
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://toolsbracker.com',
-    title: 'ToolsBracker — Free Online Speed & Skill Tests',
+    title: 'ToolsBracker: Free Online Speed & Skill Tests',
     description:
       'Test your click speed, reaction time, typing, memory and more. 33+ free browser tools.',
     siteName: 'ToolsBracker',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ToolsBracker — Free Online Speed & Skill Tests' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ToolsBracker: Free Online Speed & Skill Tests' }],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@toolsbracker',
-    title: 'ToolsBracker — Free Online Speed & Skill Tests',
+    title: 'ToolsBracker: Free Online Speed & Skill Tests',
     description: 'Test your click speed, reaction time, typing speed and more. 33+ free tools.',
     images: ['/og-image.png'],
   },

@@ -4,7 +4,7 @@ import type { BlogPost } from './types'
 const post: BlogPost = {
   slug: 'what-is-a-good-cps-score',
   title: 'Is 8, 10, 12 or 14 CPS Good? Answer + Where You Rank',
-  metaTitle: 'What\'s a Good CPS Score? Casual vs Pro — Find Your Rank',
+  metaTitle: 'Is 8, 10 or 12 CPS Good? CPS Chart and Averages',
   metaDescription:
     'A good CPS score is 6–10 for most and 14+ for pros using jitter or butterfly clicking. See every tier and find your rank. Test your CPS free, no signup.',
   publishDate: '2026-05-21',

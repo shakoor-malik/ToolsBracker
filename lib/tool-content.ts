@@ -2,7 +2,7 @@ import type { ToolContent } from './types'
 
 export const TOOL_CONTENT: Record<string, ToolContent> = {
   'cps-test': {
-    pageTitle: 'CPS Test — Clicks Per Second (1s, 5s, 10s, 100s)',
+    pageTitle: 'CPS Test: Clicks Per Second (1s, 5s, 10s, 100s)',
     metaDescription: 'Free CPS test to measure your clicks per second over 1, 5, 10, 30, 60 or 100 seconds. Instant score and rating, no signup. How fast can you click?',
     whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Based on data from thousands of tests on ToolsBracker, most users score between 6–10 CPS, with competitive players pushing well beyond that using advanced techniques.',
     howTo: [
@@ -310,7 +310,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'reaction-time': {
-    pageTitle: 'Reaction Time Test — Are You Faster Than 273ms?',
+    pageTitle: 'Reaction Time Test: Are You Faster Than 273ms?',
     metaDescription: 'Free reaction time test — click the moment the screen turns green and measure your reflexes in ms. The average is 273ms. Can you beat it? No signup.',
     whatIs: 'The Reaction Time Test (also called a reflex test or response time test) measures how quickly you can respond to a visual stimulus — specifically, how fast you click after the screen changes color. It measures your visual reaction time in milliseconds, a key metric in competitive gaming, sports, and driving safety. The median visual reaction time is 273ms across more than 81 million tests on [Human Benchmark](https://humanbenchmark.com/tests/reactiontime/statistics), while trained gamers typically land in the 150 to 200ms range.',
     howTo: [
@@ -354,7 +354,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'aim-trainer': {
-    pageTitle: 'Aim Trainer Online — Free Aim Test & FPS Practice Tool (Unblocked)',
+    pageTitle: 'Aim Trainer: Free Online Aim Test & FPS Practice Tool',
     metaDescription: 'Free online aim trainer to improve FPS mouse accuracy for Valorant and CS2. Click moving targets, track your hit rate, and train like a pro. No download, works at school.',
     h1: 'Free Online Aim Trainer',
     whatIs: 'The Aim Trainer is a free browser-based tool that measures and trains the three core aiming skills used in competitive FPS games: flick aiming (snapping to a new target fast), target tracking (staying on a moving enemy precisely), and target switching (moving between multiple targets without overshooting). Click each target as it appears and the tool calculates your accuracy percentage and average reaction time across the session. Players use it as a daily warmup before Valorant, CS2, and Apex Legends, typically 10 to 15 minutes before queuing. It runs in any browser with no download or install, making it one of the only aim trainers that works on school and work networks. Peer-reviewed research confirms that deliberate aim training produces measurable improvement in as few as 3 to 5 days of focused sessions. See [Does Aim Training Actually Work?](/blog/does-aim-training-work) for the full science.',
@@ -518,7 +518,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
 
   'typing-speed': {
     metaDescription: 'WPM Test — measure your typing speed in words per minute and accuracy online. Free words per minute checker. Compare with typist benchmarks and improve your WPM for free.',
-    pageTitle: 'WPM Test — Typing Speed Test & Words Per Minute Checker',
+    pageTitle: 'WPM Test: Typing Speed & Words Per Minute Checker',
     h1: 'WPM Test',
     whatIs: 'The WPM Test (also called a typing speed test, words per minute test, or WPM checker) measures how many words per minute you type and with what accuracy. WPM is calculated as the number of correctly typed characters divided by five (one standard word), per minute. It is the universal benchmark for keyboard productivity used by employers, typing courses, and competitive typists worldwide. Based on data across thousands of typing tests on ToolsBracker, the average user types 45–65 WPM — but regular practice with this words per minute checker consistently pushes scores higher.',
     howTo: [

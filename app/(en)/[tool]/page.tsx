@@ -98,19 +98,8 @@ export default async function ToolPage({
     ],
   }
 
-  const howToJsonLd = content
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        name: `How to use the ${tool.name}`,
-        description: stripMarkdownLinks(content.whatIs),
-        step: content.howTo.map((step, i) => ({
-          '@type': 'HowToStep',
-          position: i + 1,
-          text: stripMarkdownLinks(step),
-        })),
-      }
-    : null
+  // HowTo structured data intentionally omitted: Google deprecated HowTo rich
+  // results in 2023, so it adds payload with no SERP benefit (plan review C).
 
   const faqJsonLd = content?.faqs?.length
     ? {
@@ -128,9 +117,6 @@ export default async function ToolPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {howToJsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
-      )}
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}

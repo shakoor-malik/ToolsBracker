@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL('https://toolsbracker.com'),
   title: {
-    default: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
+    default: 'ToolsBracker: Pruebas Gratuitas de Velocidad y Habilidad',
     template: '%s | ToolsBracker',
   },
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     url: 'https://toolsbracker.com/es',
-    title: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
+    title: 'ToolsBracker: Pruebas Gratuitas de Velocidad y Habilidad',
     description:
       'Prueba tu velocidad de clic, tiempo de reacción, escritura, memoria y más. 33+ herramientas gratuitas.',
     siteName: 'ToolsBracker',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@toolsbracker',
-    title: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
+    title: 'ToolsBracker: Pruebas Gratuitas de Velocidad y Habilidad',
     description: 'Prueba tu velocidad de clic, tiempo de reacción, velocidad de escritura y más. 33+ herramientas gratis.',
     images: ['/og-image.png'],
   },

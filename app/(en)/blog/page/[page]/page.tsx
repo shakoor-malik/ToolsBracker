@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
   const n = parsePage(page)
   if (!n) return {}
   return {
-    title: `Blog (Page ${n}) — Gaming Benchmarks & Guides`,
+    title: `Blog (Page ${n}): Gaming Benchmarks & Guides`,
     description: `Page ${n} of the ToolsBracker blog: more reaction time, typing speed, clicking, and memory benchmarks, each paired with a free test.`,
     alternates: {
       canonical: `https://toolsbracker.com/blog/page/${n}`,

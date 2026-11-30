@@ -94,20 +94,7 @@ export default async function SpanishToolPage({
     ],
   }
 
-  const howToJsonLd = content
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        name: `Cómo usar ${content.h1 ?? tool.name}`,
-        description: content.whatIs,
-        inLanguage: 'es',
-        step: content.howTo.map((step, i) => ({
-          '@type': 'HowToStep',
-          position: i + 1,
-          text: step,
-        })),
-      }
-    : null
+  // HowTo structured data intentionally omitted (deprecated, no rich result).
 
   const faqJsonLd = content?.faqs?.length
     ? {
@@ -126,9 +113,6 @@ export default async function SpanishToolPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {howToJsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
-      )}
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
