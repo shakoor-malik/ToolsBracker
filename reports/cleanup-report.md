@@ -16,9 +16,9 @@ These three merge/redirect/noindex items were **NOT executed**. Evidence is in
 | D2 | noindex `/blog/red-green-color-blind-test` | noindex | "Red green color blind test" is the highest-intent, on-niche color-vision query (red-green CVD ≈ 8% of men). Plan keeps the rarer `reverse-color-blind-test` but kills this — inconsistent. Kept indexable. |
 | D3 | `/blog/hearing-frequency-by-age` → `/hearing-test` | redirect | Informational "Hz by decade" intent, not transactional. With `normal-hearing-range-by-age` also noindexed, redirecting this would leave zero indexable informational hearing page. Kept as the informational pillar. |
 
-**Also still blocked on GSC:** the whole of Phase 1 (7 article merges + 301s) and
-the Phase 1/4 ranking confirmations. These are staged for after you run
-`! mcp-gsc setup`.
+**Phase 1 is now executed** (8 of the 10 listed merges; D1 and D3 skipped). The
+only thing still blocked on GSC is the ranking-confirmation data for D1 and the
+Phase 4 traffic-direction checks, neither of which changes any executed merge.
 
 ---
 
@@ -29,6 +29,7 @@ the Phase 1/4 ranking confirmations. These are staged for after you run
 | Phase | Change | Files | Why |
 |-------|--------|-------|-----|
 | Review | Plan review (AGREE/DISAGREE/MISSING) + 10 MISSING items appended as Phase 11 | `reports/plan-review.md`, `CLEANUP_PLAN.md` | Verify plan before acting |
+| 1 | Merge 8 duplicate posts into their target + 301 redirect each; delete sources; repoint inbound links | 5 merged targets, `lib/tool-content.ts`, `lib/blog-posts/index.ts`, `next.config.ts`, ~12 posts, 8 deleted files | Kill cannibalization, consolidate equity |
 | 2 | `noIndex:true` on 6 off-niche/weak posts (not red-green) | 6 `lib/blog-posts/*.ts` | De-index thin/off-niche, keep live |
 | 2 | `NOINDEX_TOOLS` set + robots noindex,follow on 3 games; kept in user grid | `lib/constants.ts`, `app/(en)/[tool]/page.tsx` | De-index off-niche games |
 | 2 | Blog `noIndex` now emits `follow:true` (was `follow:false`) | `app/(en)/blog/[slug]/page.tsx` | Plan review A: "noindex, follow" |
@@ -78,11 +79,19 @@ the Phase 1/4 ranking confirmations. These are staged for after you run
 
 ## Every URL and its final status
 
-### Redirected
-None this run. The 7 Phase 1 merges (reaction-time-statistics, does-aim-training-work,
-average-typing-speed, is-52-wpm-good, cps-score-by-age → their targets; plus
-color-blind-test and hearing-age-test → tools; mental-age-test → tool) are staged
-for after GSC auth. D1 and D3 redirects are cancelled (see top).
+### Redirected (permanent 308, straight to final URL, no chains)
+- `/blog/reaction-time-statistics` → `/blog/average-reaction-time-by-age`
+- `/blog/does-aim-training-work` → `/blog/is-aim-training-worth-it`
+- `/blog/average-typing-speed` → `/blog/average-typing-speed-by-age`
+- `/blog/is-52-wpm-good` → `/blog/what-is-a-good-wpm`
+- `/blog/cps-score-by-age` → `/blog/what-is-a-good-cps-score`
+- `/blog/color-blind-test` → `/color-blind-test`
+- `/blog/hearing-age-test` → `/hearing-test`
+- `/blog/mental-age-test` → `/mental-age-test`
+
+D1 (`how-to-increase-cps`) and D3 (`hearing-frequency-by-age`) redirects are
+cancelled (see top). All inbound internal links to the 8 redirected URLs were
+repointed to the live destinations, so no internal link hits a redirect.
 
 ### Noindex (noindex, follow — live for users, out of sitemap)
 Blog posts:
@@ -115,9 +124,24 @@ time-perception, scroll-speed, mouse-accuracy.
 - 30 tools (all in `lib/constants.ts` except the 3 noindexed games)
 - 5 Spanish tools: `/es/cps-test`, `/es/reaction-time`, `/es/typing-speed`,
   `/es/aim-trainer`, `/es/number-memory`
-- 33 blog posts (39 total − 6 noindexed above)
+- 25 indexable blog posts (39 total − 8 merged/deleted in Phase 1 − 6 noindexed)
 - 5 static: `/about`, `/about/shakoor`, `/contact`, `/privacy-policy`,
   `/terms-of-service`
 - `/blog/page/2` — crawlable, self-canonical, intentionally not in sitemap
 
 See `CONTENT_TODO.md` for the per-page writing backlog.
+
+---
+
+## Minor follow-ups (noted, not changed)
+
+- **Pre-existing duplicate FAQ questions** between a few blog posts and their
+  matching tool page (chimp, APM, CPS, butterfly/drag click): 6 exact-match
+  questions. Not introduced by the merges, and low-severity now that Google
+  retired FAQ rich results (2026-05-07). Worth de-duping during the content pass.
+- **CLAUDE.md `showInlineTool` list** still names `color-blind-test`,
+  `hearing-age-test` and `mental-age-test` as blog posts; those were merged into
+  their tool pages in Phase 1, so those three entries are now stale documentation.
+- **Full section-level porting** for the 3 blog→tool merges was limited to each
+  blog's unique FAQs (the tool pages already rank and cover the topic). The blogs'
+  longer guide prose is a candidate for the tool pages in `CONTENT_TODO.md`.
