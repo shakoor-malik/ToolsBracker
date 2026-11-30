@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
-import { TOOLS, CATEGORIES } from '@/lib/constants'
+import { TOOLS, CATEGORIES, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { TOOL_DESCS_ES as TOOL_DESCS_LIB } from '@/lib/tool-content-es'
 
 export const metadata: Metadata = {
@@ -152,9 +152,12 @@ export default function SpanishHomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {TOOLS.map((tool) => (
+              // Indexable Spanish pages link to /es; thin noindexed tools link to
+              // their indexable English page so the indexed ES homepage never
+              // points an internal link at a noindexed /es URL (Phase 3).
               <Link
                 key={tool.id}
-                href={`/es/${tool.id}`}
+                href={ES_INDEXED_TOOLS.has(tool.id) ? `/es/${tool.id}` : `/${tool.id}`}
                 className="group bg-white border border-[#e2e8f0] rounded-2xl p-5 hover:border-[#667eea] hover:shadow-[0_4px_20px_rgba(102,126,234,0.1)] transition-all"
               >
                 <div className="text-3xl mb-3" aria-hidden="true">{tool.emoji}</div>

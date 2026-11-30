@@ -36,7 +36,9 @@ export async function generateMetadata({
       canonical: `https://toolsbracker.com/es/${toolId}`,
       languages: {
         'en': `https://toolsbracker.com/${toolId}`,
-        'es': `https://toolsbracker.com/es/${toolId}`,
+        // Only advertise the es alternate for indexable Spanish pages, so the
+        // thin noindexed /es tool pages are not part of any hreflang cluster.
+        ...(ES_INDEXED_TOOLS.has(toolId) ? { 'es': `https://toolsbracker.com/es/${toolId}` } : {}),
         'x-default': `https://toolsbracker.com/${toolId}`,
       },
     },
