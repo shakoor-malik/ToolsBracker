@@ -5,11 +5,7 @@ export default function Hero() {
     <section
       id="top"
       aria-label="Hero section"
-      className="relative overflow-hidden"
-      style={{
-        background:
-          'radial-gradient(ellipse at 80% 0%, rgba(102,126,234,0.12) 0%, transparent 60%), radial-gradient(ellipse at -5% 40%, rgba(118,75,162,0.07) 0%, transparent 60%), #ffffff',
-      }}
+      className="rd-hero relative overflow-hidden"
     >
       <div className="max-w-[1300px] mx-auto px-6 md:px-8 py-20 md:py-28 grid lg:grid-cols-2 items-center gap-12">
         {/* Left content */}
