@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { TOOLS, CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
-import { TOTAL_BLOG_PAGES } from '@/lib/blog-pagination'
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
 const TOP_TOOL_DATE = new Date('2026-06-08')
@@ -67,16 +66,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  // Paginated blog index pages (/blog/page/2 ...). Page 1 is the /blog entry below.
-  const blogPaginationPages: MetadataRoute.Sitemap = Array.from(
-    { length: Math.max(0, TOTAL_BLOG_PAGES - 1) },
-    (_, i) => ({
-      url: `https://toolsbracker.com/blog/page/${i + 2}`,
-      lastModified: latestBlogDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-    })
-  )
+  // Paginated blog index pages (/blog/page/2 ...) are intentionally NOT listed in
+  // the sitemap (Phase 5). They remain crawlable and carry a self-canonical, but
+  // only /blog (page 1) is advertised as the canonical listing entry point.
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: 'https://toolsbracker.com/about',            lastModified: STABLE_TOOL_DATE, changeFrequency: 'yearly' as const, priority: 0.5 },
@@ -109,7 +101,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolPages,
     ...esToolPages,
     ...blogPages,
-    ...blogPaginationPages,
     ...staticPages,
   ]
 }
