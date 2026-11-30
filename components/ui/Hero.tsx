@@ -82,29 +82,31 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: floating deco cards */}
-        <div className="hidden lg:flex flex-col gap-4 pointer-events-none" aria-hidden="true">
+        {/* Right: the 4 main tools as large cards */}
+        <div className="grid grid-cols-2 gap-4">
           {[
-            { icon: '⚡', label: 'Instant Results', sub: 'No load time, no delays', badge: 'Fast', delay: '0s' },
-            { icon: '🔒', label: 'No Sign-Up Required', sub: 'Open any tool and play instantly', badge: 'Free', delay: '1.2s' },
-            { icon: '📶', label: 'Works Offline', sub: 'Loads once, runs anywhere', badge: 'Offline', delay: '2.4s' },
+            { id: 'cps-test', icon: '🖱️', label: 'CPS Test', sub: 'Clicks per second' },
+            { id: 'reaction-time', icon: '⚡', label: 'Reaction Time', sub: 'Reflex speed in ms' },
+            { id: 'aim-trainer', icon: '🎯', label: 'Aim Trainer', sub: 'Target accuracy' },
+            { id: 'typing-speed', icon: '⌨️', label: 'Typing Speed', sub: 'Your WPM score' },
           ].map((card) => (
-            <div
-              key={card.label}
-              className="bg-white border border-[#e2e8f0] rounded-2xl px-5 py-4 flex items-center gap-3 shadow-[0_8px_32px_rgba(102,126,234,0.12)] w-[260px]"
-              style={{ animation: `float 4s ${card.delay} ease-in-out infinite`, marginLeft: card.delay === '1.2s' ? '0' : '32px' }}
+            <Link
+              key={card.id}
+              href={`/${card.id}`}
+              className="group bg-white border border-[#e2e8f0] rounded-2xl p-6 flex flex-col gap-2.5 shadow-[0_8px_32px_rgba(102,126,234,0.10)] hover:border-[#667eea] hover:-translate-y-1 transition-all min-h-[160px]"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#f8f9ff] border border-[#e2e8f0] flex items-center justify-center text-xl flex-shrink-0">
-                {card.icon}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm text-[#1a1a2e]">{card.label}</div>
-                <div className="text-xs text-[#4a5568] mt-0.5">{card.sub}</div>
-              </div>
-              <div className="flex-shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#f0f4ff] text-[#667eea]">
-                {card.badge}
-              </div>
-            </div>
+              <span className="text-4xl" aria-hidden="true">{card.icon}</span>
+              <span className="font-extrabold text-xl text-[#1a1a2e] leading-tight" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+                {card.label}
+              </span>
+              <span className="text-sm text-[#4a5568]">{card.sub}</span>
+              <span className="mt-auto inline-flex items-center gap-1.5 text-[#667eea] font-bold text-sm">
+                Play now
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M2 7h10M8 3l4 4-4 4" />
+                </svg>
+              </span>
+            </Link>
           ))}
         </div>
       </div>

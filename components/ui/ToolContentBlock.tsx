@@ -35,7 +35,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
     .filter(Boolean) as Tool[] | undefined
 
   return (
-    <div className="max-w-[860px] mx-auto px-6 md:px-8 pb-20 space-y-10">
+    <div className="rd-prose max-w-[860px] mx-auto px-6 md:px-8 pb-20 space-y-10">
 
       {/* whatIs renders above the tool widget via ToolPageClient intro */}
 

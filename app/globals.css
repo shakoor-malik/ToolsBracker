@@ -213,3 +213,63 @@
   border-radius: 18px;
   overflow: hidden;
 }
+
+/* ============================================================
+   REDESIGN-BIG design system (design-only, no content changes)
+   Goal: everything bigger, clearer, easy to read on mobile.
+   ============================================================ */
+
+/* Modest global type bump: rem-based sizes scale up ~6%. */
+html { font-size: 106.25%; } /* 17px base */
+
+a, button, summary, [role="button"] { touch-action: manipulation; }
+
+/* .rd-prose: opt-in big readable typography for content regions.
+   Descendant selectors outrank single Tailwind utility classes, so these win
+   over inline text-[..] sizing without touching component markup. */
+.rd-prose { font-size: 1.0625rem; line-height: 1.7; }
+.rd-prose p,
+.rd-prose li { font-size: 1.0625rem; line-height: 1.75; }
+.rd-prose h2 { font-size: clamp(1.6rem, 3.2vw, 2rem); line-height: 1.2; }
+.rd-prose h3 { font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.25; }
+
+/* Big, scannable score tables with zebra rows. */
+.rd-prose table { font-size: 1rem; }
+.rd-prose thead th { font-size: 0.95rem; padding: 0.9rem 1rem; }
+.rd-prose tbody td { font-size: 1rem; padding: 0.85rem 1rem; line-height: 1.5; }
+.rd-prose tbody tr:nth-child(even) { background: #f5f7ff; }
+.rd-prose tbody tr:nth-child(odd) { background: #ffffff; }
+
+/* Reusable big button + result helpers for tool heroes. */
+.rd-btn-xl {
+  min-height: 56px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 0 1.75rem;
+}
+.rd-result-number {
+  font-size: clamp(3.5rem, 12vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-family: var(--font-space-grotesk);
+}
+.rd-tier-badge {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+}
+
+/* Visible focus ring for keyboard users. */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rd-prose tbody tr:nth-child(even) { background: #1b1f3a; }
+  .rd-prose tbody tr:nth-child(odd) { background: #141830; }
+}

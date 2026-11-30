@@ -95,7 +95,7 @@ export default function CPSTest({ onClose: _onClose, onScore }: ToolProps) {
             onClick={() => handleDurationSelect(d)}
             disabled={gameState !== 'idle'}
             className={[
-              'px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors',
+              'px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold transition-colors',
               gameState !== 'idle'
                 ? 'opacity-40 cursor-not-allowed'
                 : 'cursor-pointer hover:bg-[#667eea] hover:text-white',
@@ -167,12 +167,11 @@ export default function CPSTest({ onClose: _onClose, onScore }: ToolProps) {
       {gameState === 'finished' && (
         <div className="w-full min-h-[160px] rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">🎉</span>
-          <div className="text-center">
-            <div className="text-4xl font-extrabold text-[#1a1a2e]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
-              {cps} CPS
-            </div>
-            <div className={`text-base font-bold mt-1 ${rating.color}`}>{rating.label}</div>
-            <div className="text-sm text-[#4a5568] mt-1">{clicks} clicks in {duration}s</div>
+          <div className="text-center flex flex-col items-center">
+            <div className="rd-result-number text-[#1a1a2e]">{cps}</div>
+            <div className="text-sm font-semibold uppercase tracking-wider text-[#4a5568] mt-1">CPS</div>
+            <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
+            <div className="text-sm text-[#4a5568] mt-2">{clicks} clicks in {duration}s</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
             <button
