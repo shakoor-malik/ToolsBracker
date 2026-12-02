@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { TOOLS, CATEGORY_HUB_MAP, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUB_MAP, ES_INDEXED_TOOLS, NOINDEX_TOOLS, PT_INDEXED_TOOLS, PT_ID_TO_SLUG } from '@/lib/constants'
 import { TOOL_CONTENT } from '@/lib/tool-content'
 import { stripMarkdownLinks } from '@/lib/utils'
 import Header from '@/components/ui/Header'
@@ -38,6 +38,8 @@ export async function generateMetadata({
         'en': `https://toolsbracker.com/${toolId}`,
         // only point hreflang at Spanish pages that are actually indexable
         ...(ES_INDEXED_TOOLS.has(toolId) ? { 'es': `https://toolsbracker.com/es/${toolId}` } : {}),
+        // pt-BR twin (pretty slug) only for the 5 launch tools
+        ...(PT_INDEXED_TOOLS.has(toolId) ? { 'pt-BR': `https://toolsbracker.com/pt/${PT_ID_TO_SLUG[toolId]}` } : {}),
         'x-default': `https://toolsbracker.com/${toolId}`,
       },
     },

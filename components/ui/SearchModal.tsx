@@ -3,8 +3,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { TOOLS, ES_INDEXED_TOOLS } from '@/lib/constants'
+import { TOOLS, ES_INDEXED_TOOLS, PT_INDEXED_TOOLS, PT_ID_TO_SLUG } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
+
+type Locale = 'en' | 'es' | 'pt'
+
+// Portuguese name + description for the five pt-BR launch tools, so the search
+// overlay shown on /pt pages reads in Brazilian Portuguese.
+const PT_TOOL_LABELS: Record<string, { name: string; desc: string }> = {
+  'cps-test': { name: 'Teste de CPS', desc: 'Meça seus cliques por segundo' },
+  'reaction-time': { name: 'Teste de Tempo de Reação', desc: 'Clique quando a tela ficar verde' },
+  'aim-trainer': { name: 'Treino de Mira', desc: 'Acerte os alvos e treine a precisão' },
+  'typing-speed': { name: 'Teste de Digitação', desc: 'Velocidade de digitação em PPM e precisão' },
+  'spacebar-test': { name: 'Teste de Barra de Espaço', desc: 'Aperte a barra de espaço o mais rápido que conseguir' },
+}
+
+const SEARCH_UI = {
+  en: { placeholder: 'Search tests and articles…', popular: 'Popular tests', test: 'Test', article: 'Article', close: 'Close search', dialog: 'Search',
+    noResults: (q: string) => <>No results for &ldquo;{q}&rdquo;. Try a tool name like <span className="font-semibold">reaction time</span> or <span className="font-semibold">typing</span>.</> },
+  es: { placeholder: 'Buscar pruebas y artículos…', popular: 'Pruebas populares', test: 'Prueba', article: 'Artículo', close: 'Cerrar búsqueda', dialog: 'Buscar',
+    noResults: (q: string) => <>Sin resultados para &ldquo;{q}&rdquo;. Prueba un nombre como <span className="font-semibold">tiempo de reacción</span>.</> },
+  pt: { placeholder: 'Buscar testes…', popular: 'Testes populares', test: 'Teste', article: 'Artigo', close: 'Fechar busca', dialog: 'Buscar',
+    noResults: (q: string) => <>Nenhum resultado para &ldquo;{q}&rdquo;. Tente um nome como <span className="font-semibold">teste de cps</span> ou <span className="font-semibold">mira</span>.</> },
+}
 
 interface SearchItem {
   type: 'tool' | 'article'
@@ -17,13 +38,16 @@ interface SearchItem {
 
 const POPULAR_TOOL_IDS = ['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory', 'color-blind-test']
 
-function toolHref(id: string, isEs: boolean): string {
-  if (isEs) return ES_INDEXED_TOOLS.has(id) ? `/es/${id}` : `/${id}`
+function toolHref(id: string, locale: Locale): string {
+  if (locale === 'pt') return PT_INDEXED_TOOLS.has(id) ? `/pt/${PT_ID_TO_SLUG[id]}` : `/${id}`
+  if (locale === 'es') return ES_INDEXED_TOOLS.has(id) ? `/es/${id}` : `/${id}`
   return `/${id}`
 }
 
-export default function SearchModal({ open, onClose, locale = 'en' }: { open: boolean; onClose: () => void; locale?: 'en' | 'es' }) {
+export default function SearchModal({ open, onClose, locale = 'en' }: { open: boolean; onClose: () => void; locale?: Locale }) {
   const isEs = locale === 'es'
+  const isPt = locale === 'pt'
+  const ui = SEARCH_UI[locale]
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -31,16 +55,21 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
 
   // Build the search index once per locale.
   const index = useMemo<SearchItem[]>(() => {
-    const tools: SearchItem[] = TOOLS.map((t) => ({
-      type: 'tool',
-      title: t.name,
-      desc: t.desc,
-      href: toolHref(t.id, isEs),
-      emoji: t.emoji,
-      haystack: `${t.name} ${t.desc} ${t.keywords.join(' ')}`.toLowerCase(),
-    }))
+    const tools: SearchItem[] = TOOLS.map((t) => {
+      const ptLabel = isPt ? PT_TOOL_LABELS[t.id] : undefined
+      const title = ptLabel?.name ?? t.name
+      const desc = ptLabel?.desc ?? t.desc
+      return {
+        type: 'tool' as const,
+        title,
+        desc,
+        href: toolHref(t.id, locale),
+        emoji: t.emoji,
+        haystack: `${title} ${desc} ${t.name} ${t.keywords.join(' ')}`.toLowerCase(),
+      }
+    })
     // The blog only exists in English.
-    const articles: SearchItem[] = isEs
+    const articles: SearchItem[] = (isEs || isPt)
       ? []
       : BLOG_POSTS.map((p) => ({
           type: 'article',
@@ -50,7 +79,7 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
           haystack: `${p.title} ${p.metaDescription} ${p.keywords ?? ''}`.toLowerCase(),
         }))
     return [...tools, ...articles]
-  }, [isEs])
+  }, [isEs, isPt, locale])
 
   const popular = useMemo<SearchItem[]>(
     () => POPULAR_TOOL_IDS.map((id) => index.find((i) => i.type === 'tool' && i.href.endsWith(`/${id}`))).filter(Boolean) as SearchItem[],
@@ -131,7 +160,7 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
       onMouseDown={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Search"
+      aria-label={ui.dialog}
     >
       <div
         className="w-full max-w-[600px] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.3)] overflow-hidden"
@@ -147,11 +176,11 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tests and articles…"
+            placeholder={ui.placeholder}
             className="flex-1 py-4 text-base text-[#1a1a2e] placeholder:text-[#94a3b8] outline-none bg-transparent"
-            aria-label="Search query"
+            aria-label={ui.dialog}
           />
-          <button onClick={onClose} aria-label="Close search" className="text-[10px] font-bold text-[#94a3b8] border border-[#e2e8f0] rounded-md px-1.5 py-1 hover:text-[#4a5568] hover:border-[#cbd5e1]">
+          <button onClick={onClose} aria-label={ui.close} className="text-[10px] font-bold text-[#94a3b8] border border-[#e2e8f0] rounded-md px-1.5 py-1 hover:text-[#4a5568] hover:border-[#cbd5e1]">
             ESC
           </button>
         </div>
@@ -159,11 +188,11 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
         {/* Results */}
         <div className="max-h-[55vh] overflow-y-auto py-2">
           {showingPopular && (
-            <p className="px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]">Popular tests</p>
+            <p className="px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]">{ui.popular}</p>
           )}
           {results.length === 0 ? (
             <p className="px-5 py-8 text-center text-sm text-[#4a5568]">
-              No results for &ldquo;{query}&rdquo;. Try a tool name like <span className="font-semibold">reaction time</span> or <span className="font-semibold">typing</span>.
+              {ui.noResults(query)}
             </p>
           ) : (
             <ul>
@@ -183,7 +212,7 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
                       <span className="text-xs text-[#4a5568] truncate">{item.desc}</span>
                     </span>
                     <span className="ml-auto text-[10px] font-bold uppercase tracking-wide text-[#94a3b8] flex-shrink-0">
-                      {item.type === 'tool' ? 'Test' : 'Article'}
+                      {item.type === 'tool' ? ui.test : ui.article}
                     </span>
                   </Link>
                 </li>

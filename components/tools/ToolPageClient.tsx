@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useEffect, useCallback } from 'react'
 import type { Tool } from '@/lib/types'
 import { SCORE_CONFIG, getPersonalBest, countryToFlag } from '@/lib/leaderboard'
+import { PT_ID_TO_SLUG } from '@/lib/constants'
 
 const CPSTest = dynamic(() => import('@/components/tools/CPSTest'), { ssr: false })
 const SpacebarTest = dynamic(() => import('@/components/tools/SpacebarTest'), { ssr: false })
@@ -45,7 +46,7 @@ const ScoreSubmitModal = dynamic(() => import('@/components/ui/ScoreSubmitModal'
 const LeaderboardTable = dynamic(() => import('@/components/ui/LeaderboardTable'), { ssr: false })
 const AChampsProCard = dynamic(() => import('@/components/ui/AChampsProCard'), { ssr: false })
 
-const TOOL_MAP: Record<string, React.ComponentType<{ onClose: () => void; onScore?: (score: number, durationMs?: number) => void }>> = {
+const TOOL_MAP: Record<string, React.ComponentType<{ onClose: () => void; onScore?: (score: number, durationMs?: number) => void; lang?: 'en' | 'pt' }>> = {
   'cps-test': CPSTest,
   'spacebar-test': SpacebarTest,
   'double-click-test': DoubleClickTest,
@@ -81,12 +82,35 @@ const TOOL_MAP: Record<string, React.ComponentType<{ onClose: () => void; onScor
   'mouse-accuracy': MouseAccuracyTest,
 }
 
-export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }: { tool: Tool; h1?: string; desc?: string; intro?: React.ReactNode; locale?: 'en' | 'es' }) {
+export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }: { tool: Tool; h1?: string; desc?: string; intro?: React.ReactNode; locale?: 'en' | 'es' | 'pt' }) {
   const router = useRouter()
   const isEs = locale === 'es'
-  const homeHref = isEs ? '/es' : '/'
+  const isPt = locale === 'pt'
+  const homeHref = isPt ? '/pt' : isEs ? '/es' : '/'
   const ToolComponent = TOOL_MAP[tool.id] ?? ToolPlaceholder
   const cfg = SCORE_CONFIG[tool.id]
+
+  // UI strings for the wrapper chrome (the widget localizes itself via `lang`).
+  const tr = {
+    backTools: isPt ? 'Todas as ferramentas' : isEs ? 'Todas las Herramientas' : 'All Tools',
+    backAria: isPt ? 'Voltar para todas as ferramentas' : isEs ? 'Volver a todas las herramientas' : 'Back to all tools',
+    testZone: isPt ? 'Zona de teste' : isEs ? 'Zona de Prueba' : 'Test Zone',
+    live: isPt ? 'Ao vivo' : isEs ? 'En Vivo' : 'Live',
+    challenged: isPt ? 'Você foi desafiado!' : isEs ? '¡Te han retado!' : "You've been challenged!",
+    beat: isPt ? 'Supere' : isEs ? 'Supera' : 'Beat',
+    toWin: isPt ? 'para vencer' : isEs ? 'para ganar' : 'to win',
+    higherThan: (p: number) => isPt
+      ? `Você superou ${p}% dos jogadores`
+      : isEs ? `Superaste a ${p}% de los jugadores` : `You scored higher than ${p}% of players`,
+    shareBtn: isPt ? 'Compartilhar e desafiar' : isEs ? 'Compartir y Retar' : 'Share & Challenge',
+    copied: isPt ? 'Link de desafio copiado!' : isEs ? '¡Enlace de reto copiado!' : 'Challenge link copied!',
+  }
+
+  const widgetLang = isPt ? 'pt' : 'en'
+  // Where a share/challenge link should point for this locale.
+  const shareBase = isPt
+    ? `toolsbracker.com/pt/${PT_ID_TO_SLUG[tool.id] ?? tool.id}`
+    : isEs ? `toolsbracker.com/es/${tool.id}` : `toolsbracker.com/${tool.id}`
 
   const [pendingScore, setPendingScore] = useState<{ score: number; durationMs?: number } | null>(null)
   const [showModal, setShowModal] = useState(false)
@@ -129,12 +153,12 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
       <button
         onClick={() => router.push(homeHref)}
         className="flex items-center gap-2 text-sm font-medium text-[#4a5568] mb-6 hover:text-[#667eea] transition-colors group"
-        aria-label={isEs ? 'Volver a todas las herramientas' : 'Back to all tools'}
+        aria-label={tr.backAria}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:-translate-x-0.5 transition-transform" aria-hidden="true">
           <path d="M10 3L5 8l5 5" />
         </svg>
-        {isEs ? 'Todas las Herramientas' : 'All Tools'}
+        {tr.backTools}
       </button>
 
       {/* Challenge banner */}
@@ -142,13 +166,13 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
         <div className="mb-4 px-5 py-3 rounded-2xl bg-[#fff7ed] border border-orange-300 flex items-center gap-3">
           <span className="text-xl">🏆</span>
           <div>
-            <span className="font-bold text-orange-700">{isEs ? '¡Te han retado!' : "You've been challenged!"} </span>
+            <span className="font-bold text-orange-700">{tr.challenged} </span>
             <span className="text-sm text-orange-600">
-              {isEs ? 'Supera' : 'Beat'}{' '}
+              {tr.beat}{' '}
               <strong>
-                {Number.isInteger(challengeScore) ? challengeScore.toLocaleString() : challengeScore.toFixed(2)} {cfg.unit}
+                {Number.isInteger(challengeScore) ? challengeScore.toLocaleString(isPt ? 'pt-BR' : 'en-US') : challengeScore.toLocaleString(isPt ? 'pt-BR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {cfg.unit}
               </strong>{' '}
-              {isEs ? 'para ganar' : 'to win'}
+              {tr.toWin}
             </span>
           </div>
         </div>
@@ -159,10 +183,10 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
         {/* Header bar */}
         <div className="flex items-center justify-between px-7 pt-5 pb-4 border-b border-[#e2e8f0]">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#4a5568]">{isEs ? 'Zona de Prueba' : 'Test Zone'}</span>
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#4a5568]">{tr.testZone}</span>
             <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase bg-[#f0f4ff] text-[#4338ca] border border-[#4338ca]/30 px-3 py-1 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4338ca] animate-pulse" />
-              {isEs ? 'En Vivo' : 'Live'}
+              {tr.live}
             </span>
           </div>
           {personalBest !== null && cfg && (
@@ -196,7 +220,7 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
 
         {/* Tool content */}
         <div className="rd-tool p-7">
-          <ToolComponent onClose={() => router.push(homeHref)} onScore={cfg ? handleScore : undefined} />
+          <ToolComponent onClose={() => router.push(homeHref)} onScore={cfg ? handleScore : undefined} lang={widgetLang} />
         </div>
       </div>
 
@@ -208,20 +232,26 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
               Top {100 - percentile + 1}%
             </div>
             <div className="text-sm opacity-80 mt-0.5">
-              {isEs ? `Superaste a ${percentile}% de los jugadores` : `You scored higher than ${percentile}% of players`}
+              {tr.higherThan(percentile)}
             </div>
           </div>
           <div className="flex gap-3 justify-center flex-wrap">
             <button
               onClick={() => {
                 const s = pendingScore.score
-                const display = Number.isInteger(s) ? s.toLocaleString() : s.toFixed(2)
-                const text = isEs
-                  ? `Hice ${display} ${cfg.unit} en ToolsBracker (Top ${100 - percentile + 1}%) — ¡supérame! toolsbracker.com/es/${tool.id}?challenge=${s}`
-                  : `I scored ${display} ${cfg.unit} on ToolsBracker (Top ${100 - percentile + 1}%) — beat me! toolsbracker.com/${tool.id}?challenge=${s}`
-                const shareTitle = isEs ? `Mi puntuación en ${h1 ?? tool.name}` : `My ${tool.name} Score`
+                const locStr = isPt ? 'pt-BR' : 'en-US'
+                const display = Number.isInteger(s) ? s.toLocaleString(locStr) : s.toLocaleString(locStr, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                const topPct = 100 - percentile + 1
+                const text = isPt
+                  ? `Fiz ${display} ${cfg.unit} no ToolsBracker (Top ${topPct}%). Consegue me superar? ${shareBase}?challenge=${s}`
+                  : isEs
+                    ? `Hice ${display} ${cfg.unit} en ToolsBracker (Top ${topPct}%) — ¡supérame! ${shareBase}?challenge=${s}`
+                    : `I scored ${display} ${cfg.unit} on ToolsBracker (Top ${topPct}%) — beat me! ${shareBase}?challenge=${s}`
+                const shareTitle = isPt
+                  ? `Minha pontuação em ${h1 ?? tool.name}`
+                  : isEs ? `Mi puntuación en ${h1 ?? tool.name}` : `My ${tool.name} Score`
                 if (navigator.share) navigator.share({ title: shareTitle, text })
-                else navigator.clipboard.writeText(text).then(() => alert(isEs ? '¡Enlace de reto copiado!' : 'Challenge link copied!'))
+                else navigator.clipboard.writeText(text).then(() => alert(tr.copied))
               }}
               className="px-5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-semibold flex items-center gap-2 transition-colors"
             >
@@ -230,7 +260,7 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
             </button>
             {submittedCountry && (
               <span className="text-sm opacity-70 self-center">
-                {countryToFlag(submittedCountry)} submitted
+                {countryToFlag(submittedCountry)} {isPt ? 'enviado' : isEs ? 'enviado' : 'submitted'}
               </span>
             )}
           </div>
@@ -244,11 +274,12 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
           unit={cfg.unit}
           direction={cfg.direction}
           userCountry={userCountry}
+          locale={locale}
         />
       )}
 
       {/* Pro recommendation — shown on all leaderboard tools */}
-      {cfg && <AChampsProCard />}
+      {cfg && <AChampsProCard locale={locale} />}
 
       {/* Submit modal */}
       {showModal && pendingScore && (
@@ -256,6 +287,7 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
           toolId={tool.id}
           score={pendingScore.score}
           durationMs={pendingScore.durationMs}
+          locale={locale}
           onClose={() => setShowModal(false)}
           onSubmitted={handleSubmitted}
         />

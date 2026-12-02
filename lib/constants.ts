@@ -167,6 +167,32 @@ export const ES_INDEXED_TOOLS = new Set([
   'number-memory',
 ])
 
+// Brazilian Portuguese (pt-BR) launch — Phase 1. Five fully native pt-BR tool
+// pages live under /pt/ with pretty Portuguese slugs. The slug map below is the
+// single source of truth: pretty slug <-> internal tool id. Only these tools
+// have a /pt page, so only these are in the hreflang cluster and sitemap.
+export const PT_INDEXED_TOOLS = new Set([
+  'cps-test',
+  'reaction-time',
+  'aim-trainer',
+  'typing-speed',
+  'spacebar-test',
+])
+
+// Pretty pt-BR slug -> internal tool id.
+export const PT_SLUG_TO_ID: Record<string, string> = {
+  'teste-de-cps': 'cps-test',
+  'teste-de-tempo-de-reacao': 'reaction-time',
+  'treino-de-mira': 'aim-trainer',
+  'teste-de-digitacao': 'typing-speed',
+  'teste-de-barra-de-espaco': 'spacebar-test',
+}
+
+// Internal tool id -> pretty pt-BR slug (reverse of PT_SLUG_TO_ID).
+export const PT_ID_TO_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(PT_SLUG_TO_ID).map(([slug, id]) => [id, slug])
+)
+
 // Off-niche game tools kept live for users but noindexed (Phase 2). They are
 // excluded from the sitemap and emit robots "noindex, follow" on their page.
 export const NOINDEX_TOOLS = new Set([

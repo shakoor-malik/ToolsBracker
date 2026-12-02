@@ -25,6 +25,8 @@ export interface SiteConfig {
 export interface ToolProps {
   onClose: () => void
   onScore?: (score: number, durationMs?: number) => void
+  /** Widget UI language. Only the 5 pt-BR launch tools read this; defaults to English. */
+  lang?: 'en' | 'pt'
 }
 
 export interface ToolFaq {

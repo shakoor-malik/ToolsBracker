@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { ToolProps } from '@/lib/types'
+import { typingStrings, type TypingStrings } from '@/lib/tool-i18n'
 
 const PASSAGES = [
   'The quick brown fox jumps over the lazy dog while the bright morning sun rises slowly over the quiet hills in the distance.',
@@ -13,17 +14,19 @@ const PASSAGES = [
 
 type GameState = 'idle' | 'running' | 'finished'
 
-function getRating(wpm: number) {
-  if (wpm >= 100) return { label: 'Pro Typist', color: 'text-purple-600' }
-  if (wpm >= 70)  return { label: 'Fast', color: 'text-blue-600' }
-  if (wpm >= 50)  return { label: 'Average', color: 'text-emerald-600' }
-  if (wpm >= 30)  return { label: 'Slow', color: 'text-yellow-600' }
-  return { label: 'Keep Practicing', color: 'text-[#4a5568]' }
+function getRating(wpm: number, t: TypingStrings) {
+  if (wpm >= 100) return { label: t.ratings.pro, color: 'text-purple-600' }
+  if (wpm >= 70)  return { label: t.ratings.fast, color: 'text-blue-600' }
+  if (wpm >= 50)  return { label: t.ratings.average, color: 'text-emerald-600' }
+  if (wpm >= 30)  return { label: t.ratings.slow, color: 'text-yellow-600' }
+  return { label: t.ratings.practice, color: 'text-[#4a5568]' }
 }
 
-export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProps) {
+export default function TypingSpeedTest({ onClose: _onClose, onScore, lang = 'en' }: ToolProps) {
+  const t = typingStrings(lang)
+  const passages = lang === 'pt' && t.passages.length ? t.passages : PASSAGES
   const [gameState, setGameState] = useState<GameState>('idle')
-  const [passageIdx] = useState(() => Math.floor(Math.random() * PASSAGES.length))
+  const [passageIdx] = useState(() => Math.floor(Math.random() * passages.length))
   const [input, setInput] = useState('')
   const [wpm, setWpm] = useState(0)
   const [accuracy, setAccuracy] = useState(100)
@@ -33,7 +36,7 @@ export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProp
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const scoreFiredRef = useRef(false)
 
-  const passage = PASSAGES[passageIdx]
+  const passage = passages[passageIdx]
 
   const finish = useCallback((typed: string, elapsed: number) => {
     clearInterval(timerRef.current!)
@@ -100,11 +103,11 @@ export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProp
     setTimeLeft(60)
   }, [])
 
-  const rating = getRating(wpm)
+  const rating = getRating(wpm, t)
 
   const shareScore = () => {
-    const text = `I typed ${wpm} WPM with ${accuracy}% accuracy on ToolsBracker! Can you beat it? 👉 toolsbracker.com/typing-speed`
-    if (navigator.share) navigator.share({ title: 'My Typing Speed', text })
+    const text = t.shareText(wpm, accuracy)
+    if (navigator.share) navigator.share({ title: t.shareTitle, text })
     else navigator.clipboard.writeText(text)
   }
 
@@ -126,9 +129,9 @@ export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProp
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: 'WPM', value: wpm },
-          { label: 'Accuracy', value: `${accuracy}%` },
-          { label: 'Time Left', value: `${timeLeft}s` },
+          { label: t.wpmLabel, value: wpm },
+          { label: t.accuracy, value: `${accuracy}%` },
+          { label: t.timeLeft, value: `${timeLeft}s` },
         ].map((s) => (
           <div key={s.label} className="bg-[#f8f9ff] border border-[#e2e8f0] rounded-2xl p-4 text-center">
             <div className="text-3xl font-bold text-[#1a1a2e] leading-none" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{s.value}</div>
@@ -158,7 +161,7 @@ export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProp
             autoFocus
             spellCheck={false}
             autoComplete="off"
-            placeholder={gameState === 'idle' ? 'Start typing to begin…' : ''}
+            placeholder={gameState === 'idle' ? t.placeholder : ''}
             className="w-full border-2 border-[#e2e8f0] focus:border-[#667eea] rounded-2xl px-5 py-3 text-[15px] font-mono outline-none transition-colors bg-white"
           />
         </>
@@ -169,15 +172,15 @@ export default function TypingSpeedTest({ onClose: _onClose, onScore }: ToolProp
         <div className="w-full rounded-2xl border-2 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center gap-4 p-6">
           <span className="text-3xl">⌨️</span>
           <div className="text-center">
-            <div className="rd-result-number text-[#1a1a2e]">{wpm}<span className="text-2xl font-semibold text-[#4a5568] ml-1">WPM</span></div>
+            <div className="rd-result-number text-[#1a1a2e]">{wpm}<span className="text-2xl font-semibold text-[#4a5568] ml-1">{t.wpmLabel}</span></div>
             <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
-            <div className="text-sm text-[#4a5568] mt-1">{accuracy}% accuracy</div>
+            <div className="text-sm text-[#4a5568] mt-1">{t.accuracyLine(accuracy)}</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
-            <button onClick={tryAgain} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Try Again</button>
+            <button onClick={tryAgain} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">{t.tryAgain}</button>
             <button onClick={shareScore} className="px-6 py-2.5 rounded-xl bg-white border border-emerald-400 text-emerald-700 font-semibold hover:bg-emerald-100 transition-colors flex items-center gap-2">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
-              Share Score
+              {t.shareScore}
             </button>
           </div>
         </div>

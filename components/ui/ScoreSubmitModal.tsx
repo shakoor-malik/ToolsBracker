@@ -7,12 +7,45 @@ interface Props {
   toolId: string
   score: number
   durationMs?: number
+  locale?: 'en' | 'es' | 'pt'
   onClose: () => void
   onSubmitted: (percentile: number, country: string) => void
 }
 
-export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, onSubmitted }: Props) {
+export default function ScoreSubmitModal({ toolId, score, durationMs, locale = 'en', onClose, onSubmitted }: Props) {
   const cfg = SCORE_CONFIG[toolId]
+  const isPt = locale === 'pt'
+  const L = isPt
+    ? {
+        nameMin: 'O nome precisa ter pelo menos 2 caracteres',
+        nameMax: 'O nome pode ter no máximo 20 caracteres',
+        subFailed: 'Falha ao enviar',
+        netErr: 'Erro de conexão, tente de novo',
+        title: 'Entrar no ranking',
+        subtitle: 'Digite seu nome para aparecer no top 10 global',
+        yourName: 'Seu nome',
+        namePlaceholder: 'ex.: MiraDeOuro99',
+        country: 'País',
+        detecting: '(detectando…)',
+        skip: 'Pular',
+        submit: 'Enviar pontuação',
+        submitting: 'Enviando…',
+      }
+    : {
+        nameMin: 'Name must be at least 2 characters',
+        nameMax: 'Name must be 20 characters or less',
+        subFailed: 'Submission failed',
+        netErr: 'Network error — please try again',
+        title: 'Submit to Leaderboard',
+        subtitle: 'Enter your name to appear on the global top 10',
+        yourName: 'Your Name',
+        namePlaceholder: 'e.g. SpeedDemon99',
+        country: 'Country',
+        detecting: '(detecting…)',
+        skip: 'Skip',
+        submit: 'Submit Score',
+        submitting: 'Submitting…',
+      }
   const [name, setName] = useState('')
   const [country, setCountry] = useState('US')
   const [detecting, setDetecting] = useState(true)
@@ -31,8 +64,8 @@ export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, o
 
   const handleSubmit = async () => {
     const trimmed = name.trim()
-    if (trimmed.length < 2) { setError('Name must be at least 2 characters'); return }
-    if (trimmed.length > 20) { setError('Name must be 20 characters or less'); return }
+    if (trimmed.length < 2) { setError(L.nameMin); return }
+    if (trimmed.length > 20) { setError(L.nameMax); return }
 
     setSubmitting(true)
     setError('')
@@ -50,17 +83,20 @@ export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, o
         }),
       })
       const json = await res.json()
-      if (!res.ok) { setError(json.error ?? 'Submission failed'); setSubmitting(false); return }
+      if (!res.ok) { setError(json.error ?? L.subFailed); setSubmitting(false); return }
       onSubmitted(json.percentile ?? 100, country)
     } catch {
-      setError('Network error — please try again')
+      setError(L.netErr)
       setSubmitting(false)
     }
   }
 
   if (!cfg) return null
 
-  const displayScore = Number.isInteger(score) ? score.toLocaleString() : score.toFixed(2)
+  const locStr = isPt ? 'pt-BR' : 'en-US'
+  const displayScore = Number.isInteger(score)
+    ? score.toLocaleString(locStr)
+    : score.toLocaleString(locStr, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
@@ -74,19 +110,19 @@ export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, o
         </div>
 
         <div className="text-center">
-          <h2 className="font-bold text-lg text-[#1a1a2e]">Submit to Leaderboard</h2>
-          <p className="text-xs text-[#4a5568] mt-1">Enter your name to appear on the global top 10</p>
+          <h2 className="font-bold text-lg text-[#1a1a2e]">{L.title}</h2>
+          <p className="text-xs text-[#4a5568] mt-1">{L.subtitle}</p>
         </div>
 
         {/* Name input */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-[#4a5568] uppercase tracking-wide">Your Name</label>
+          <label className="text-xs font-semibold text-[#4a5568] uppercase tracking-wide">{L.yourName}</label>
           <input
             type="text"
             value={name}
             onChange={e => setName(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-            placeholder="e.g. SpeedDemon99"
+            placeholder={L.namePlaceholder}
             maxLength={20}
             className="w-full border border-[#e2e8f0] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#667eea] focus:ring-2 focus:ring-[#667eea]/20"
             autoFocus
@@ -96,7 +132,7 @@ export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, o
         {/* Country selector */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold text-[#4a5568] uppercase tracking-wide">
-            Country {detecting && <span className="text-[#4a5568] normal-case">(detecting…)</span>}
+            {L.country} {detecting && <span className="text-[#4a5568] normal-case">{L.detecting}</span>}
           </label>
           <div className="relative">
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg pointer-events-none">{countryToFlag(country)}</span>
@@ -120,14 +156,14 @@ export default function ScoreSubmitModal({ toolId, score, durationMs, onClose, o
             onClick={onClose}
             className="flex-1 py-2.5 rounded-xl border border-[#e2e8f0] text-[#4a5568] text-sm font-semibold hover:bg-[#f8f9ff] transition-colors"
           >
-            Skip
+            {L.skip}
           </button>
           <button
             onClick={handleSubmit}
             disabled={submitting || name.trim().length < 2}
             className="flex-1 py-2.5 rounded-xl bg-[#667eea] text-white text-sm font-bold hover:bg-[#5a6fd8] transition-colors disabled:opacity-50"
           >
-            {submitting ? 'Submitting…' : 'Submit Score'}
+            {submitting ? L.submitting : L.submit}
           </button>
         </div>
       </div>

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     languages: {
       'en': 'https://toolsbracker.com',
       'es': 'https://toolsbracker.com/es',
+      'pt-BR': 'https://toolsbracker.com/pt',
       'x-default': 'https://toolsbracker.com',
     },
   },

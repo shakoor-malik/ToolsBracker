@@ -81,3 +81,12 @@
 - [Is 8, 10, 12 or 14 CPS Good? Answer + Where You Rank'](https://toolsbracker.com/blog/what-is-a-good-cps-score)
 - [Is 200ms, 197ms, or 170ms Reaction Time Good?'](https://toolsbracker.com/blog/what-is-a-good-reaction-time)
 - [What Is a Good WPM? Typing Speed Benchmarks Explained'](https://toolsbracker.com/blog/what-is-a-good-wpm)
+
+## Português (pt-BR)
+Testes nativos em português do Brasil para gamers. Grátis, sem download e sem cadastro.
+- [Testes para Gamers (hub)](https://toolsbracker.com/pt): todos os testes em português
+- [Teste de CPS](https://toolsbracker.com/pt/teste-de-cps): quantos cliques por segundo você faz
+- [Teste de Tempo de Reação](https://toolsbracker.com/pt/teste-de-tempo-de-reacao): meça seu reflexo em milissegundos
+- [Treino de Mira](https://toolsbracker.com/pt/treino-de-mira): acerte alvos e treine a precisão
+- [Teste de Digitação](https://toolsbracker.com/pt/teste-de-digitacao): velocidade em PPM com texto em português
+- [Teste de Barra de Espaço](https://toolsbracker.com/pt/teste-de-barra-de-espaco): quantas vezes você aperta o espaço

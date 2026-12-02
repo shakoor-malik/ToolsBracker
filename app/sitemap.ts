@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
-import { TOOLS, INDEXED_CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
+import { TOOLS, INDEXED_CATEGORY_HUBS, ES_INDEXED_TOOLS, NOINDEX_TOOLS, PT_SLUG_TO_ID } from '@/lib/constants'
 import { BLOG_POSTS } from '@/lib/blog-posts'
+
+// pt-BR Phase 1 launch content date (built 2026-12-02).
+const PT_LAUNCH_DATE = new Date('2026-12-02')
 
 const TOP_TOOLS = new Set(['cps-test', 'reaction-time', 'typing-speed', 'aim-trainer', 'number-memory'])
 const TOP_TOOL_DATE = new Date('2026-06-08')
@@ -59,6 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: TOP_TOOLS.has(tool.id) ? 0.9 : 0.8,
   }))
 
+  // pt-BR hub + 5 native tool pages (pretty slugs).
+  const ptToolPages: MetadataRoute.Sitemap = Object.keys(PT_SLUG_TO_ID).map((slug) => ({
+    url: `https://toolsbracker.com/pt/${slug}`,
+    lastModified: PT_LAUNCH_DATE,
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
+  }))
+
   const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.filter((post) => !post.noIndex).map((post) => ({
     url: `https://toolsbracker.com/blog/${post.slug}`,
     lastModified: new Date(post.lastModified),
@@ -92,6 +103,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: 'https://toolsbracker.com/pt',
+      lastModified: PT_LAUNCH_DATE,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
       url: 'https://toolsbracker.com/blog',
       lastModified: latestBlogDate,
       changeFrequency: 'weekly' as const,
@@ -100,6 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hubPages,
     ...toolPages,
     ...esToolPages,
+    ...ptToolPages,
     ...blogPages,
     ...staticPages,
   ]

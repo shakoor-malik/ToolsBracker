@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { ToolProps } from '@/lib/types'
 import { reactionTier } from '@/lib/stats'
+import { reactionStrings, reactionTierLabel } from '@/lib/tool-i18n'
 
 type State = 'idle' | 'waiting' | 'ready' | 'result'
 
@@ -16,12 +17,13 @@ const TIER_COLORS: Record<string, string> = {
   'Slow': 'text-[#4a5568]',
 }
 
-function getRating(ms: number) {
-  const label = reactionTier(ms)
-  return { label, color: TIER_COLORS[label] ?? 'text-[#4a5568]' }
+function getRating(ms: number, lang: 'en' | 'pt') {
+  const enLabel = reactionTier(ms)
+  return { label: reactionTierLabel(enLabel, lang), color: TIER_COLORS[enLabel] ?? 'text-[#4a5568]' }
 }
 
-export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolProps) {
+export default function ReactionTimeTest({ onClose: _onClose, onScore, lang = 'en' }: ToolProps) {
+  const t = reactionStrings(lang)
   const [state, setState] = useState<State>('idle')
   const [reactionMs, setReactionMs] = useState<number | null>(null)
   const [times, setTimes] = useState<number[]>([])
@@ -79,11 +81,11 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
 
   const avg = times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : null
   const best = times.length ? Math.min(...times) : null
-  const rating = reactionMs !== null ? getRating(reactionMs) : null
+  const rating = reactionMs !== null ? getRating(reactionMs, lang) : null
 
   const shareScore = () => {
-    const text = `My reaction time is ${reactionMs}ms on ToolsBracker! Average over ${times.length} tries: ${avg}ms. Can you beat it? 👉 toolsbracker.com/reaction-time`
-    if (navigator.share) navigator.share({ title: 'My Reaction Time', text })
+    const text = t.shareText(reactionMs ?? 0, times.length, avg ?? 0)
+    if (navigator.share) navigator.share({ title: t.shareTitle, text })
     else navigator.clipboard.writeText(text)
   }
 
@@ -101,9 +103,9 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
       {times.length > 0 && (
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Last', value: `${reactionMs ?? times[times.length - 1]}ms` },
-            { label: 'Average', value: `${avg}ms` },
-            { label: 'Best', value: `${best}ms` },
+            { label: t.last, value: `${reactionMs ?? times[times.length - 1]}ms` },
+            { label: t.average, value: `${avg}ms` },
+            { label: t.best, value: `${best}ms` },
           ].map((s) => (
             <div key={s.label} className="bg-[#f8f9ff] border border-[#e2e8f0] rounded-2xl p-4 text-center">
               <div className="text-2xl font-bold text-[#1a1a2e] leading-none" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{s.value}</div>
@@ -124,22 +126,22 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
             {state === 'idle' && (
               <>
                 <span className="text-5xl">⚡</span>
-                <span className="text-xl">Click to start</span>
-                <span className="text-sm font-normal">Click as soon as you see green</span>
-                {tooEarly && <span className="text-red-500 text-sm font-bold bg-white/80 px-3 py-1 rounded-lg">Too early! Wait for green.</span>}
+                <span className="text-xl">{t.startCta}</span>
+                <span className="text-sm font-normal">{t.startHint}</span>
+                {tooEarly && <span className="text-red-500 text-sm font-bold bg-white/80 px-3 py-1 rounded-lg">{t.tooEarly}</span>}
               </>
             )}
             {state === 'waiting' && (
               <>
                 <span className="text-5xl">🔴</span>
-                <span className="text-xl">Wait for green…</span>
-                <span className="text-sm font-normal opacity-80">Don't click yet!</span>
+                <span className="text-xl">{t.wait}</span>
+                <span className="text-sm font-normal opacity-80">{t.dontClick}</span>
               </>
             )}
             {state === 'ready' && (
               <>
                 <span className="text-5xl">🟢</span>
-                <span className="text-2xl font-extrabold">CLICK NOW!</span>
+                <span className="text-2xl font-extrabold">{t.clickNow}</span>
               </>
             )}
           </div>
@@ -155,13 +157,13 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
               {reactionMs}<span className="text-xl font-semibold text-[#4a5568] ml-1">ms</span>
             </div>
             <div className={`rd-tier-badge mt-3 bg-[#f0f4ff] ${rating.color}`}>{rating.label}</div>
-            {times.length > 1 && <div className="text-sm text-[#4a5568] mt-2">Average: {avg}ms over {times.length} tries</div>}
+            {times.length > 1 && <div className="text-sm text-[#4a5568] mt-2">{t.avgOverTries(avg ?? 0, times.length)}</div>}
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
-            <button onClick={handleClick} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Try Again</button>
+            <button onClick={handleClick} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">{t.tryAgain}</button>
             <button onClick={shareScore} className="px-6 py-2.5 rounded-xl bg-white border border-emerald-400 text-emerald-700 font-semibold hover:bg-emerald-100 transition-colors flex items-center gap-2">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
-              Share Score
+              {t.shareScore}
             </button>
           </div>
         </div>

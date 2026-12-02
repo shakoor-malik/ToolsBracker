@@ -6,16 +6,20 @@ interface Props {
   cps: string
   clicks: number
   duration: number
+  ratingKey?: string
   ratingLabel: string
+  lang?: 'en' | 'pt'
   onClose: () => void
 }
 
+// Keyed by a stable English style key so the colours work regardless of the
+// display language of the badge label.
 const RATING_STYLES: Record<string, { bg: string; text: string; glow: string }> = {
-  'Godlike':         { bg: 'rgba(168, 85, 247, 0.35)',  text: '#e879f9', glow: '#a855f7' },
-  'Amazing':         { bg: 'rgba(59, 130, 246, 0.35)',  text: '#60a5fa', glow: '#3b82f6' },
-  'Good':            { bg: 'rgba(16, 185, 129, 0.35)', text: '#34d399', glow: '#10b981' },
-  'Average':         { bg: 'rgba(234, 179, 8, 0.35)',   text: '#fbbf24', glow: '#d97706' },
-  'Keep Practicing': { bg: 'rgba(100, 116, 139, 0.3)', text: '#94a3b8', glow: '#64748b' },
+  'godlike':  { bg: 'rgba(168, 85, 247, 0.35)',  text: '#e879f9', glow: '#a855f7' },
+  'amazing':  { bg: 'rgba(59, 130, 246, 0.35)',  text: '#60a5fa', glow: '#3b82f6' },
+  'good':     { bg: 'rgba(16, 185, 129, 0.35)', text: '#34d399', glow: '#10b981' },
+  'average':  { bg: 'rgba(234, 179, 8, 0.35)',   text: '#fbbf24', glow: '#d97706' },
+  'practice': { bg: 'rgba(100, 116, 139, 0.3)', text: '#94a3b8', glow: '#64748b' },
 }
 
 function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -37,7 +41,9 @@ function drawPoster(
   cps: string,
   clicks: number,
   duration: number,
-  ratingLabel: string
+  ratingKey: string,
+  ratingLabel: string,
+  clicksLine: string
 ) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -135,7 +141,7 @@ function drawPoster(
   ctx.restore()
 
   // Rating badge
-  const rs = RATING_STYLES[ratingLabel] ?? RATING_STYLES['Average']
+  const rs = RATING_STYLES[ratingKey] ?? RATING_STYLES['average']
   const badgeText = ratingLabel.toUpperCase()
   ctx.font = 'bold 42px system-ui, Arial, sans-serif'
   const bw = ctx.measureText(badgeText).width + 80
@@ -162,7 +168,7 @@ function drawPoster(
   ctx.font = '500 52px system-ui, Arial, sans-serif'
   ctx.fillStyle = 'rgba(255, 255, 255, 0.58)'
   ctx.textAlign = 'center'
-  ctx.fillText(`${clicks} clicks  ·  ${duration}s`, cx, 668)
+  ctx.fillText(clicksLine, cx, 668)
 
   // Bottom divider
   ctx.strokeStyle = 'rgba(102, 126, 234, 0.18)'
@@ -179,17 +185,27 @@ function drawPoster(
   ctx.fillText('toolsbracker.com', cx, 1012)
 }
 
-export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onClose }: Props) {
+export default function CPSScorePoster({ cps, clicks, duration, ratingKey = 'average', ratingLabel, lang = 'en', onClose }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [imageUrl, setImageUrl] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const isPt = lang === 'pt'
+  const ui = isPt
+    ? { download: 'Baixar', copy: 'Copiar imagem', copied: 'Copiado!', shareX: 'Compartilhar no X', close: 'Fechar', alt: 'Pôster da pontuação de CPS' }
+    : { download: 'Download', copy: 'Copy Image', copied: 'Copied!', shareX: 'Share on X', close: 'Close', alt: 'CPS score poster' }
+  const toolUrl = isPt ? 'toolsbracker.com/pt/teste-de-cps' : 'toolsbracker.com/cps-test'
+  const shareMsg = isPt
+    ? `Meu CPS no ToolsBracker: ${cps}. Consegue me superar? 🖱️ ${toolUrl}`
+    : `I just scored ${cps} CPS on the Click Speed Test! Can you beat me? 🖱️ ${toolUrl}`
+  const clicksLine = isPt ? `${clicks} cliques  ·  ${duration}s` : `${clicks} clicks  ·  ${duration}s`
+
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    drawPoster(canvas, cps, clicks, duration, ratingLabel)
+    drawPoster(canvas, cps, clicks, duration, ratingKey, ratingLabel, clicksLine)
     setImageUrl(canvas.toDataURL('image/png'))
-  }, [cps, clicks, duration, ratingLabel])
+  }, [cps, clicks, duration, ratingKey, ratingLabel, clicksLine])
 
   const download = useCallback(() => {
     const a = document.createElement('a')
@@ -213,11 +229,9 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
     })
   }, [download])
 
-  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    `I just scored ${cps} CPS on the Click Speed Test! Can you beat me? 🖱️ toolsbracker.com/cps-test`
-  )}`
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMsg)}`
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `I just scored ${cps} CPS on the Click Speed Test! Can you beat me? 🖱️ https://toolsbracker.com/cps-test`
+    shareMsg.replace(toolUrl, `https://${toolUrl}`)
   )}`
 
   return (
@@ -232,7 +246,7 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
         {/* Poster preview */}
         <div className="w-full aspect-square rounded-2xl overflow-hidden border border-[#667eea]/20 bg-[#07071a]">
           {imageUrl && (
-            <img src={imageUrl} alt="CPS score poster" className="w-full h-full object-cover" />
+            <img src={imageUrl} alt={ui.alt} className="w-full h-full object-cover" />
           )}
         </div>
 
@@ -245,7 +259,7 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
             </svg>
-            Download
+            {ui.download}
           </button>
           <button
             onClick={copyImage}
@@ -254,14 +268,14 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
             {copied ? (
               <>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                Copied!
+                {ui.copied}
               </>
             ) : (
               <>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
                 </svg>
-                Copy Image
+                {ui.copy}
               </>
             )}
           </button>
@@ -278,7 +292,7 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
-            Share on X
+            {ui.shareX}
           </a>
           <a
             href={whatsappUrl}
@@ -297,7 +311,7 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
           onClick={onClose}
           className="text-sm text-white/30 hover:text-white/50 transition-colors text-center mt-1"
         >
-          Close
+          {ui.close}
         </button>
       </div>
     </div>
