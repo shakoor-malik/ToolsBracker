@@ -514,36 +514,94 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
 
   'aim-trainer': {
     pageTitle: 'Aim Trainer: Free Online Aim Test & FPS Practice Tool',
-    metaDescription: 'Free online aim trainer to improve FPS mouse accuracy for Valorant and CS2. Click moving targets, track your hit rate, and train like a pro. No download, works at school.',
+    metaDescription: 'Free online aim trainer to warm up your FPS flick accuracy for Valorant and CS2. Click static targets, track your hit rate, and train precision. No download, works at school.',
     h1: 'Free Online Aim Trainer',
-    whatIs: 'The Aim Trainer is a free browser-based tool that measures and trains the three core aiming skills used in competitive FPS games: flick aiming (snapping to a new target fast), target tracking (staying on a moving enemy precisely), and target switching (moving between multiple targets without overshooting). Click each target as it appears and the tool calculates your accuracy percentage and average reaction time across the session. Players use it as a daily warmup before Valorant, CS2, and Apex Legends, typically 10 to 15 minutes before queuing. It runs in any browser with no download or install, making it one of the only aim trainers that works on school and work networks. Peer-reviewed research confirms that deliberate aim training produces measurable improvement in as few as 3 to 5 days of focused sessions. See [Does Aim Training Actually Work?](/blog/is-aim-training-worth-it) for the full science.',
+    whatIs: 'The Aim Trainer is a free browser-based flick and click-accuracy test. A single target appears at a random spot in the arena, you click it, and the next one spawns somewhere else, for a 30 second session. It measures one thing clearly: your hit accuracy, the share of your clicks that land on the target. Players use it as a quick daily warmup before Valorant, CS2, and Apex Legends, typically 10 to 15 minutes before queuing. It runs in any browser with no download or install, which makes it one of the few aim tools that works on school and work networks. Research on deliberate aim practice shows measurable improvement over days of focused sessions. See [Does Aim Training Work and Is It Worth It?](/blog/is-aim-training-worth-it) for the full science.',
     howTo: [
-      'Click Start to begin a training session',
-      'Click each target the moment it appears — speed and accuracy both count',
-      'Missed targets are logged against your accuracy percentage',
-      'Review your hit rate, miss count, and average reaction time on the results screen',
+      'Click inside the arena to start the 30 second session',
+      'Click each target as fast and precisely as you can',
+      'Clicking anywhere off the target counts as a miss',
+      'Review your accuracy, hits and misses on the results screen',
     ],
-    goodScore: 'Beginners average 50 to 65% accuracy. Players who train consistently for 2 to 4 weeks typically reach 70 to 85%. Competitive FPS players maintain 85 to 95% on standard target sizes. Professional-level aim is above 90% even on smaller targets at full speed. If you are under 70%, slow down and focus on deliberate center-hits before chasing speed. Once you are consistently above 85%, reduce target size or increase move speed for the next level of challenge. Your accuracy number only tells half the story — your reaction time per click shows how much speed you are trading for that precision.',
+    goodScore: 'This test rates you on accuracy, your on-target clicks as a share of all clicks. Under 40% is Keep Practicing, 40 to 60% is Needs Work, 60 to 75% is Average, 75 to 90% is Sharp, and 90%+ is Pro Aim. If you are under 60%, slow down and commit to deliberate centre hits before chasing speed, because a clean 70% beats a frantic 45%. The honest way to climb is to raise accuracy first, then let speed come as the movement becomes automatic.',
+    sections: [
+      {
+        heading: 'How the Aim Trainer Scores You',
+        paragraphs: [
+          'The mechanics are deliberately simple. You get a 30 second session that starts on your first click in the arena. One target sits at a random spot, and the moment you click inside it, it counts as a hit and a new target spawns elsewhere. Click anywhere else in the arena and it counts as a miss.',
+          'Your score is accuracy: hits divided by total clicks, shown as a percentage. There is no hidden reaction-time grade and no points for raw speed. Speed only helps indirectly, because a faster, cleaner flick lets you hit more targets in the 30 seconds without padding your miss count. The target size is fixed, so the difficulty does not ramp inside a session.',
+        ],
+      },
+      {
+        heading: 'Accuracy Benchmarks',
+        paragraphs: [
+          'There is no official "average aim accuracy" dataset the way there is for reaction time, so these are the bands this test uses to rate your run, not a population statistic.',
+        ],
+        table: {
+          caption: 'Aim accuracy tiers on the 30-second test',
+          headers: ['Accuracy', 'Tier', 'What it means'],
+          rows: [
+            ['Under 40%', 'Keep practicing', 'Rushing, clicking before you settle on the target'],
+            ['40-60%', 'Needs work', 'Hitting more than you miss, still spraying'],
+            ['60-75%', 'Average', 'Controlled clicking, most casual players'],
+            ['75-90%', 'Sharp', 'Trained flicks, consistent centre hits'],
+            ['90% and up', 'Pro aim', 'Rare without deliberate practice'],
+          ],
+        },
+        note: 'These bands are editorial conventions matched to this tool, not a sourced benchmark. Treat your own best on your own setup as the number to beat.',
+      },
+      {
+        heading: 'Sensitivity, DPI and Setup',
+        paragraphs: [
+          'Your accuracy here rides on your mouse settings more than on talent. A lower sensitivity gives you more arm travel per pixel, which makes it easier to stop precisely on a target instead of overshooting it. Most competitive players settle on a low sensitivity, commonly in the 400 to 800 DPI range with a low in-game multiplier, because big controlled arm movements are more repeatable than tiny twitchy wrist flicks. If your sensitivity feels twitchy, drop it and give it a week before judging.',
+          'The rest of the setup matters too. A consistent mouse surface, a stable frame rate, and a mouse polling at 1000 Hz all make your input land where you expect. Aim with your forearm for the big flicks and reserve the wrist for micro-adjustments, since elbow-anchored movement holds up better under pressure than wrist-only aiming.',
+        ],
+      },
+      {
+        heading: 'A Simple Aim Warmup Routine',
+        paragraphs: [
+          'Treat this as a warmup, not a grind. Ten to fifteen minutes of focused clicking beats an hour of tired spraying, because fatigue just reinforces sloppy movement. Run a couple of 30 second sessions, reset your sensitivity if it feels off, and aim for the centre dot of each target rather than its edge, because centre hits transfer directly to headshot consistency.',
+          'Do it right before you queue, then jump straight into a match while the movement is warm. For heavier, structured practice with moving targets and tracking scenarios, pair this with a desktop trainer. The honest answer on how much it all helps, and for whom, is in [Does Aim Training Work and Is It Worth It?](/blog/is-aim-training-worth-it). Pair it with the [reaction time test](/reaction-time) to see the reflex side of the same skill.',
+        ],
+      },
+      {
+        heading: 'What This Trainer Does Not Cover',
+        paragraphs: [
+          'This is a 2D static-flick test, and real FPS aim is more than that. The target does not move, so it does not train tracking, the skill of keeping your crosshair glued to a strafing enemy in Apex or Overwatch. Only one target shows at a time, so it does not train target switching between multiple threats either.',
+          'It also leaves out everything around the aim. There is no character movement or counter-strafing, no recoil or spray control, and no enemy shooting back, so a great score here does not automatically mean great in-game aim. Your desktop mouse movement on a web page also is not your in-game sensitivity, so use this to warm up and to track your own flick precision over time, not as a full substitute for a desktop aim trainer or for actual match practice.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'The claim that deliberate aim practice produces measurable improvement comes from esports performance research at the University of Limerick (Toth and colleagues), summarised with the practical caveats in our [Does Aim Training Work and Is It Worth It?](/blog/is-aim-training-worth-it) post. The sensitivity and DPI guidance reflects widely documented competitive-player convention, not a single dataset.',
+        ],
+        note: 'The accuracy tier bands are specific to this tool. Pro settings vary by player and game; the ranges here are common conventions, not claims about any individual pro.',
+      },
+    ],
     tips: [
       'Aim with your arm for big flicks, use your wrist only for micro-adjustments. Elbow-based movement is more consistent under pressure.',
-      'Train at lower DPI than feels natural. Most Valorant and CS2 pros use 400 to 800 DPI. High sensitivity hides poor movement habits.',
+      'Train at a lower DPI than feels natural. A low sensitivity, commonly 400 to 800 DPI, is the usual competitive convention. High sensitivity hides poor movement habits.',
       'Keep sessions to 10 to 20 minutes of focused clicking. Beyond that, fatigue sets in and you start reinforcing sloppy habits instead of good ones.',
       'Hit the center of each target, not just the hitbox edge. Center clicking transfers directly to headshot consistency in real matches.',
       'Use this as a warmup before queuing, not a replacement for in-game practice. 10 minutes on the aim trainer then jump straight into your first game.',
     ],
     faqs: [
       { q: 'Does aim training actually transfer to real games?', a: 'Yes. A 2021 study by Toth and Campbell at the University of Limerick found that deliberate practice on component aiming skills produced significant improvement across all player skill levels, and that the improvement transfers beyond the specific trained task. See [Does Aim Training Actually Work?](/blog/is-aim-training-worth-it) for the full research breakdown.' },
-      { q: 'What DPI and sensitivity should I use for aim training?', a: 'Most professional FPS players use 400 to 800 DPI with low in-game sensitivity. Lower DPI forces larger arm movements, which build more consistent muscle memory than high-sensitivity wrist aiming. If your current sensitivity feels very twitchy, drop it by 20% and train at that new setting for a week before adjusting again.' },
+      { q: 'What DPI and sensitivity should I use for aim training?', a: 'Most competitive players use a low sensitivity, commonly 400 to 800 DPI with a low in-game multiplier. Lower sensitivity forces larger arm movements, which build more consistent muscle memory than high-sensitivity wrist aiming. If your current sensitivity feels very twitchy, drop it by 20% and train at that new setting for a week before adjusting again.' },
       { q: 'How long should I aim train per day?', a: '10 to 20 minutes of focused aim training per day produces better results than one long session per week. Consistency is the key variable, not total volume. Research supports short daily sessions over long infrequent ones.' },
-      { q: 'What is a good accuracy score on the aim trainer?', a: '50 to 65% is beginner range. 70 to 85% is competitive player range. 85 to 95% is advanced FPS player range. Consistently above 90% on standard targets means you are ready to challenge smaller targets or faster movement speeds. If you are under 70%, prioritize deliberate center hits over clicking speed.' },
+      { q: 'What is a good accuracy score on the aim trainer?', a: 'This test rates accuracy: under 40% is Keep Practicing, 40 to 60% Needs Work, 60 to 75% Average, 75 to 90% Sharp, and 90%+ Pro Aim. If you are under 60%, prioritise deliberate centre hits over clicking speed. The target size here is fixed, so once you are consistently Sharp, move to a desktop trainer for smaller and moving targets.' },
       { q: 'What aim trainer do pro players actually use?', a: 'Most professional FPS players use KovaaK\'s or Aim Lab for desktop training. KovaaK\'s is popular in the CS2 pro scene. Aim Lab is widely used in Valorant, with pro players like TenZ having documented their aim training routines publicly. See [Does Aim Training Work and Is It Worth It?](/blog/is-aim-training-worth-it) for a full breakdown of the tools pros use.' },
       { q: 'Is aim training worth it for casual players?', a: 'Yes, especially players in the 50 to 80% accuracy range — there is room to improve quickly and it transfers directly to in-game results. At very high levels the gains get smaller and game-sense work becomes more important. See [Is Aim Training Worth It for FPS Games?](/blog/is-aim-training-worth-it) for the full honest answer by skill level.' },
-      { q: 'What is the difference between flick aim and tracking aim?', a: 'Flick aim is snapping your crosshair to a stationary target quickly — the core skill for killing peekers in CS2. Tracking aim is following a moving target and keeping your crosshair on them — critical in Overwatch and Apex Legends. Most FPS games require both, but different roles lean harder on one over the other. This aim trainer exercises both.' },
-      { q: 'How is accuracy calculated?', a: 'Accuracy is your successful hits divided by total target appearances during the session, shown as a percentage. A missed target counts as an attempt. The timer measures the gap between each successful hit to calculate your average reaction time per target. Both numbers update live during the session.' },
+      { q: 'What is the difference between flick aim and tracking aim?', a: 'Flick aim is snapping your crosshair to a stationary target quickly, the core skill for killing peekers in CS2. Tracking aim is following a moving target and keeping your crosshair on them, which matters in Overwatch and Apex Legends. Most FPS games need both. This browser trainer only exercises static flicking, so for tracking practice use a desktop trainer with moving-target scenarios.' },
+      { q: 'How is accuracy calculated?', a: 'Accuracy is your on-target clicks divided by your total clicks, shown as a percentage. Clicking the target scores a hit and spawns the next one; clicking anywhere else in the arena scores a miss. The session is a fixed 30 seconds, and only accuracy is rated, there is no separate reaction-time grade.' },
       { q: 'How does this compare to Aim Lab or KovaaK\'s?', a: 'Aim Lab and KovaaK\'s offer more advanced scenarios, detailed analytics, and larger scenario libraries. This browser aim trainer is the right tool when you need a zero-friction warmup, cannot install software, or want to test your baseline before investing in a desktop trainer. It loads in any browser in under 5 seconds.' },
       { q: 'Is this aim trainer unblocked at school or work?', a: 'Yes. ToolsBracker runs entirely in your browser with no downloads, plugins, or installs. It works on school and work networks because it is a standard website, not a blocked game client or application.' },
     ],
-    relatedTools: ['reaction-time', 'mouse-accuracy', 'whack-a-mole', 'cps-test'],
+    // One affiliate block only: reaction-category tools render AChampsTipBox in
+    // the tips box; suppress it so only AChampsProCard (below the leaderboard) shows.
+    hideAChampsTip: true,
+    relatedTools: ['reaction-time', 'mouse-accuracy', 'cps-test', 'apm-test'],
   },
 
   'whack-a-mole': {
