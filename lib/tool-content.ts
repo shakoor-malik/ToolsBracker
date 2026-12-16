@@ -4,14 +4,14 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   'cps-test': {
     pageTitle: 'CPS Test: Clicks Per Second (1s, 5s, 10s, 100s)',
     metaDescription: 'Free CPS test to measure your clicks per second over 1, 5, 10, 30, 60 or 100 seconds. Instant score and rating, no signup. How fast can you click?',
-    whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Most people score between 6 and 10 CPS, with competitive players pushing well beyond that using advanced techniques.',
+    whatIs: 'The CPS test (Clicks Per Second test) measures how many mouse clicks you can make per second. This click speed test is the standard benchmark used by gamers worldwide — especially in Minecraft PvP where higher CPS gives a direct combat advantage. Also known as a mouse click test or click rate test, it calculates your exact clicks-per-second score over a chosen duration. Most first-time testers land in the 4 to 7 range, the Average band on this test, while competitive players push past 10 using advanced techniques like jitter or butterfly clicking.',
     howTo: [
       'Select your test duration (1, 2, 5, 10, 15, 30, 60, or 100 seconds)',
       'Click the large button to start the timer',
       'Click as fast as possible until time runs out',
       'Read your CPS score and rating on the result screen',
     ],
-    goodScore: 'The average person scores 6–8 CPS in this click speed test. Casual gamers typically reach 8–10 CPS. Competitive Minecraft PvP players aim for 10–14 CPS. Scores above 14 CPS are considered elite and usually require advanced techniques like jitter clicking or butterfly clicking. In a 10-second CPS test, breaking 10 CPS already puts you ahead of most casual players and into the trained range.',
+    goodScore: 'On this test the Average band is 4–7 CPS, which is where most people land on a first try. Reach 7–10 and you are in Good territory, the range of regular gamers. Competitive Minecraft PvP players aim for 10–14 CPS (Amazing), and above 14 CPS is elite (Godlike), usually requiring jitter or butterfly clicking. In a 10-second CPS test, breaking 10 CPS already puts you ahead of most casual players and into the trained range.',
     sections: [
       {
         heading: 'How the CPS Test Counts Your Clicks',
@@ -39,11 +39,24 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         },
         note: 'The fastest officially verified human pace is 12.67 CPS, from the Guinness World Record of 760 mouse clicks in 60 seconds set by Yiğit "Yigox" Arslan in Istanbul on 10 February 2026. Over a short 10 second burst, trained clickers can beat that average rate, which is why short-test numbers run higher than the 60 second record. Sources are listed at the end of this page.',
       },
-      // TODO(owner-data): Owner's own tested CPS results section goes here.
-      // Owner to supply: mouse model, then measured CPS for 1s / 5s / 10s runs
-      // using normal, jitter and butterfly technique. Do NOT invent these numbers.
-      // When supplied, render as a titled section ("My Own CPS Results") with a
-      // table (duration x technique) and a one-line note on the mouse + conditions.
+      {
+        heading: 'My Own CPS Results (Tested 16 December 2026)',
+        paragraphs: [
+          'I ran the test on my own setup so you can see what the numbers look like in practice, not just in theory. Hardware was a Jertech XP-10 Sword mouse on a standard desk, with no warm-up beyond a few throwaway clicks. Here is exactly what I scored.',
+        ],
+        table: {
+          caption: 'Abdul Shakoor\'s results, Jertech XP-10 Sword, 16 December 2026',
+          headers: ['Technique', 'Duration', 'Clicks', 'CPS'],
+          rows: [
+            ['Normal', '1 second', '6', '6.00'],
+            ['Normal', '10 seconds (best)', '54', '5.40'],
+            ['Normal', '10 seconds', '41', '4.10'],
+            ['Jitter', '5 seconds (best)', '27', '5.40'],
+            ['Jitter', '5 seconds', '23', '4.60'],
+          ],
+        },
+        note: 'Two honest takeaways. First, my 1 second burst (6.00) beat my 10 second pace (5.40, and only 4.10 on a tired second run), which is the stamina drop-off this page keeps mentioning, shown on my own hand. Second, jitter clicking has not beaten my normal clicking yet: my best jitter run only tied my 10 second normal best, and the technique still felt shaky, so for me it is a work in progress rather than a shortcut. That lands me in the Average band on the table above, which is a fair, honest starting point.',
+      },
       {
         heading: 'How to Click Faster',
         paragraphs: [
