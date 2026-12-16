@@ -679,7 +679,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     metaDescription: 'WPM Test — measure your typing speed in words per minute and accuracy online. Free words per minute checker. Compare with typist benchmarks and improve your WPM for free.',
     pageTitle: 'WPM Test: Typing Speed & Words Per Minute Checker',
     h1: 'WPM Test',
-    whatIs: 'The WPM Test (also called a typing speed test, words per minute test, or WPM checker) measures how many words per minute you type and with what accuracy. WPM is calculated as the number of correctly typed characters divided by five (one standard word), per minute. It is the universal benchmark for keyboard productivity used by employers, typing courses, and competitive typists worldwide. Based on data across thousands of typing tests on ToolsBracker, the average user types 45–65 WPM — but regular practice with this words per minute checker consistently pushes scores higher.',
+    whatIs: 'The WPM Test (also called a typing speed test, words per minute test, or WPM checker) measures how many words per minute you type and how accurately. You retype a short passage, and the test divides the words you typed by the time you took to get your WPM, with a separate accuracy score for how many characters matched. It is the universal benchmark for keyboard productivity used by employers, typing courses, and competitive typists worldwide. A large study of online typists puts the average near 52 WPM, and regular practice with this checker reliably pushes your number higher.',
     howTo: [
       'Click the text field to focus it',
       'Type the displayed text as fast and accurately as you can',
@@ -687,6 +687,32 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Your WPM and accuracy are shown when you finish the passage',
     ],
     sections: [
+      {
+        heading: 'How WPM and Accuracy Are Calculated',
+        paragraphs: [
+          'When you start typing, the timer starts on your first keystroke and runs until you either complete the passage or hit the 60 second cap, whichever comes first. The clock uses the browser\'s performance.now() timer, so your elapsed time is measured precisely rather than rounded to whole seconds.',
+          'Your WPM is the number of space-separated words you typed divided by the minutes you spent typing. This test counts actual words, not the "5 characters equals one word" convention most benchmarks use. On ordinary English text the two line up closely, because English words average about five characters, so your number here is directly comparable to a standard WPM test.',
+          'Accuracy is counted separately: it is the share of characters you typed that match the passage at the same position. Mistakes are highlighted in red as you go, but they are not auto-corrected and do not block you, so your WPM is a gross speed and accuracy is the honesty check beside it. A fast run with low accuracy is not really fast, which is why both numbers are shown together.',
+        ],
+      },
+      {
+        heading: 'Typing Speed Benchmarks',
+        paragraphs: [
+          'These are the tiers this test uses to rate your result, lined up with how fast real typists actually go.',
+        ],
+        table: {
+          caption: 'WPM tiers on this test',
+          headers: ['WPM', 'Tier', 'Who lands here'],
+          rows: [
+            ['Under 30', 'Keep practicing', 'Hunt-and-peck, eyes on the keyboard'],
+            ['30-50', 'Slow', 'Below the online-typing average'],
+            ['50-70', 'Average', 'Typical touch typist, everyday office work'],
+            ['70-100', 'Fast', 'Trained touch typists and data entry'],
+            ['100 and up', 'Pro typist', 'Programmers, transcribers, competitive typists'],
+          ],
+        },
+        note: 'A large 2018 study of online typists (Dhakal et al., Aalto University, 136 million keystrokes) found an average near 52 WPM, which is why the Average band here sits around 50-70 rather than the lower figures sometimes quoted for the general population. The verified speed record is 317.79 WPM, set by "przewodowy" on Monkeytype in January 2026; there is no active Guinness typing category, as it was retired in 1987. Sources are listed at the end of this page.',
+      },
       {
         heading: 'WPM Requirements in the Real World',
         paragraphs: [
@@ -712,9 +738,38 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Train at the speed where you hold 97% accuracy or better, even if it feels slow. As the correct patterns become automatic, speed rises on its own without the tax. You can compare your trajectory against the population in [average typing speed by age](/blog/average-typing-speed-by-age).',
         ],
       },
+      {
+        heading: 'Keyboard and Layout Factors',
+        paragraphs: [
+          'Your hardware sets a ceiling you might be bumping into without noticing. A mechanical keyboard with a tactile or linear switch gives a clear actuation point and a fast reset, so your fingers can fly without bottoming out hard on every key. Membrane boards need a full press and return on each key and mush the rhythm at speed, which is why the same hands often post a few WPM higher on a good mechanical board. If a specific key keeps failing mid-run, check it on the [keyboard test](/keyboard-test) before blaming your technique.',
+          'Layout matters less than people hope. QWERTY is not optimised for speed, and alternatives like Dvorak and Colemak cut finger travel on paper, but the real-world gain is small and takes weeks of retraining to reach, so switching rarely pays off unless you are starting from scratch. The bigger wins are touch typing with all ten fingers, keeping your eyes on the screen, and a key size and spacing your hands are comfortable with. A laptop chiclet board and a full-size mechanical will give slightly different numbers for the same typist.',
+        ],
+      },
+      {
+        heading: 'How to Type Faster',
+        paragraphs: [
+          'Speed follows accuracy, not the other way round. Train at the pace where you hold 97% or better, even when it feels slow, because every typo costs you the wrong keystroke plus the backspace and retype. Push the pace only once the clean rhythm is automatic.',
+          'A simple routine: 15 minutes a day, five or six days a week. Warm up on common words, drill the specific keys and letter pairs you fumble most, then finish with a full passage run for a real number. Most people add 10 to 20 WPM within two to three weeks of deliberate daily practice. For the full benchmark context, see [what is a good WPM](/blog/what-is-a-good-wpm).',
+        ],
+      },
+      {
+        heading: 'What This Test Does and Does Not Measure',
+        paragraphs: [
+          'This is a 60 second burst on a short passage, not a measure of sustained output. Almost anyone can hold a higher speed for one minute than across an hour of real work, so treat this as your top-end sprint, not your all-day pace.',
+          'Familiarity skews it too. The test draws from a small set of passages, so if you see the same text again you will type it faster because you are partly remembering, not reading. For a fair read, judge yourself on fresh passages and over several runs rather than one memorised best.',
+          'Finally, the number depends on the words. Because WPM counts space-separated words, a passage of short common words reads a little higher than one full of long or punctuation-heavy text. Code, with its symbols and capitalisation, always tests lower than prose, which is normal and not a flaw in your typing.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'The average-speed figure comes from Dhakal, Feit, Kristensson and Oulasvirta (2018), "Observations on Typing from 136 Million Keystrokes" (Aalto University, CHI 2018), which measured an average near 52 WPM across more than 168,000 online typists. The speed record of 317.79 WPM was set by "przewodowy" on [Monkeytype](https://monkeytype.com); the Guinness typing-speed category was retired in 1987, so there is no current official record body for it.',
+        ],
+        note: 'Role and industry WPM expectations are common hiring conventions, not a single dataset. The tier bands are the ones this test applies to your result.',
+      },
     ],
     cta: 'One passage, two numbers: your WPM and your accuracy. The second one decides how fast the first one grows.',
-    goodScore: 'The average office typist achieves 40–60 WPM in this typing speed test. Touch typists usually reach 70–90 WPM. Professional typists and programmers often exceed 100 WPM. World-record typists exceed 200 WPM. For job applications requiring a typing test, 55+ WPM with 95%+ accuracy is typically competitive.',
+    goodScore: 'Most everyday typists land in the 40–60 WPM range, and a large study of online typists puts the average near 52 WPM. Touch typists usually reach 70–90 WPM, and professional typists or programmers often exceed 100 WPM. The verified speed record is 317.79 WPM. For a job application typing test, 55+ WPM with 95%+ accuracy is typically competitive.',
     tips: [
       'Learn touch typing — keeping your eyes on the screen instead of the keyboard is the single biggest WPM improvement',
       'Focus on accuracy first, speed naturally follows — typing with 99% accuracy at 60 WPM beats 80 WPM with 90% accuracy',
@@ -725,7 +780,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'What is a good typing speed in WPM?', a: 'For everyday use, 40–60 WPM is adequate. For office work and productivity, 70–90 WPM is considered fast. Programmers and writers who type all day typically aim for 90–120 WPM in their typing speed test.' },
       { q: 'How long does it take to learn touch typing?', a: 'Most people learn the basics in 20–40 hours of practice spread over 4–8 weeks. Reaching your personal maximum speed takes consistent daily practice over several months.' },
       { q: 'Does keyboard type affect typing speed?', a: 'Yes. Mechanical keyboards with tactile or clicky switches provide physical feedback that helps accuracy. However, many world-record typists use standard membrane keyboards, so hardware has less impact than technique.' },
-      { q: 'What is the difference between WPM and CPM?', a: 'WPM (Words Per Minute) counts groups of 5 characters as one word for standardization. CPM (Characters Per Minute) counts every individual character. WPM = CPM ÷ 5.' },
+      { q: 'What is the difference between WPM and CPM?', a: 'WPM (Words Per Minute) counts how many words you type per minute. The common standard treats every 5 characters as one word for consistency, while this test counts actual space-separated words, which comes out nearly the same on normal English text. CPM (Characters Per Minute) counts every individual character, so roughly CPM ÷ 5 is about equal to WPM.' },
       { q: 'How do I increase my WPM fast?', a: 'The three highest-impact changes: learn touch typing (eyes on screen), stop looking at your hands, and practice for 15 minutes daily with deliberate focus on problem keys. Most people see 10–20 WPM improvement within 2–3 weeks of consistent practice.' },
     ],
     relatedTools: ['keyboard-test', 'key-reaction', 'spacebar-test', 'reading-speed'],
