@@ -28,6 +28,7 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   // Phase 3 content quality pass: full template (methodology, sourced benchmarks,
   // hardware, limitations, sources) — 2026-12-16
   'cps-test': new Date('2026-12-16'),
+  'reaction-time': new Date('2026-12-16'),
 }
 
 function toolLastModified(toolId: string): Date {

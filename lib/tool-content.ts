@@ -418,6 +418,33 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
     sections: [
       {
+        heading: 'How the Test Measures Your Reaction',
+        paragraphs: [
+          'The test is built to catch a real reaction, not a guess. You click once to arm it, the box turns red, and after a random wait between 1.5 and 4.5 seconds it flips to green. The wait is randomised on purpose, so you cannot learn the rhythm and pre-click your way to a fake score.',
+          'The instant the box turns green, the test timestamps the moment with the browser\'s performance.now() clock. When you click, it timestamps again and shows the difference in milliseconds, rounded to the nearest whole number. That gap is your visual reaction time: signal on screen to finger down.',
+          'Click while the box is still red and you get a "Too early" flag instead of a score, and the run resets. Early clicks never count, so your average only reflects genuine reactions. The test tracks every valid attempt in the session plus your best run.',
+        ],
+      },
+      {
+        heading: 'Reaction Time Benchmarks',
+        paragraphs: [
+          'Reaction time is one of the few gaming numbers with real population data behind it. The tiers below are the ones this test applies to your result, and they line up with the large-scale distributions measured online.',
+        ],
+        table: {
+          caption: 'Visual reaction time tiers (single click)',
+          headers: ['Reaction time', 'Tier', 'Who lands here'],
+          rows: [
+            ['Under 150 ms', 'Elite', 'Rare in a fair test, often anticipation'],
+            ['150-200 ms', 'Pro level', 'Trained competitive gamers'],
+            ['200-250 ms', 'Good', 'Faster than most, regular gamers'],
+            ['250-300 ms', 'Average', 'Where most untrained adults land'],
+            ['300-350 ms', 'Below average', 'Tired, older, or on a slow display'],
+            ['350 ms and up', 'Slow', 'Warm up and check your hardware'],
+          ],
+        },
+        note: 'Across more than 81 million tests on Human Benchmark the median is 273 ms and the mean 284 ms, so the honest "average" sits in the 250-300 ms band, not the 200 ms many people assume. Controlled lab work (Woods et al. 2015) measured about 231 ms, dropping to 213 ms once display and input latency were subtracted. Browser tests read higher because that hardware lag is baked into your number. Sources are listed at the end of this page.',
+      },
+      {
         heading: 'Your Number Includes Your Hardware',
         paragraphs: [
           'Part of every reaction score is not you at all. The green signal has to travel from the test code to your screen, and your click has to travel from the mouse back to the browser. A 60Hz monitor refreshes every 16.7ms, so the color change can sit in the display pipeline for most of a frame before you ever see it. A budget mouse polling at 125Hz reports your click up to 8ms late on top of that.',
@@ -431,9 +458,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Your spread matters too. If your five attempts land within 20ms of each other, your attention is locked in. A spread of 60ms or more usually means you are tired, distracted, or guessing instead of reacting. Pro players are not just fast, they are consistent, and consistency is the part you can actually train day to day. Curious how your average stacks up by age bracket? Check [average reaction time by age](/blog/average-reaction-time-by-age).',
         ],
       },
+      {
+        heading: 'How to Actually Lower Your Score',
+        paragraphs: [
+          'Most of your first-try number is warm-up, not biology. Take five clean attempts and watch the average, because a single run swings 30 to 50 ms on attention alone. A short warm-up of a few practice flips knocks the obvious lag off before you start counting.',
+          'Real gains come from the things around the click. Sleep is the biggest lever, since a tired brain reacts measurably slower. A moderate hit of caffeine shaves a few milliseconds of alertness lag. Daily [aim trainer](/aim-trainer) work for 10 to 15 minutes trains the same visual-to-motor pathway under pressure, and most players see a measurable drop over two to four weeks. For the full method, see [how to improve your reaction time](/blog/how-to-improve-reaction-time).',
+        ],
+      },
+      {
+        heading: 'What This Test Can and Cannot Tell You',
+        paragraphs: [
+          'This measures simple reaction time: one signal, one response, nothing to decide. Real games are choice reaction time, where you first work out which of several things is happening and what to do about it, and that decision adds 100 ms or more on top. A fast score here is a good floor, not your in-game number. The gap is explained in [simple vs choice reaction time](/blog/simple-vs-choice-reaction-time).',
+          'Your hardware is in the number too. A 60 Hz monitor can hold the green frame for up to 16.7 ms before you see it, and a slow mouse adds a few more on the click. Browser, background load and even battery-saver mode shift the result, so only compare runs from the same setup. Cross-device comparisons mix biology with hardware.',
+          'Finally, anticipation is the big trap. If your score looks elite but swings wildly, you are probably guessing the green rather than reacting to it. The random delay and the "Too early" penalty exist to keep you honest, but a consistent sub-150 ms average on a fair test is a red flag, not a brag.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'Population figures come from [Human Benchmark](https://humanbenchmark.com/tests/reactiontime/statistics), reporting a 273 ms median and 284 ms mean across more than 81 million reaction-time tests. The lab baseline comes from [Woods et al. (2015), Frontiers in Human Neuroscience](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4374455/), which measured simple visual reaction time at about 231 ms, or 213 ms after correcting for display and input latency.',
+        ],
+        note: 'The tier bands on this page are the ones the test applies to your result. The underlying median, mean and lab figures are the cited sources above.',
+      },
     ],
     cta: 'Five attempts, look at the average. The test above keeps score for you.',
-    goodScore: 'The average human visual reaction time is 200–250ms. Casual gamers typically average 180–220ms. Competitive FPS players often achieve 150–180ms. Elite pro gamers can reach 120–150ms. Under 120ms is extraordinarily fast and rare in a fair reaction test.',
+    goodScore: 'The median human visual reaction time is 273ms (Human Benchmark, 81M+ tests), so most untrained adults land in the 250–300ms band. Regular gamers often reach 200–250ms, competitive FPS players 150–200ms, and elite pros push toward 150ms. Under 150ms on a fair, random-timing test is rare and usually means you anticipated the signal rather than reacting to it.',
     tips: [
       'Do not try to anticipate the stimulus — clicking too early adds a penalty and skews your average',
       'Good lighting in your room reduces eye strain and keeps your visual system sharp',
@@ -441,7 +490,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Caffeine improves alertness and can shave 10–20ms off your reaction time temporarily',
     ],
     faqs: [
-      { q: 'What is average reaction time for a human?', a: 'The average human visual reaction time is 200–250ms. Athletes and gamers who train regularly often average 150–200ms. Under 150ms is considered elite in any reaction time test.' },
+      { q: 'What is average reaction time for a human?', a: 'The median human visual reaction time is 273ms across more than 81 million browser tests (mean 284ms), so the honest average sits in the 250–300ms range. Controlled lab studies measure lower, around 231ms, because browser tests include display and input latency. Athletes and gamers who train regularly often reach 150–200ms.' },
       { q: 'Can reaction time be improved with practice?', a: 'Yes. Regular reaction time testing and aim training can improve your average by 20–40ms over weeks of practice. Sleep, hydration, and caffeine also have measurable effects on reaction speed.' },
       { q: 'What is a pro gamer\'s reaction time?', a: 'Professional FPS players typically measure 120–180ms in controlled reaction tests. In-game reaction time is higher due to decision-making overhead, usually 150–250ms.' },
       { q: 'Does age affect reaction time?', a: 'Yes. Reaction time peaks around age 18–24 and gradually increases after that. By age 60, average reaction time is typically 250–300ms. Regular practice slows this decline significantly.' },
