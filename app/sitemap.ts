@@ -15,7 +15,6 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'math-speed-test': new Date('2026-06-17'),
   // Depth pass: added unique third sections + cited data (2026-06-21)
   'key-reaction': new Date('2026-06-21'),
-  'number-memory': new Date('2026-06-21'),
   'sequence-memory': new Date('2026-06-21'),
   'verbal-memory': new Date('2026-06-21'),
   'right-click-test': new Date('2026-06-21'),
@@ -31,6 +30,7 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'reaction-time': new Date('2026-12-16'),
   'typing-speed': new Date('2026-12-16'),
   'aim-trainer': new Date('2026-12-16'),
+  'number-memory': new Date('2026-12-16'),
 }
 
 function toolLastModified(toolId: string): Date {

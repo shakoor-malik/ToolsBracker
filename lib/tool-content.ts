@@ -963,6 +963,31 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     ],
     sections: [
       {
+        heading: 'How the Test Works',
+        paragraphs: [
+          'The test starts easy and ratchets up. You begin with a 3 digit number, and every time you get one right the next sequence is one digit longer. There is no time limit on typing, only on memorising: each sequence shows for a window that grows with its length, roughly one second plus a little over half a second per digit, so a 3 digit number flashes for just under 3 seconds and a 10 digit one for about 7.',
+          'When the number disappears you type it back in order, exactly as shown. One wrong digit ends the run. Your score is the length of the longest sequence you reproduced perfectly, which is your forward digit span. Because the digits are random every round, you cannot memorise the test itself, only train the skill.',
+        ],
+      },
+      {
+        heading: 'Where Your Score Lands',
+        paragraphs: [
+          'This test rates your longest correct sequence against these bands. They sit around the classic digit-span findings, with the average adult near seven.',
+        ],
+        table: {
+          caption: 'Number memory score bands',
+          headers: ['Digits recalled', 'Tier'],
+          rows: [
+            ['Under 5', 'Keep practicing'],
+            ['5-6', 'Below average'],
+            ['7-8', 'Average'],
+            ['9-11', 'Above average'],
+            ['12 and up', 'Memory champion'],
+          ],
+        },
+        note: 'The classic average is 7 plus or minus 2 digits (Miller, 1956), though modern work puts raw capacity nearer 4 once rehearsal and chunking are stripped out (Cowan, 2001). Both are in the Sources at the end of this page.',
+      },
+      {
         heading: 'Digit Span Across the Lifespan',
         paragraphs: [
           'Digit span is not fixed. It grows through childhood as the brain\'s rehearsal loop matures, plateaus in early adulthood, and drifts down slowly with age:',
@@ -992,6 +1017,20 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
           'Miller\'s seven plus or minus two is the most quoted figure in all of psychology, and it is also half outdated. In 2001 the memory researcher Nelson Cowan reviewed decades of newer experiments and argued that the brain\'s true storage limit, once you strip out rehearsal and chunking, sits closer to four items, give or take one. The famous seven was inflated by tricks your brain runs automatically.',
           'That gap explains your score perfectly. When you silently repeat the digits as they flash, you are using the phonological loop to refresh them, which props the number back up toward seven. When a sequence arrives too fast to rehearse, you fall back toward that raw limit of four. It is also why chunking is so powerful here: grouping 4 9 2 7 into "forty-nine, twenty-seven" turns four items into two, and suddenly there is room to spare. The full story of how the number shrank from seven to four is in the [digit span guide](/blog/digit-span-test).',
         ],
+      },
+      {
+        heading: 'What Your Digit Span Does and Does Not Mean',
+        paragraphs: [
+          'Two things inflate this score, and both are worth knowing. Chunking is the big one: grouping 4 9 2 7 into "forty-nine, twenty-seven" turns four items into two, which is how people push well past their raw capacity and how memory athletes reach absurd lengths. Practice is the other. Your number climbs over repeated sessions as you get better at rehearsing and grouping, so this measures a trained skill, not a fixed ceiling.',
+          'It is also not an IQ test. A version of digit span does appear as one subtest inside clinical batteries like the Wechsler scales, but on its own, in a browser, with chunking and practice in play, your digit count is not an intelligence score. It correlates loosely with working-memory capacity and academic performance, nothing more. Treat a good score as a good score, not a verdict on how smart you are.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'The 7 plus or minus 2 figure is from George Miller (1956), "The Magical Number Seven, Plus or Minus Two." The lower raw-capacity estimate of about 4 items is from Nelson Cowan (2001), "The magical number 4 in short-term memory." The trained-recall example of the runner "SF" reaching roughly 80 digits comes from Chase and Ericsson\'s skilled-memory work at Carnegie Mellon. The full story is in our [digit span guide](/blog/digit-span-test).',
+        ],
+        note: 'Age-band spans reflect standard forward digit-span norms from the cognitive-psychology literature, not a single dataset.',
       },
     ],
     cta: 'Most people tap out at 7 digits. Start the sequence above and find out if you carry more.',
