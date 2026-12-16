@@ -39,6 +39,11 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         },
         note: 'The fastest officially verified human pace is 12.67 CPS, from the Guinness World Record of 760 mouse clicks in 60 seconds set by Yiğit "Yigox" Arslan in Istanbul on 10 February 2026. Over a short 10 second burst, trained clickers can beat that average rate, which is why short-test numbers run higher than the 60 second record. Sources are listed at the end of this page.',
       },
+      // TODO(owner-data): Owner's own tested CPS results section goes here.
+      // Owner to supply: mouse model, then measured CPS for 1s / 5s / 10s runs
+      // using normal, jitter and butterfly technique. Do NOT invent these numbers.
+      // When supplied, render as a titled section ("My Own CPS Results") with a
+      // table (duration x technique) and a one-line note on the mouse + conditions.
       {
         heading: 'How to Click Faster',
         paragraphs: [
@@ -118,6 +123,9 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'How many minutes a day should I practice CPS?', a: '10-15 minutes of focused clicking practice per day is the recommended block, with a full session including warm-up and in-game integration staying under one hour. Sessions over 1-2 hours cause motor pattern drift, where your CNS recruits the wrong muscles to compensate for fatigue.' },
       { q: 'Does mouse DPI affect CPS score?', a: 'Not directly. DPI affects cursor movement, not click registration speed. More important for fast clicking: disable Enhance Pointer Precision in Windows and enable hardware acceleration in your browser so clicks are not dropped during fast sessions.' },
     ],
+    // One affiliate block only: AChampsProCard renders below the leaderboard
+    // (below main content). Suppress the in-content AChampsTipBox here.
+    hideAChampsTip: true,
     relatedTools: ['jitter-click-test', 'drag-click-test', 'double-click-test', 'spacebar-test', 'reaction-time'],
   },
 
@@ -196,7 +204,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       {
         heading: 'Reading Your Click Gap in Milliseconds',
         paragraphs: [
-          'The number that matters here is the gap between your two clicks. Smaller is faster, and the tiers look like this:',
+          'The number that matters here is the gap between your two clicks. This is a different skill from raw clicking speed, so if you want your single-click rate instead, the [CPS test](/cps-test) measures that. Smaller gaps are faster, and the tiers look like this:',
         ],
         table: {
           caption: 'Double click gap benchmarks',
@@ -255,7 +263,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       {
         heading: 'Right Click CPS: Realistic Expectations',
         paragraphs: [
-          'Do not compare your right-click number to your left-click number and feel bad. Almost nobody matches the two. The benchmarks below reflect that reality:',
+          'Do not compare your right-click number to your left-click number and feel bad. Almost nobody matches the two, and your index-finger [CPS test](/cps-test) score will almost always run higher. The benchmarks below reflect that reality:',
         ],
         table: {
           caption: 'Right-click clicks per second by experience level',
@@ -312,7 +320,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       {
         heading: 'Jitter Click Progression: Week One to Mastery',
         paragraphs: [
-          'Jitter clicking has the steepest learning curve of the three speed techniques, and the progression is predictable. Use this table to track where you are:',
+          'Jitter clicking has the steepest learning curve of the three speed techniques, and the progression is predictable. Check your starting point on the standard [CPS test](/cps-test) first, so you can see exactly how much the technique adds. Use this table to track where you are:',
         ],
         table: {
           caption: 'Jitter clicking CPS progression',
@@ -364,7 +372,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         heading: 'Why Some Mice Refuse to Drag Click',
         paragraphs: [
           'Two things decide whether your mouse can drag click at all. The first is the button surface: a glossy or rubberized coating kills the friction the technique depends on, while a matte, slightly grippy shell lets your fingertip skip across it and hammer the switch. The second is firmware debounce. Manufacturers program a delay that ignores rapid repeat signals to prevent accidental double clicks, and an aggressive debounce filter swallows most of the clicks a drag generates.',
-          'This is why the same drag motion can produce 40 CPS on one mouse and 3 CPS on another. Players often add grip tape to the button to increase friction, which is the most common and cheapest compatibility mod.',
+          'This is why the same drag motion can produce 40 CPS on one mouse and 3 CPS on another. Players often add grip tape to the button to increase friction, which is the most common and cheapest compatibility mod. If your drag barely registers, run a normal [CPS test](/cps-test) to confirm the mouse and your clicking are fine before blaming the technique.',
         ],
       },
       {
