@@ -9,14 +9,9 @@ import howToDragClick from './how-to-drag-click'
 import whatIsAGoodReactionTime from './what-is-a-good-reaction-time'
 import chimpTestAverageScore from './chimp-test-average-score'
 import howToImproveReactionTime from './how-to-improve-reaction-time'
-import enchromaColorBlindTest from './enchroma-color-blind-test'
 import reverseColorBlindTest from './reverse-color-blind-test'
-import colorBlindTestForKids from './color-blind-test-for-kids'
 import colorBlindTestMilitaryPilots from './color-blind-test-military-pilots'
-import normalHearingRangeByAge from './normal-hearing-range-by-age'
 import hearingFrequencyByAge from './hearing-frequency-by-age'
-import howLongToAimTrain from './how-long-to-aim-train'
-import whatAimTrainerDoProsUse from './what-aim-trainer-do-pros-use'
 import isAimTrainingWorthIt from './is-aim-training-worth-it'
 import whatIsAGoodCpsScore from './what-is-a-good-cps-score'
 import highestCpsEverRecorded from './highest-cps-ever-recorded'
@@ -42,14 +37,9 @@ export const BLOG_POSTS: BlogPost[] = [
   whatIsAGoodReactionTime,
   chimpTestAverageScore,
   howToImproveReactionTime,
-  enchromaColorBlindTest,
   reverseColorBlindTest,
-  colorBlindTestForKids,
   colorBlindTestMilitaryPilots,
-  normalHearingRangeByAge,
   hearingFrequencyByAge,
-  howLongToAimTrain,
-  whatAimTrainerDoProsUse,
   isAimTrainingWorthIt,
   whatIsAGoodCpsScore,
   highestCpsEverRecorded,

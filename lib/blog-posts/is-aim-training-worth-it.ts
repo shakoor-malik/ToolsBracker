@@ -8,7 +8,7 @@ const post: BlogPost = {
   metaDescription:
     'Is aim training actually worth your time? Research shows measurable improvement in 3-5 days. Here is the honest answer for FPS players of every skill level.',
   publishDate: '2026-05-20',
-  lastModified: '2026-05-20',
+  lastModified: '2026-12-16',
   author: 'Abdul Shakoor',
   authorUrl: '/about/shakoor',
   toolLink: '/aim-trainer',
@@ -91,10 +91,54 @@ const post: BlogPost = {
       ],
     },
     {
+      heading: 'How to Structure Your 10 Minutes',
+      paragraphs: [
+        'Ten minutes a day works, but how you spend them decides how much you gain. A 2024 study by Rogers et al. found that roughly 10 minutes across a few shooting tasks was enough to stabilize performance before competition. Split the session into two blocks.',
+      ],
+      list: [
+        'First 3 to 4 minutes: warm up on familiar, easy scenarios. The goal is activation, not improvement, getting your motor pathways firing before you demand precise input.',
+        'Remaining 6 to 7 minutes: deliberate practice on scenarios that challenge you. Targets slightly faster than comfortable, distances slightly further than usual. This is where the real gains happen.',
+      ],
+      subSections: [
+        {
+          heading: 'A weekly structure that holds up',
+          list: [
+            'Monday to Friday: 10 to 15 minute daily sessions split between warm-up and deliberate practice.',
+            'Saturday: an optional longer session of 20 to 30 minutes on the scenarios that challenged you most that week.',
+            'Sunday: rest. Sleep consolidates the motor memories built across the week, so skipping rest days quietly costs you progress.',
+          ],
+          trailingParagraphs: [
+            'Increase session length when familiar drills consistently feel easy or your accuracy stays above 80%. If your performance drops session to session despite regular practice, that is a sign to rest, not to grind harder.',
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'What Aim Trainers the Pros Use',
+      paragraphs: [
+        'Most professionals train on either KovaaK\'s or Aim Lab. TenZ uses Aim Lab for warm-up and competitive prep, and Aim Lab built scenarios with pros like yay, ScreaM, and cNed around their specific mechanical strengths. Neither platform wins outright, they just serve different players.',
+      ],
+      table: {
+        headers: ['Feature', "KovaaK's", 'Aim Lab'],
+        rows: [
+          ['Price', '$15', 'Free'],
+          ['Scenarios', '15,000+ community', 'Curated + custom'],
+          ['Engine', 'Unreal Engine', 'Unity'],
+          ['Input lag', 'Very low', 'Low'],
+          ['AI analytics', 'No', 'Yes (weakness detection)'],
+          ['Pro usage', 'CS2 community, coaches', 'Valorant pros, streamers'],
+        ],
+      },
+      trailingParagraphs: [
+        'Most communities track progress with Voltaic benchmarks, which rank you from Iron to Celestial and score dynamic clicking, reactive tracking, and evasive switching separately so you always know your weakest skill. Popular clicking scenarios include "1 wall 2 targets horizontal", "Valorant small flicks", and "Wide wall 6 targets"; for tracking, "Centering I 90 no strafes" and "Smoothness Training Sphere 30" come up most often.',
+        'You do not need paid software to start. Aiming.pro is the most capable free browser trainer and can even port KovaaK\'s scenarios at no cost. Browser trainers carry more input latency and less customization, so most coaches recommend moving to KovaaK\'s only once you are training seriously for competition.',
+      ],
+    },
+    {
       heading: 'The Practical Answer for FPS Players',
       paragraphs: [
         '10 minutes before your session is the research-backed sweet spot. Use a browser aim trainer for warm-up to prime your motor patterns before ranked play. If you want to go deeper, KovaaK\'s or Aim Lab give you deliberate skill work with scenario libraries built around your specific game and aim type. Run a Voltaic benchmark to identify your weakest category, then target that specifically instead of grinding general scenarios.',
-        'Not sure which tool fits your playstyle? Read our guide on [what aim trainer do pros use](/blog/what-aim-trainer-do-pros-use) to compare KovaaK\'s, Aim Lab, and free browser options side by side.',
+        'Not sure which tool fits your playstyle? The comparison above covers KovaaK\'s, Aim Lab, and free browser options side by side.',
         'Start with a baseline test. The free [aim trainer](/aim-trainer) on ToolsBracker takes 60 seconds and shows where your accuracy and target switching speed stand right now.',
       ],
     },
@@ -135,6 +179,18 @@ const post: BlogPost = {
     {
       q: 'Does sleep affect aim training results?',
       a: 'Yes, significantly. Research by Howard C. Nusbaum at the University of Chicago shows sleep is critical for motor skill consolidation: the brain encodes and generalizes motor patterns during sleep. Poor sleep after training reduces the effectiveness of aim practice regardless of how long the session was.',
+    },
+    {
+      q: 'Should you aim train before or after playing ranked?',
+      a: 'Before is generally better. Use aim training as a warm-up to activate your motor pathways before ranked. Training after a session, when you are already fatigued, produces less improvement and can reinforce habits formed during tired play.',
+    },
+    {
+      q: 'What are Voltaic benchmarks?',
+      a: 'Voltaic is a structured ranking system for aim trainers that runs from Iron to Celestial. It scores specific skills separately, including dynamic clicking, reactive tracking, and evasive switching, so you can find and target your weakest category instead of grinding general scenarios.',
+    },
+    {
+      q: "What KovaaK's scenarios do pros use?",
+      a: 'Popular clicking scenarios include "1 wall 2 targets horizontal", "Valorant small flicks", and "Wide wall 6 targets". For tracking, "Centering I 90 no strafes" and "Smoothness Training Sphere 30" are widely used in competitive routines.',
     },
   ],
   ctaText:

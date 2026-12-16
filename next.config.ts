@@ -32,6 +32,16 @@ const nextConfig: NextConfig = {
       { source: '/blog/red-green-color-blind-test', destination: '/color-blind-test', permanent: true },
       { source: '/blog/hearing-age-test', destination: '/hearing-test', permanent: true },
       { source: '/blog/mental-age-test', destination: '/mental-age-test', permanent: true },
+      // AdSense Phase 2 blog consolidation: merged posts 308 to their canonical.
+      // Aim cluster -> is-aim-training-worth-it (joins the existing
+      // does-aim-training-work redirect above).
+      { source: '/blog/how-long-to-aim-train', destination: '/blog/is-aim-training-worth-it', permanent: true },
+      { source: '/blog/what-aim-trainer-do-pros-use', destination: '/blog/is-aim-training-worth-it', permanent: true },
+      // Hearing cluster -> hearing-frequency-by-age.
+      { source: '/blog/normal-hearing-range-by-age', destination: '/blog/hearing-frequency-by-age', permanent: true },
+      // Colour-blind cluster: enchroma + for-kids fold into the tool page.
+      { source: '/blog/enchroma-color-blind-test', destination: '/color-blind-test', permanent: true },
+      { source: '/blog/color-blind-test-for-kids', destination: '/color-blind-test', permanent: true },
     ]
   },
   async headers() {

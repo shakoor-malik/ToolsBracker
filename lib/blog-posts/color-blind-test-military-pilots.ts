@@ -72,7 +72,6 @@ const post: BlogPost = {
           ],
           trailingParagraphs: [
             'Before your MEPS appointment, check your color vision with the free [color blind test](/color-blind-test) on ToolsBracker. It uses the same Ishihara method as the PIP test and gives you an accurate picture of where you stand.',
-            'If color blindness runs in your family, the [color blind test for kids](/blog/color-blind-test-for-kids) guide covers early screening options from age 4.',
           ],
         },
       ],

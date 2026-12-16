@@ -8,7 +8,7 @@ const post: BlogPost = {
   metaDescription:
     'Find out what hearing frequency range is normal at each age, why high frequencies decline first, and what sounds disappear as you get older.',
   publishDate: '2026-05-15',
-  lastModified: '2026-05-15',
+  lastModified: '2026-12-16',
   author: 'Abdul Shakoor',
   authorUrl: '/about/shakoor',
   toolLink: '/hearing-test',
@@ -89,6 +89,26 @@ const post: BlogPost = {
         'These classifications come from the [American Speech-Language-Hearing Association](https://www.asha.org/public/hearing/Noise/). Adults are screened at 25 dB HL and children at a stricter 20 dB HL, since even a slight threshold shift can affect language development. Audiologists summarize speech-frequency hearing with the Pure Tone Average (PTA), the mean of your thresholds at 500, 1,000 and 2,000 Hz, where 25 dB HL or better counts as normal.',
       ],
     },
+    {
+      heading: 'Everyday Sound Levels and the 85 dB Threshold',
+      paragraphs: [
+        'Decibels only mean something once you anchor them to familiar sounds. The table below maps everyday noise to its approximate level so you can see where the real risk starts.',
+      ],
+      table: {
+        headers: ['Sound', 'Approximate dB'],
+        rows: [
+          ['Whisper', '30 dB'],
+          ['Normal conversation', '60 dB'],
+          ['Busy restaurant', '70 dB'],
+          ['Lawnmower', '85 dB'],
+          ['Concert or nightclub', '100 to 110 dB'],
+          ['Jet engine nearby', '140 dB'],
+        ],
+      },
+      trailingParagraphs: [
+        '85 dB is the damage threshold. At or above this level, prolonged exposure causes permanent hair cell loss. A concert hits 100 to 110 dB, well past the danger zone in under two hours without ear protection, which is a large part of why noise-induced loss now shows up in younger adults.',
+      ],
+    },
   ],
   faqs: [
     {
@@ -122,6 +142,10 @@ const post: BlogPost = {
     {
       q: 'What is Pure Tone Average (PTA)?',
       a: 'Pure Tone Average is the mean of your hearing thresholds at 500, 1,000 and 2,000 Hz. Audiologists use it as a quick summary of speech-frequency hearing ability, and a PTA of 25 dB HL or better is considered normal for adults.',
+    },
+    {
+      q: 'How loud is too loud for your hearing?',
+      a: '85 dB is the damage threshold. Prolonged exposure at or above that level causes permanent hair cell loss. Normal conversation is about 60 dB and a lawnmower about 85 dB, while a concert or nightclub reaches 100 to 110 dB, loud enough to cause damage in under two hours without ear protection.',
     },
   ],
   ctaText:
