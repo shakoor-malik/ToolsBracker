@@ -31,6 +31,7 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   'typing-speed': new Date('2026-12-16'),
   'aim-trainer': new Date('2026-12-16'),
   'number-memory': new Date('2026-12-16'),
+  'microphone-test': new Date('2026-12-16'),
 }
 
 function toolLastModified(toolId: string): Date {

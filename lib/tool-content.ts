@@ -1550,20 +1550,34 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
   },
 
   'microphone-test': {
-    metaDescription: 'Microphone Test — check if your microphone works in the browser. See a live waveform and test mic sensitivity instantly. Free online mic check, no download.',
-    whatIs: 'The Microphone Test uses your browser\'s Web Audio API to activate your microphone and display a live audio waveform. It confirms your microphone is connected, picking up sound correctly, and not muted — without needing to install any software.',
+    metaDescription: 'Microphone Test: check if your microphone works in the browser. See a live input-level meter and test mic sensitivity instantly. Free online mic check, no download, nothing recorded.',
+    whatIs: 'The Microphone Test uses your browser\'s Web Audio API to read your microphone and show a live input-level meter, so you can confirm in seconds that your mic is connected, picking up sound, and not muted, with no software to install. Your audio is analysed on your own device for the meter only: nothing is recorded and nothing is sent anywhere.',
     howTo: [
       'Click "Start Test" and allow microphone access when the browser prompts',
       'Speak or make a sound near your microphone',
-      'A waveform should appear moving with your voice',
-      'If the waveform does not move, your microphone is not picking up audio',
+      'The level meter and bars should jump up as they pick up your voice',
+      'If the meter stays flat, your microphone is not being picked up',
     ],
     sections: [
       {
-        heading: 'Reading the Waveform Like an Audio Engineer',
+        heading: 'How the Test Works',
         paragraphs: [
-          'The waveform tells you more than "working or broken" if you know what to look at. Speak at normal volume and watch the peaks: they should fill a healthy portion of the display without slamming into the top and bottom edges. Peaks that flatten against the edges mean clipping, your gain is too high, and your voice will sound crunchy and distorted to everyone on the call.',
-          'Now stop talking and watch the silence. A good setup falls to a near-flat line. A constant fuzzy ribbon of activity is your noise floor: fan hum, electrical interference, or a cheap capsule self-noising. If the quiet parts of your stream or call sound like a hiss, this is where it comes from.',
+          'When you press Start, the browser asks permission to use your microphone. Allow it and the test opens the mic through the standard getUserMedia request, then feeds the live signal into the Web Audio API. It does not play your voice back and does not save it, it just measures how loud the incoming sound is, moment to moment.',
+          'That loudness is what drives the meter. The bars and the percentage track your current input level, and the peak number remembers the loudest point of the session. Press Stop and the microphone is released immediately. There is no pass or fail grade here, the meter moving with your voice is the whole result.',
+        ],
+      },
+      {
+        heading: 'Your Audio Never Leaves Your Browser',
+        paragraphs: [
+          'This matters, so here is exactly what happens to your sound. The test reads your microphone only to measure its level on your own device. It does not record audio, there is no save or download of what you say, and nothing is uploaded to any server. The moment you press Stop, or leave the page, the microphone access is closed.',
+          'The only permission involved is the live microphone access your browser grants, which you can revoke any time from the padlock icon in the address bar. If you want to confirm it yourself, open the test with your browser network tools visible: the meter moves while no audio data goes out.',
+        ],
+      },
+      {
+        heading: 'Reading the Input Level Meter',
+        paragraphs: [
+          'The meter tells you more than "working or broken" if you know what to watch. Speak at your normal volume and the bars should climb into a healthy middle-to-upper range, with your level sitting comfortably below 100%. If it pins at 100% and the peak sticks there whenever you talk, your input gain is too high and your voice will clip and sound crunchy to everyone on the call.',
+          'Now stop talking and watch the meter at rest. A good setup drops to near zero. If the bars keep flickering while you are silent, that is your noise floor: fan hum, electrical interference, or a cheap capsule self-noising. That flicker is the hiss people hear under your voice on calls, and lowering your gain or moving the mic usually helps.',
         ],
       },
       {
@@ -1575,15 +1589,28 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
             ['Built-in laptop mic', 'Works, visible noise floor, picks up keyboard'],
             ['Headset boom mic', 'Clean voice peaks, low room noise'],
             ['USB condenser', 'Tall detailed peaks, captures the whole room'],
-            ['Bluetooth headset', 'Works with slight visible delay in the waveform'],
+            ['Bluetooth headset', 'Works with slight visible delay in the meter'],
             ['Webcam mic', 'Functional but quiet, distant-sounding'],
           ],
         },
-        note: 'If the line stays flat on every mic you try, the block is almost always a browser or OS permission, not five broken microphones.',
+        note: 'If the meter stays flat on every mic you try, the block is almost always a browser or OS permission, not five broken microphones.',
+      },
+      {
+        heading: 'Troubleshooting a Mic That Will Not Register',
+        paragraphs: [
+          'If the meter stays flat, work through the causes in order, because the fix is almost never a broken mic. First, permission: click the padlock in the address bar, make sure this site is allowed to use the microphone, and reload. Second, the operating system: on Windows check Settings, Privacy, Microphone and allow browser access; on macOS check System Settings, Privacy and Security, Microphone.',
+          'If permission is fine, check the device itself. Many headset and USB mics have a physical mute switch or a muted light, and the browser often defaults to the wrong input when several are plugged in, so set your intended mic as the default in your sound settings. Finally, close any call app like Zoom, Teams or Discord that may be holding exclusive access, since on some systems only one app can use the mic at a time. Bluetooth mics also add a short delay you will see as lag in the meter, which is normal.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'The microphone access and level analysis use standard browser APIs documented by Mozilla: [MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) for the permission-gated audio stream and the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) for the input-level meter. The privacy statement above reflects what the tool does in code: it opens an analyser node to measure level and never records or transmits your audio.',
+        ],
       },
     ],
     cta: 'Thirty seconds before your next call beats finding out mid-meeting. Hit start and say something.',
-    goodScore: 'A healthy microphone shows clear waveform movement when you speak and near-silence when you stop. A flat line when speaking indicates no signal — check your mute button, cable, or system audio settings.',
+    goodScore: 'A healthy microphone makes the level meter jump clearly when you speak and fall to near zero when you stop. A flat meter while speaking means no signal is reaching the browser, so check your mute button, cable, default input device, or system audio settings.',
     tips: [
       'If your mic is not detected, check that no other app (like a video call) has exclusive access to it',
       'On Windows, check Settings > Privacy > Microphone to ensure browser access is permitted',
@@ -1592,8 +1619,8 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     faqs: [
       { q: 'Why does my microphone not work in the browser?', a: 'Common causes: browser microphone permission denied, microphone muted in OS settings, another app has exclusive device access, or a loose cable connection. Check each in order.' },
       { q: 'What microphone settings should I check if the test fails?', a: 'Check these in order: (1) Browser permission — click the lock icon in the address bar and ensure microphone is allowed. (2) OS privacy settings — Windows: Settings > Privacy > Microphone; macOS: System Settings > Privacy > Microphone. (3) Default device — ensure your intended mic is set as the default in sound settings. (4) Mute button — many USB and headset mics have a physical mute switch.' },
-      { q: 'Can I use this microphone test for any type of microphone?', a: 'Yes — USB microphones, 3.5mm microphones, headset mics, webcam mics, and built-in laptop microphones all work. The test uses the browser Web Audio API which supports any input device the OS recognizes. Bluetooth microphones may introduce latency visible in the waveform display.' },
-      { q: 'What is a healthy microphone waveform?', a: 'A healthy microphone shows sharp waveform peaks when you speak and returns close to a flat line during silence. Constant low-level noise in silence may indicate interference or a cheap capsule. Clipping (flat tops on peaks) means input gain is too high.' },
+      { q: 'Can I use this microphone test for any type of microphone?', a: 'Yes. USB microphones, 3.5mm microphones, headset mics, webcam mics, and built-in laptop microphones all work. The test uses the browser Web Audio API, which supports any input device the OS recognizes. Bluetooth microphones may introduce latency visible as lag in the level meter.' },
+      { q: 'What does a healthy microphone look like on this test?', a: 'A healthy mic makes the level meter climb clearly when you speak and drop close to zero during silence. Constant low-level movement while you are quiet points to background noise or interference, and a meter that pins at 100% means your input gain is too high and the signal is clipping.' },
     ],
     relatedTools: ['headphone-test', 'hearing-test'],
   },
