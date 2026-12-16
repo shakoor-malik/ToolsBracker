@@ -28,10 +28,18 @@ const FILTERS = [
 
 type FilterId = typeof FILTERS[number]['id']
 
+// Hide the leaderboard entirely until a tool has at least this many all-time
+// scores. A board with 0-2 entries reads as thin, unfinished content, so we
+// only surface the ranking once there is a real one to show.
+const MIN_SCORES = 3
+
 export default function LeaderboardTable({ toolId, unit, direction, userCountry }: Props) {
   const [filter, setFilter] = useState<FilterId>('all')
   const [rows, setRows] = useState<Row[]>([])
   const [loading, setLoading] = useState(true)
+  // null = still checking the all-time count; false = too few scores, hidden;
+  // true = enough scores to show. We only ever promote to true, never demote.
+  const [visible, setVisible] = useState<boolean | null>(null)
 
   const fetchRows = useCallback(async () => {
     setLoading(true)
@@ -40,7 +48,13 @@ export default function LeaderboardTable({ toolId, unit, direction, userCountry 
       if (filter === 'country' && userCountry) params.set('country', userCountry)
       const res = await fetch(`/api/scores/${toolId}?${params}`)
       const json = await res.json()
-      setRows(json.rows ?? [])
+      const fetched: Row[] = json.rows ?? []
+      setRows(fetched)
+      // The default 'all' view doubles as the visibility gate: its row count
+      // reflects the tool's all-time total (the API limit sits well above
+      // MIN_SCORES), so a tool with a real ranking is promoted and stays shown
+      // even if a narrower filter (Today / My Country) returns fewer rows.
+      if (filter === 'all') setVisible(fetched.length >= MIN_SCORES)
     } catch {
       // silent — table just stays empty
     } finally {
@@ -53,6 +67,9 @@ export default function LeaderboardTable({ toolId, unit, direction, userCountry 
     const id = setInterval(fetchRows, 60_000)
     return () => clearInterval(id)
   }, [fetchRows])
+
+  // Stay out of the page until we know the tool has a real ranking to show.
+  if (visible !== true) return null
 
   return (
     <div className="mt-8">
