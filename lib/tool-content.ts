@@ -11,8 +11,34 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click as fast as possible until time runs out',
       'Read your CPS score and rating on the result screen',
     ],
-    goodScore: 'The average person scores 6–8 CPS in this click speed test. Casual gamers typically reach 8–10 CPS. Competitive Minecraft PvP players aim for 10–14 CPS. Scores above 14 CPS are considered elite and usually require advanced techniques like jitter clicking or butterfly clicking. In a 10-second CPS test, a score of 10+ puts you in the top 25% of users.',
+    goodScore: 'The average person scores 6–8 CPS in this click speed test. Casual gamers typically reach 8–10 CPS. Competitive Minecraft PvP players aim for 10–14 CPS. Scores above 14 CPS are considered elite and usually require advanced techniques like jitter clicking or butterfly clicking. In a 10-second CPS test, breaking 10 CPS already puts you ahead of most casual players and into the trained range.',
     sections: [
+      {
+        heading: 'How the CPS Test Counts Your Clicks',
+        paragraphs: [
+          'The test is simple on the surface and precise underneath. You pick a duration, your first click on the big button starts the clock, and from that moment every click inside the button counts until the timer hits zero. The click that starts the test is not counted, so the first number you see is a real click, not a freebie.',
+          'Your score is one calculation: total counted clicks divided by the test length in seconds. Do 95 clicks in a 10 second run and you get 9.5 CPS. The result is rounded to two decimals. A longer test is harder to game with one lucky burst, which is why the 10 second run is the community standard and the one most records quote.',
+          'Only clicks on the target area are counted. Clicks outside the button, keyboard presses, and anything after the timer ends do nothing to your score. Auto-clicker software can push the number as high as you want, but that is not a click speed, it is a setting, so ignore any "100 CPS" screenshot that came from a macro.',
+        ],
+      },
+      {
+        heading: 'CPS Benchmarks: Where You Rank',
+        paragraphs: [
+          'There is no official, peer-reviewed average for clicks per second the way there is for reaction time, so treat these bands as community conventions rather than lab data. They line up with the rating this tool shows you at the end of a run, and with the one hard number that is officially verified: the world record.',
+        ],
+        table: {
+          caption: 'CPS tiers on a 10-second test',
+          headers: ['CPS (10-second test)', 'Tier', 'What it means'],
+          rows: [
+            ['Under 4', 'Keep practicing', 'Below most first-try results'],
+            ['4 to 7', 'Average', 'Where most people land on a first attempt'],
+            ['7 to 10', 'Good', 'Regular gamers, clean standard clicking'],
+            ['10 to 14', 'Amazing', 'Competitive and trained, often jitter clicking'],
+            ['14 and up', 'Godlike', 'Elite, usually butterfly or jitter technique'],
+          ],
+        },
+        note: 'The fastest officially verified human pace is 12.67 CPS, from the Guinness World Record of 760 mouse clicks in 60 seconds set by Yiğit "Yigox" Arslan in Istanbul on 10 February 2026. Over a short 10 second burst, trained clickers can beat that average rate, which is why short-test numbers run higher than the 60 second record. Sources are listed at the end of this page.',
+      },
       {
         heading: 'How to Click Faster',
         paragraphs: [
@@ -46,6 +72,29 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
         ],
         note: 'Going from 4-5 CPS up to 8-10 CPS takes roughly 3 to 4 weeks of structured practice, 12-14 CPS takes 6 to 8 weeks, and a consistent 15+ CPS with butterfly clicking takes 8 to 12 weeks.',
       },
+      {
+        heading: 'Mouse and System Settings That Change Your Score',
+        paragraphs: [
+          'Two people with the same finger speed can post different CPS, because the hardware between the click and the counter is not equal. The biggest factor is the mouse switch. A light, crisp switch resets fast and needs less force per click, so your finger spends less time holding the button down. A stiff, mushy switch adds a few milliseconds to every click, and across a 10 second test that adds up fast.',
+          'Polling rate decides how often the mouse reports to your PC. A 1000 Hz gaming mouse checks every millisecond, so quick clicks are far less likely to be dropped or merged than on a 125 Hz office mouse. Debounce time matters too: a high debounce setting can swallow very fast taps, so if your mouse has software, set debounce as low as it will go without producing accidental double clicks.',
+          'Two software settings hurt more than people expect. Turn off Enhance Pointer Precision in Windows mouse settings so cursor behaviour stays predictable, and keep hardware acceleration on in your browser so clicks are not dropped while the page is busy. A clean mouse pad and a dry fingertip round it out, especially for drag clicking, where surface grip is the whole technique.',
+        ],
+      },
+      {
+        heading: 'What a CPS Score Does Not Tell You',
+        paragraphs: [
+          'A high CPS is one narrow skill: how fast one finger can repeat a press. It says nothing about your aim, your reaction time, or your accuracy under pressure, which is why a pro FPS player can post a middling CPS and still outclass a fast clicker in a real duel. If you care about game performance, pair this with the [reaction time test](/reaction-time) and [aim trainer](/aim-trainer) rather than chasing clicks alone.',
+          'Scores also differ between devices, browsers and sites, so do not compare your laptop trackpad run to a friend\'s result on a gaming mouse and call it fair. Even on the same machine, a cold start reads lower than a warmed-up hand. Treat your own best on your own setup as the number that matters, and use the personal best this tool saves to track real progress instead of one lucky run.',
+          'Finally, the test measures a burst, not stamina. Your 10 second rate will always beat your 60 or 100 second rate, because the small muscles in your finger fatigue quickly. That drop-off is normal, and it is exactly why the world record is measured over a full minute rather than a 5 second sprint.',
+        ],
+      },
+      {
+        heading: 'Sources',
+        paragraphs: [
+          'The world record figure comes from [Guinness World Records](https://www.guinnessworldrecords.com), most mouse clicks in one minute. The plateau physiology draws on the established motor-control principle of reciprocal inhibition, where the opposing (antagonist) muscle resists the working (agonist) muscle as a movement speeds up. Mouse polling-rate and debounce behaviour reference standard gaming-mouse manufacturer specifications, such as 1000 Hz USB polling and adjustable debounce windows.',
+        ],
+        note: 'Benchmark bands reflect widely used community conventions and this tool\'s own rating thresholds, not a peer-reviewed dataset. The only officially verified number on this page is the Guinness World Record.',
+      },
     ],
     tips: [
       'Warm up your fingers before the CPS test — 30 seconds of light stretching reduces stiffness',
@@ -58,7 +107,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       { q: 'What is the world record CPS?', a: 'The Guinness World Record for most mouse clicks in 60 seconds is 760 clicks, which averages 12.67 CPS, set by Yiğit "Yigox" Arslan in Istanbul in 2026. Higher numbers claimed online usually come from auto-clicker software or exploits and do not count in legitimate tests.' },
       { q: 'Does a better mouse improve CPS?', a: 'Yes. A gaming mouse with a 1000 Hz polling rate and a light trigger weight allows clicks to register faster and more consistently than a standard office mouse.' },
       { q: 'What clicking technique gives the highest CPS?', a: 'Butterfly clicking (alternating two fingers on one button) produces the highest CPS for most people, often reaching 15–20 CPS. Our [butterfly clicking guide](/blog/how-to-butterfly-click) covers the full technique step by step. Drag clicking can also produce very high numbers but stresses the mouse hardware.' },
-      { q: 'Is this CPS test accurate?', a: 'Yes. The test uses the browser\'s performance.now() API which has sub-millisecond precision. Results may vary slightly by browser but are reliable for benchmarking.' },
+      { q: 'Is this CPS test accurate?', a: 'Yes. The test counts every click on the target during your chosen time window, then divides total clicks by the test length in seconds. Because the longer runs average out lucky bursts, the 10, 30 and 60 second tests give the most reliable read on your real click speed. Results can vary slightly between browsers and mice.' },
       { q: 'CPS test vs click speed test — are they the same?', a: 'Yes. CPS test and click speed test refer to the same thing: a tool that counts how many mouse clicks you make per second. "CPS" (Clicks Per Second) is simply the unit of measurement used to express your click speed.' },
       { q: 'Why does CPS matter in Minecraft PvP?', a: 'In Minecraft\'s combat system, a higher CPS means more hits registered per second, giving you a damage and knockback advantage over opponents who click slower. Most servers allow up to 20 CPS before triggering anti-cheat systems.' },
       { q: 'What is the Kohi click test?', a: 'The Kohi click test is a CPS test that originated on the Kohi Minecraft server, one of the most popular competitive PvP servers. Players used it to practice fast clicking for combat. The Kohi format is a 10-second test — the same format used here on ToolsBracker. If someone tells you to "take the Kohi test", this is it.' },

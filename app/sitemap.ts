@@ -25,6 +25,9 @@ const REFRESHED_TOOL_DATES: Record<string, Date> = {
   '2048-game': new Date('2026-06-21'),
   'scroll-speed': new Date('2026-06-21'),
   'keyboard-test': new Date('2026-06-21'),
+  // Phase 3 content quality pass: full template (methodology, sourced benchmarks,
+  // hardware, limitations, sources) — 2026-12-16
+  'cps-test': new Date('2026-12-16'),
 }
 
 function toolLastModified(toolId: string): Date {
