@@ -6,8 +6,12 @@ import FAQ from '@/components/ui/FAQ'
 import Footer from '@/components/ui/Footer'
 import BlogPreview from '@/components/ui/BlogPreview'
 import ToolsGrid from '@/components/ui/ToolsGrid'
-import { TOOLS } from '@/lib/constants'
+import { TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import { HOMEPAGE_FAQS } from '@/lib/homepage-faqs'
+
+// Only list tools that are actually indexable; the noindexed games stay live
+// for direct visitors but must not be promoted in structured data.
+const LISTED_TOOLS = TOOLS.filter((tool) => !NOINDEX_TOOLS.has(tool.id))
 
 export const metadata: Metadata = {
   title: 'Free CPS Test, Reaction Time Test & 33 Gaming Tools',
@@ -62,8 +66,8 @@ const itemListJsonLd = {
   '@type': 'ItemList',
   name: 'ToolsBracker — All Free Online Tests',
   url: 'https://toolsbracker.com',
-  numberOfItems: TOOLS.length,
-  itemListElement: TOOLS.map((tool, index) => ({
+  numberOfItems: LISTED_TOOLS.length,
+  itemListElement: LISTED_TOOLS.map((tool, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: tool.name,

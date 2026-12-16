@@ -1,6 +1,11 @@
 import CategoryFilter from './CategoryFilter'
 import ToolCard from './ToolCard'
-import { TOOLS } from '@/lib/constants'
+import { TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
+
+// Noindexed tools stay live for direct visitors but must not be promoted on the
+// homepage grid. Everything below derives from this listed set, so the card
+// count can never drift from the cards actually shown.
+const LISTED_TOOLS = TOOLS.filter(t => !NOINDEX_TOOLS.has(t.id))
 
 const CATEGORY_DISPLAY: Record<string, string> = {
   click: 'Click Speed Tests',
@@ -16,11 +21,11 @@ const CATEGORY_DISPLAY: Record<string, string> = {
 const CATEGORY_ORDER = ['click', 'reaction', 'keyboard', 'memory', 'vision', 'audio', 'games', 'fun']
 
 const TOOL_INDEX: Record<string, number> = {}
-TOOLS.forEach((t, i) => { TOOL_INDEX[t.id] = i })
+LISTED_TOOLS.forEach((t, i) => { TOOL_INDEX[t.id] = i })
 
 const CATEGORY_COUNTS: Record<string, number> = {}
 CATEGORY_ORDER.forEach(cat => {
-  CATEGORY_COUNTS[cat] = TOOLS.filter(t => t.category === cat).length
+  CATEGORY_COUNTS[cat] = LISTED_TOOLS.filter(t => t.category === cat).length
 })
 
 export default function ToolsGrid() {
@@ -28,7 +33,7 @@ export default function ToolsGrid() {
     .map(cat => ({
       category: cat,
       label: CATEGORY_DISPLAY[cat],
-      tools: TOOLS.filter(t => t.category === cat),
+      tools: LISTED_TOOLS.filter(t => t.category === cat),
     }))
     .filter(g => g.tools.length > 0)
 
@@ -45,11 +50,11 @@ export default function ToolsGrid() {
           </h2>
         </div>
         <div className="text-sm font-medium text-[#4a5568] bg-[#f8f9ff] border border-[#e2e8f0] px-4 py-1.5 rounded-full">
-          <span id="tool-count" className="text-[#4338ca] font-bold">{TOOLS.length}</span> tests available
+          <span id="tool-count" className="text-[#4338ca] font-bold">{LISTED_TOOLS.length}</span> tests available
         </div>
       </div>
 
-      <CategoryFilter counts={CATEGORY_COUNTS} total={TOOLS.length} />
+      <CategoryFilter counts={CATEGORY_COUNTS} total={LISTED_TOOLS.length} />
 
       <div id="tools-grid" className="space-y-10">
         {groups.map(group => (

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Tool } from '@/lib/types'
 import type { ToolContent } from '@/lib/types'
-import { TOOLS } from '@/lib/constants'
+import { TOOLS, NOINDEX_TOOLS } from '@/lib/constants'
 import AChampsTipBox from '@/components/ui/AChampsTipBox'
 
 interface Props {
@@ -30,8 +30,10 @@ export function parseInlineLinks(text: string): ReactNode {
 }
 
 export default function ToolContentBlock({ tool, content }: Props) {
+  // Never promote a noindexed tool from an indexable page's "Also Try" block.
   const relatedToolObjects = content.relatedTools
-    ?.map(id => TOOLS.find(t => t.id === id))
+    ?.filter(id => !NOINDEX_TOOLS.has(id))
+    .map(id => TOOLS.find(t => t.id === id))
     .filter(Boolean) as Tool[] | undefined
 
   return (

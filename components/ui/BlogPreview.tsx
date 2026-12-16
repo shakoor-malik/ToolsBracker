@@ -4,6 +4,7 @@ import { BLOG_POSTS } from '@/lib/blog-posts'
 
 export default function BlogPreview() {
   const posts = [...BLOG_POSTS]
+    .filter((p) => !p.noIndex)
     .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
     .slice(0, 3)
 
