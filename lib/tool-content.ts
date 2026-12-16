@@ -121,7 +121,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       'Click from the wrist, not the full arm — smaller movement = faster repeat rate',
     ],
     faqs: [
-      { q: 'What is a good CPS score?', a: 'For casual players, 6–8 CPS is normal. Competitive gamers aim for 10–14 CPS. Anything above 14 CPS in a fair click speed test is elite-level and usually involves jitter or butterfly clicking.' },
+      { q: 'What is a good CPS score?', a: 'Most players land in the 4–7 CPS Average band on a first try. Reach 7–10 and you are in Good territory. Competitive gamers aim for 10–14 CPS, and anything above 14 CPS in a fair click speed test is elite-level, usually involving jitter or butterfly clicking.' },
       { q: 'What is the world record CPS?', a: 'The Guinness World Record for most mouse clicks in 60 seconds is 760 clicks, which averages 12.67 CPS, set by Yiğit "Yigox" Arslan in Istanbul in 2026. Higher numbers claimed online usually come from auto-clicker software or exploits and do not count in legitimate tests.' },
       { q: 'Does a better mouse improve CPS?', a: 'Yes. A gaming mouse with a 1000 Hz polling rate and a light trigger weight allows clicks to register faster and more consistently than a standard office mouse.' },
       { q: 'What clicking technique gives the highest CPS?', a: 'Butterfly clicking (alternating two fingers on one button) produces the highest CPS for most people, often reaching 15–20 CPS. Our [butterfly clicking guide](/blog/how-to-butterfly-click) covers the full technique step by step. Drag clicking can also produce very high numbers but stresses the mouse hardware.' },
