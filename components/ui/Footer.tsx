@@ -26,12 +26,12 @@ export default function Footer({ locale = 'en' }: FooterProps) {
         { label: 'Memory Test', href: '/number-memory' },
       ]
 
+  // Only the four indexed hubs (vision/audio/fun are noindexed in AdSense Phase 2).
   const categories = [
     { label: isEs ? 'Pruebas de Clic' : 'Click Tests', href: '/click-tests' },
     { label: isEs ? 'Pruebas de Reacción' : 'Reaction Tests', href: '/reaction-tests' },
     { label: isEs ? 'Pruebas de Memoria' : 'Memory Tests', href: '/memory-tests' },
     { label: isEs ? 'Pruebas de Escritura' : 'Typing Tests', href: '/typing-tests' },
-    { label: isEs ? 'Pruebas de Visión' : 'Vision Tests', href: '/vision-tests' },
   ]
 
   return (
@@ -58,16 +58,19 @@ export default function Footer({ locale = 'en' }: FooterProps) {
                 ? 'Herramientas gratuitas para jugadores. Sin descarga, sin registro.'
                 : 'Free browser tools for gamers. No download, no sign-up, no limits.'}
             </p>
-            {/* Language switcher */}
-            <a
-              href={isEs ? '/' : '/es'}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#667eea] hover:text-[#764ba2] transition-colors w-fit"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              {isEs ? 'View site in English' : 'Ver sitio en Español'}
-            </a>
+            {/* Language switcher — Spanish→English only; the English site does
+                not promote the paused /es section (AdSense Phase 2). */}
+            {isEs && (
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#667eea] hover:text-[#764ba2] transition-colors w-fit"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                View site in English
+              </Link>
+            )}
           </div>
 
           {/* Popular tools */}

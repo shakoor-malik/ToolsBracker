@@ -86,12 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: 'https://toolsbracker.com/es',
-      lastModified: TOP_TOOL_DATE,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
       url: 'https://toolsbracker.com/blog',
       lastModified: latestBlogDate,
       changeFrequency: 'weekly' as const,

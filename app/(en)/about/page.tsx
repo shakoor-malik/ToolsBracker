@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '33+', label: 'Free tools' },
+  { value: 'Free', label: 'Every tool' },
   { value: '0', label: 'Sign-ups required' },
   { value: '0 bytes', label: 'Data we collect from tests' },
   { value: '100%', label: 'Free, forever' },
@@ -52,7 +52,7 @@ export default function AboutPage() {
               Built for Precision. Designed for Gamers.
             </h1>
             <p className="text-[#4a5568] text-lg leading-relaxed max-w-[640px]">
-              ToolsBracker is a free browser-based platform with 33+ gaming benchmarks. The goal has always been simple: give every player a number they can trust, the moment they ask for it.
+              ToolsBracker is a free browser-based platform of gaming benchmarks. The goal has always been simple: give every player a number they can trust, the moment they ask for it.
             </p>
           </div>
         </section>
@@ -188,7 +188,7 @@ export default function AboutPage() {
             <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               Ready to test your limits?
             </h2>
-            <p className="text-white/80 mb-6">33 free tools. No signup. Instant results.</p>
+            <p className="text-white/80 mb-6">Free tools. No signup. Instant results.</p>
             <Link
               href="/#tools"
               className="inline-block bg-white text-[#667eea] font-bold text-sm uppercase tracking-wider px-8 py-3 rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 transition-all"

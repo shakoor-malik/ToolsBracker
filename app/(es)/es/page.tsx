@@ -6,22 +6,21 @@ import { TOOLS, CATEGORIES, ES_INDEXED_TOOLS } from '@/lib/constants'
 import { TOOL_DESCS_ES as TOOL_DESCS_LIB } from '@/lib/tool-content-es'
 
 export const metadata: Metadata = {
-  title: 'ToolsBracker — 33 Pruebas Gratuitas de Velocidad y Habilidad',
-  description: 'Pon a prueba tus habilidades con 33 herramientas gratuitas: CPS test, tiempo de reacción, velocidad de escritura, entrenador de puntería y más. Sin descarga, sin registro.',
+  title: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
+  description: 'Pon a prueba tus habilidades con herramientas gratuitas: CPS test, tiempo de reacción, velocidad de escritura, entrenador de puntería y más. Sin descarga, sin registro.',
+  // Spanish is paused for search during the AdSense fix (owner decision,
+  // Phase 2). The page stays live for direct visitors but is noindex, follow
+  // and out of the hreflang cluster.
+  robots: { index: false, follow: true },
   alternates: {
     canonical: 'https://toolsbracker.com/es',
-    languages: {
-      'en': 'https://toolsbracker.com',
-      'es': 'https://toolsbracker.com/es',
-      'x-default': 'https://toolsbracker.com',
-    },
   },
   openGraph: {
     type: 'website',
     locale: 'es_ES',
     url: 'https://toolsbracker.com/es',
-    title: 'ToolsBracker — 33 Pruebas Gratuitas de Velocidad y Habilidad',
-    description: 'Pon a prueba tus habilidades con 33 herramientas gratuitas. Sin descarga, sin registro.',
+    title: 'ToolsBracker — Pruebas Gratuitas de Velocidad y Habilidad',
+    description: 'Pon a prueba tus habilidades con herramientas gratuitas. Sin descarga, sin registro.',
     siteName: 'ToolsBracker',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
@@ -94,7 +93,7 @@ const faqJsonLd = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: '¿Qué es un CPS test?', acceptedAnswer: { '@type': 'Answer', text: 'Un CPS test (Clics Por Segundo) mide cuántas veces puedes hacer clic con el ratón dentro de un período de tiempo establecido.' } },
-    { '@type': 'Question', name: '¿Son gratuitas estas herramientas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, las 33 herramientas de ToolsBracker son completamente gratuitas para siempre.' } },
+    { '@type': 'Question', name: '¿Son gratuitas estas herramientas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, todas las herramientas de ToolsBracker son completamente gratuitas para siempre.' } },
     { '@type': 'Question', name: '¿Necesito crear una cuenta?', acceptedAnswer: { '@type': 'Answer', text: 'No. Abre la página, elige una herramienta y empieza a hacer pruebas de inmediato.' } },
   ],
 }
@@ -111,14 +110,14 @@ export default function SpanishHomePage() {
           <div className="max-w-[1300px] mx-auto px-6 md:px-8 py-16 md:py-24 text-center relative z-10">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
-              33 herramientas activas
+              Herramientas activas
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-5 leading-[1.1]" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               Pon a Prueba<br />
               <span className="text-yellow-300">tus Habilidades</span>
             </h1>
             <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-8">
-              33 herramientas gratuitas en el navegador: velocidad de clic, tiempo de reacción, velocidad de escritura, memoria y más. Sin descarga, sin registro, resultados instantáneos.
+              Herramientas gratuitas en el navegador: velocidad de clic, tiempo de reacción, velocidad de escritura, memoria y más. Sin descarga, sin registro, resultados instantáneos.
             </p>
             <a
               href="#herramientas"

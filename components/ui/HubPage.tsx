@@ -2,7 +2,7 @@
 import Header from '@/components/ui/Header'
 import Footer from '@/components/ui/Footer'
 import ToolCard from '@/components/ui/ToolCard'
-import { TOOLS, CATEGORY_HUB_MAP } from '@/lib/constants'
+import { TOOLS, CATEGORY_HUB_MAP, NOINDEX_TOOLS } from '@/lib/constants'
 
 interface Props {
   categoryId: string
@@ -12,7 +12,9 @@ export default function HubPage({ categoryId }: Props) {
   const hub = CATEGORY_HUB_MAP[categoryId]
   if (!hub) return null
 
-  const tools = TOOLS.filter((t) => t.category === categoryId)
+  // Never promote a noindexed tool from a hub (incl. indexed hubs like reaction
+  // and memory, which must not card-link whack-a-mole or mental-age-test).
+  const tools = TOOLS.filter((t) => t.category === categoryId && !NOINDEX_TOOLS.has(t.id))
   const appCategory = categoryId === 'vision' || categoryId === 'audio' ? 'UtilitiesApplication' : 'GameApplication'
 
   const collectionSchema = {

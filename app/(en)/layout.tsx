@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: '%s | ToolsBracker',
   },
   description:
-    'Free browser-based tools to test click speed (CPS), reaction time, typing speed (WPM), memory, aim, and more. 33+ tests, no signup required.',
+    'Free browser-based tools to test click speed (CPS), reaction time, typing speed (WPM), memory, aim, and more. No signup required.',
   keywords: [
     'cps test',
     'click speed test',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     url: 'https://toolsbracker.com',
     title: 'ToolsBracker: Free Online Speed & Skill Tests',
     description:
-      'Test your click speed, reaction time, typing, memory and more. 33+ free browser tools.',
+      'Test your click speed, reaction time, typing, memory and more. Free gaming benchmark tools.',
     siteName: 'ToolsBracker',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ToolsBracker: Free Online Speed & Skill Tests' }],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@toolsbracker',
     title: 'ToolsBracker: Free Online Speed & Skill Tests',
-    description: 'Test your click speed, reaction time, typing speed and more. 33+ free tools.',
+    description: 'Test your click speed, reaction time, typing speed and more. Free gaming benchmark tools.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -64,7 +64,6 @@ export const metadata: Metadata = {
     canonical: 'https://toolsbracker.com',
     languages: {
       'en': 'https://toolsbracker.com',
-      'es': 'https://toolsbracker.com/es',
       'x-default': 'https://toolsbracker.com',
     },
   },
@@ -113,7 +112,7 @@ const siteJsonLd = {
       '@id': 'https://toolsbracker.com/#website',
       name: 'ToolsBracker',
       url: 'https://toolsbracker.com',
-      description: '33 free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
+      description: 'Free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
       publisher: { '@id': 'https://toolsbracker.com/#organization' },
     },
   ],

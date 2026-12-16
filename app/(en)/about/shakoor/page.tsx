@@ -5,7 +5,7 @@ import Footer from '@/components/ui/Footer'
 
 export const metadata: Metadata = {
   title: 'About Shakoor | ToolsBracker Founder',
-  description: 'Abdul Shakoor is the founder of ToolsBracker, a free gaming benchmark tool site with 33 tools built in Next.js.',
+  description: 'Abdul Shakoor is the founder of ToolsBracker, a free gaming benchmark tool site built in Next.js.',
   alternates: { canonical: 'https://toolsbracker.com/about/shakoor' },
   robots: { index: true, follow: true },
 }
@@ -107,7 +107,7 @@ export default function ShakoorPage() {
             </h2>
             <div className="p-6 bg-[#f8f9ff] rounded-2xl border-l-4 border-[#667eea] mb-6">
               <p className="text-[#1a1a2e] text-lg leading-relaxed">
-                Abdul Shakoor built ToolsBracker because he got tired of reaction time sites rounding 213ms to 200ms. He wanted numbers a gamer could actually trust, so he built 33 browser-based benchmark tools from scratch. The tools, the design, the content, and the ongoing improvements: that&apos;s all him.
+                Abdul Shakoor built ToolsBracker because he got tired of reaction time sites rounding 213ms to 200ms. He wanted numbers a gamer could actually trust, so he built browser-based benchmark tools from scratch. The tools, the design, the content, and the ongoing improvements: that&apos;s all him.
               </p>
             </div>
             <p className="text-[#4a5568] leading-relaxed mb-4">
@@ -140,7 +140,7 @@ export default function ShakoorPage() {
             <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
               Try the tools
             </h2>
-            <p className="text-white/80 mb-6">33 free browser benchmarks. No signup, instant results.</p>
+            <p className="text-white/80 mb-6">Free browser benchmarks. No signup, instant results.</p>
             <Link
               href="/#tools"
               className="inline-block bg-white text-[#667eea] font-bold text-sm uppercase tracking-wider px-8 py-3 rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 transition-all"

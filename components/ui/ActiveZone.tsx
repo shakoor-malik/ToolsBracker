@@ -166,7 +166,7 @@ export default function ActiveZone({ activeTool, onClose }: ActiveZoneProps) {
                     <span className="text-[#667eea]">↓</span> Pick a tool below to start
                   </h2>
                   <p className="text-sm text-[#4a5568] max-w-md mx-auto leading-relaxed">
-                    Choose any of the 33 tests — it loads right here with no page reload. Beat your record, then screenshot it.
+                    Choose any test and it loads right here with no page reload. Beat your record, then screenshot it.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 justify-center mt-2">

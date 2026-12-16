@@ -32,7 +32,7 @@ export default function Hero() {
 
           <p className="text-[17px] leading-relaxed text-[#4a5568] max-w-[520px] mb-8">
             Test your clicks per second, reaction time, WPM, aim accuracy and more.
-            33 free browser tools built for gamers. No download, no signup, open and play instantly.
+            Free browser tools built for gamers. No download, no signup, open and play instantly.
           </p>
 
           {/* CTAs */}
@@ -50,7 +50,7 @@ export default function Hero() {
               href="#tools"
               className="inline-flex items-center gap-2 bg-white text-[#1a1a2e] font-semibold text-sm px-6 py-3.5 rounded-xl border-[1.5px] border-[#cbd5e0] shadow-sm hover:border-[#667eea] hover:text-[#667eea] hover:bg-[#f8f9ff] hover:-translate-y-0.5 transition-all"
             >
-              Browse 33 Tools
+              Browse All Tools
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>
@@ -60,7 +60,7 @@ export default function Hero() {
           {/* Stats strip */}
           <div className="flex flex-wrap items-stretch bg-[#f8f9ff] border border-[#e2e8f0] rounded-2xl overflow-hidden shadow-sm max-w-[600px]">
             {[
-              { num: '33', unit: '+', label: 'Free Tools' },
+              { num: 'No', unit: '', label: 'Download' },
               { num: 'Instant', unit: '', label: 'Sub-100ms response' },
               { num: '100', unit: '%', label: 'Free Forever' },
               { num: '0', unit: '', label: 'Sign-ups' },

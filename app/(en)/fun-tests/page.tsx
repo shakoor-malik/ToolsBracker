@@ -7,6 +7,9 @@ const hub = CATEGORY_HUB_MAP['fun']
 export const metadata: Metadata = {
   title: hub.h1,
   description: hub.metaDescription,
+  // Kept live for users but noindexed (owner decision, AdSense Phase 2):
+  // thin hub that mostly repeats the tool descriptions.
+  robots: { index: false, follow: true },
   alternates: { canonical: `https://toolsbracker.com/${hub.slug}` },
   openGraph: {
     type: 'website',

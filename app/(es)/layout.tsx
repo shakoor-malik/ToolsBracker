@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: '%s | ToolsBracker',
   },
   description:
-    'Herramientas gratuitas en el navegador para probar velocidad de clic, tiempo de reacción, velocidad de escritura, memoria y más. 33+ pruebas, sin registro.',
+    'Herramientas gratuitas en el navegador para probar velocidad de clic, tiempo de reacción, velocidad de escritura, memoria y más. Sin registro.',
   authors: [{ name: 'ToolsBracker' }],
   creator: 'ToolsBracker',
   openGraph: {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     url: 'https://toolsbracker.com/es',
     title: 'ToolsBracker: Pruebas Gratuitas de Velocidad y Habilidad',
     description:
-      'Prueba tu velocidad de clic, tiempo de reacción, escritura, memoria y más. 33+ herramientas gratuitas.',
+      'Prueba tu velocidad de clic, tiempo de reacción, escritura, memoria y más. Herramientas gratuitas.',
     siteName: 'ToolsBracker',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
@@ -41,21 +41,22 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@toolsbracker',
     title: 'ToolsBracker: Pruebas Gratuitas de Velocidad y Habilidad',
-    description: 'Prueba tu velocidad de clic, tiempo de reacción, velocidad de escritura y más. 33+ herramientas gratis.',
+    description: 'Prueba tu velocidad de clic, tiempo de reacción, velocidad de escritura y más. Herramientas gratis.',
     images: ['/og-image.png'],
   },
   alternates: {
     canonical: 'https://toolsbracker.com/es',
     languages: {
       'en': 'https://toolsbracker.com',
-      'es': 'https://toolsbracker.com/es',
       'x-default': 'https://toolsbracker.com',
     },
   },
+  // Spanish is paused for search during the AdSense fix (owner decision,
+  // Phase 2). Default every /es page to noindex, follow; pages stay live.
   robots: {
-    index: true,
+    index: false,
     follow: true,
-    googleBot: { index: true, follow: true, 'max-snippet': -1 },
+    googleBot: { index: false, follow: true, 'max-snippet': -1 },
   },
   verification: {
     google: 'dOTmQ3iI_brDTcydZUSeav1foQb6cL44-a1mKS0LN9A',

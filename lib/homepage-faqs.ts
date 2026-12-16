@@ -22,7 +22,7 @@ export const HOMEPAGE_FAQS: HomepageFaq[] = [
   },
   {
     q: 'Are these tools free?',
-    a: 'Yes, all 33 tools on ToolsBracker are completely free to use forever. No hidden costs, no premium tier, and no ads that block usage.',
+    a: 'Yes, all tools on ToolsBracker are completely free to use forever. No hidden costs, no premium tier, and no ads that block usage.',
   },
   {
     q: 'Do I need to create an account?',

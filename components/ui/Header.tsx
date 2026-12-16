@@ -136,20 +136,23 @@ export default function Header({ locale = 'en' }: HeaderProps) {
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#4a5568]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot" />
-            33 {isEs ? 'herramientas activas' : 'tools live'}
+            {isEs ? 'Herramientas activas' : 'Tools live'}
           </div>
 
-          {/* Language switcher */}
-          <a
-            href={langHref}
-            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] hover:text-[#667eea] px-2.5 py-1.5 rounded-lg border border-[#e2e8f0] hover:border-[#667eea] transition-colors"
-            aria-label={isEs ? 'Switch to English' : 'Cambiar a español'}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            {isEs ? 'English' : 'ES'}
-          </a>
+          {/* Language switcher — only the Spanish→English direction. The English
+              site does not promote the paused /es section (AdSense Phase 2). */}
+          {isEs && (
+            <a
+              href={langHref}
+              className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] hover:text-[#667eea] px-2.5 py-1.5 rounded-lg border border-[#e2e8f0] hover:border-[#667eea] transition-colors"
+              aria-label="Switch to English"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              English
+            </a>
+          )}
 
           <ThemeToggle />
 

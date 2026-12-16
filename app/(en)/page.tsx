@@ -14,13 +14,12 @@ import { HOMEPAGE_FAQS } from '@/lib/homepage-faqs'
 const LISTED_TOOLS = TOOLS.filter((tool) => !NOINDEX_TOOLS.has(tool.id))
 
 export const metadata: Metadata = {
-  title: 'Free CPS Test, Reaction Time Test & 33 Gaming Tools',
-  description: 'Test your reaction time, CPS, typing speed, aim, and color vision for free. 33 gaming benchmark tools, instant results, no signup needed. How fast are you?',
+  title: 'Free CPS Test, Reaction Time Test & Gaming Tools',
+  description: 'Test your reaction time, CPS, typing speed, aim, and color vision for free. Gaming benchmark tools, instant results, no signup needed. How fast are you?',
   alternates: {
     canonical: 'https://toolsbracker.com',
     languages: {
       'en': 'https://toolsbracker.com',
-      'es': 'https://toolsbracker.com/es',
       'x-default': 'https://toolsbracker.com',
     },
   },
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://toolsbracker.com',
     title: 'ToolsBracker — Free Gaming Benchmark Tools',
-    description: 'Test your reaction time, CPS, typing speed, aim, and color vision for free. 33 gaming benchmark tools, instant results, no signup needed. How fast are you?',
+    description: 'Test your reaction time, CPS, typing speed, aim, and color vision for free. Gaming benchmark tools, instant results, no signup needed. How fast are you?',
     siteName: 'ToolsBracker',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
@@ -39,7 +38,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'ToolsBracker',
   url: 'https://toolsbracker.com',
-  description: '33 free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
+  description: 'Free browser-based gaming benchmark tools. Test your CPS, reaction time, typing speed, aim, color vision, and more. No signup, no download.',
   applicationCategory: 'GameApplication',
   operatingSystem: 'Web Browser',
   offers: {

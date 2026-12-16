@@ -152,33 +152,42 @@ export const CATEGORY_HUB_MAP: Record<string, CategoryHub> = Object.fromEntries(
   CATEGORY_HUBS.map((h) => [h.id, h])
 )
 
-// Hubs that are indexed and linked in nav/sitemap. The mini-games (games) hub is
-// kept live for users but noindexed, so it is excluded here (Part A: only coreball
-// stays indexable and it now lives under Fun Tests).
-export const INDEXED_CATEGORY_HUBS: CategoryHub[] = CATEGORY_HUBS.filter((h) => h.id !== 'games')
+// Hubs that are indexed and linked in nav/sitemap. Only the four hubs that carry
+// unique, category-specific guidance stay indexed (owner decision, AdSense
+// Phase 2). vision/audio/fun joined mini-games as noindexed, follow.
+const INDEXED_HUB_IDS = ['click', 'reaction', 'keyboard', 'memory']
+export const INDEXED_CATEGORY_HUBS: CategoryHub[] = CATEGORY_HUBS.filter((h) => INDEXED_HUB_IDS.includes(h.id))
 
-// Spanish tool pages with full-length translated content. All other /es/ tool
-// pages carry only a short summary and are noindexed until they reach parity.
-export const ES_INDEXED_TOOLS = new Set([
-  'cps-test',
-  'reaction-time',
-  'typing-speed',
-  'aim-trainer',
-  'number-memory',
-])
+// Spanish is paused for search during the AdSense fix (owner decision, Phase 2):
+// 0 impressions in 3 months and partial translations. Every /es page stays live
+// for direct visitors but is noindex, follow, out of the sitemap, and out of the
+// hreflang cluster. Empty set => no /es/<tool> page is indexable.
+export const ES_INDEXED_TOOLS = new Set<string>([])
 
-// Off-niche game tools kept live for users but noindexed (Phase 2). They are
-// excluded from the sitemap and emit robots "noindex, follow" on their page.
+// Tools kept live for users but noindexed. The original three off-niche games
+// plus the weak/thin tools the owner chose to deindex in AdSense Phase 2. They
+// are excluded from the sitemap, homepage grid, "Also Try" and ItemList, and
+// emit robots "noindex, follow" on their page. microphone-test stays indexed
+// (genuine utility, content upgrade in Phase 3).
 export const NOINDEX_TOOLS = new Set([
   '2048-game',
   'snake-game',
   'memory-match',
+  // AdSense Phase 2 — weak/thin tools:
+  'whack-a-mole',
+  'mental-age-test',
+  'color-hue-test',
+  'peripheral-vision',
+  'headphone-test',
+  'coreball',
+  'time-perception',
+  'scroll-speed',
 ])
 
 export const SITE_CONFIG: SiteConfig = {
   name: 'ToolsBracker',
   tagline: 'Test Your Skills, Beat Your Records',
-  description: 'Free online tools to test click speed, reaction time, typing speed, memory, and more. 33+ browser-based tests with no signup required.',
+  description: 'Free online tools to test click speed, reaction time, typing speed, memory, and more. Browser-based benchmarks with no signup required.',
   url: 'https://toolsbracker.com',
   ogImage: '/og-image.png',
   twitterHandle: '@toolsbracker',
