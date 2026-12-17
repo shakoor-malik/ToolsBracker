@@ -157,7 +157,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
         <div className="pt-5 border-t border-[#e2e8f0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#4a5568]">
           <span>© {year} ToolsBracker — {isEs ? 'Pon a Prueba tus Límites' : 'Test Your Limits'}</span>
           <SocialLinks />
-          <span>{isEs ? 'Hecho para jugadores · 100% gratis · Funciona sin conexión' : 'Built for gamers · 100% free · Works offline once loaded'}</span>
+          <span>{isEs ? 'Hecho para jugadores · 100% gratis · Sin registro' : 'Built for gamers · 100% free · No sign-up'}</span>
         </div>
       </div>
     </footer>

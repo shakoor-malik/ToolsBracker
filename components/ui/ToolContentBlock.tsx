@@ -186,7 +186,7 @@ export default function ToolContentBlock({ tool, content }: Props) {
         <Link href="/about/shakoor" className="text-[#667eea] hover:underline">
           Abdul Shakoor
         </Link>
-        . Every test runs locally in your browser, free with no signup.
+        . Every test runs in your browser, free with no signup; a score is stored only if you choose to submit it to a leaderboard.
       </p>
 
       {/* Back to all tools */}

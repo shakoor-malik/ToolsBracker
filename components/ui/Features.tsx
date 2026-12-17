@@ -10,13 +10,13 @@ export default function Features() {
       icon: '🔒',
       color: 'bg-[#f5f0ff] border-[#764ba2]/15',
       title: 'No Sign-up Needed',
-      desc: 'Just open the page and start testing. No account, no email, no personal data collected.',
+      desc: 'Just open the page and start testing. No account, no email, no sign-up of any kind.',
     },
     {
       icon: '📱',
       color: 'bg-[#f0f9ff] border-[#0ea5e9]/15',
       title: 'Works Everywhere',
-      desc: 'Runs on any modern desktop or mobile browser. Even works offline once loaded.',
+      desc: 'Runs on any modern desktop or mobile browser, with nothing to install.',
     },
     {
       icon: '🎯',

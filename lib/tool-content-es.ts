@@ -56,11 +56,11 @@ export const TOOL_CONTENT_ES: Record<string, ToolContent> = {
       'Clica desde la muñeca, no desde el brazo: menos movimiento significa mayor velocidad de repetición',
     ],
     faqs: [
-      { q: '¿Qué es un buen resultado en el CPS Test?', a: 'Para jugadores casuales, 6-8 CPS es normal. Los gamers competitivos buscan 10-14 CPS. Más de 14 CPS en una prueba legítima es nivel élite y generalmente implica jitter o butterfly clicking.' },
+      { q: '¿Qué es un buen resultado en el CPS Test?', a: 'Para jugadores casuales, entre 4 y 7 CPS es lo normal. Los gamers competitivos alcanzan de 7 a 10 CPS y más usando técnicas avanzadas. Por encima de unos 14 CPS en una prueba legítima es nivel élite y generalmente implica jitter o butterfly clicking.' },
       { q: '¿Cuál es el récord mundial de CPS?', a: 'El récord no oficial de CPS en un test de 10 segundos ronda los 14-16 CPS con butterfly clicking. Algunas marcas más altas usan auto-clickers, lo que no se considera válido en pruebas legítimas.' },
       { q: '¿Un ratón mejor mejora el CPS?', a: 'Sí. Un ratón gaming con tasa de sondeo de 1000 Hz y poco peso de activación permite que los clics se registren de forma más rápida y consistente que un ratón de oficina estándar.' },
       { q: '¿Qué técnica de clic da el mayor CPS?', a: 'El butterfly clicking (alternando dos dedos en el mismo botón) produce el mayor CPS para la mayoría de personas, llegando frecuentemente a 15-20 CPS. El drag clicking también puede dar números muy altos pero exige más al hardware.' },
-      { q: '¿Es preciso este CPS Test?', a: 'Sí. El test usa la API performance.now() del navegador, con precisión de submilisegundo. Los resultados pueden variar ligeramente según el navegador, pero son fiables para comparar tu rendimiento.' },
+      { q: '¿Es preciso este CPS Test?', a: 'Sí. El test cuenta cada clic durante el tiempo que elijas y divide el total de clics entre la duración en segundos. Las pruebas más largas (10, 30 y 60 segundos) dan la lectura más fiable de tu velocidad real. Los resultados pueden variar ligeramente entre navegadores y ratones.' },
       { q: '¿Por qué importa el CPS en Minecraft PvP?', a: 'En el sistema de combate de Minecraft, más CPS significa más golpes registrados por segundo, dándote ventaja en daño y retroceso sobre rivales más lentos. La mayoría de servidores permiten hasta 20 CPS antes de activar sistemas anti-trampa.' },
     ],
     relatedTools: ['jitter-click-test', 'double-click-test', 'spacebar-test', 'reaction-time'],

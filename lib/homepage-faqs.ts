@@ -26,7 +26,7 @@ export const HOMEPAGE_FAQS: HomepageFaq[] = [
   },
   {
     q: 'Do I need to create an account?',
-    a: 'No account is required. Open the page, click a tool, and start testing immediately. We do not collect personal data or require any sign-up.',
+    a: 'No account or sign-up is required. Open the page, click a tool, and start testing immediately. We use privacy-friendly analytics to understand how the site is used, as explained in our Privacy Policy, and your scores stay in your browser unless you choose to submit one to a leaderboard.',
   },
   {
     q: 'What is WPM in typing speed?',
@@ -34,7 +34,7 @@ export const HOMEPAGE_FAQS: HomepageFaq[] = [
   },
   {
     q: 'How accurate are these tests?',
-    a: 'Our tests use high-precision browser performance APIs (performance.now()) for millisecond accuracy. Results may vary slightly across devices and browsers due to hardware differences.',
+    a: 'Most tests use the browser\'s high-precision performance.now() timer for millisecond accuracy. The click-speed tests instead count your clicks over a fixed countdown and divide by the duration. Results may vary slightly across devices and browsers due to hardware differences.',
   },
   {
     q: 'Do these tools work on mobile?',

@@ -25,7 +25,7 @@ const values = [
   },
   {
     title: 'Private',
-    body: 'Your scores never leave your browser. We have no servers storing your results, because we never built any.',
+    body: 'Your scores stay on your device by default. Nothing is sent to our servers unless you choose to submit a result to a public leaderboard, and even then it is only the score, a nickname, and a country flag.',
   },
   {
     title: 'Instantaneous',
@@ -144,8 +144,9 @@ export default function AboutPage() {
               How the Tools Are Built
             </h2>
             <p className="mb-4">
-              Every timed test on this site uses the browser&apos;s <code className="text-[13px] bg-[#f8f9ff] border border-[#e2e8f0] rounded px-1.5 py-0.5">performance.now()</code> API,
-              which provides sub-millisecond timestamps independent of system clock adjustments. Click counters listen to raw input events rather than
+              Most timed tests on this site use the browser&apos;s <code className="text-[13px] bg-[#f8f9ff] border border-[#e2e8f0] rounded px-1.5 py-0.5">performance.now()</code> API,
+              which provides sub-millisecond timestamps independent of system clock adjustments. The click-speed tests work differently: they count your
+              raw clicks over a fixed countdown and divide by the duration. Click counters listen to raw input events rather than
               UI button states, so rapid inputs are not dropped. Audio tests generate tones through the Web Audio API at exact frequencies instead of
               playing compressed audio files that smear the signal.
             </p>
@@ -166,8 +167,8 @@ export default function AboutPage() {
               How the Site Stays Free
             </h2>
             <p className="mb-4">
-              ToolsBracker is supported by advertising and the occasional affiliate recommendation. Ads are served through Google AdSense and are
-              kept away from the test areas so they never interfere with timing accuracy. Some pages mention training hardware through an affiliate
+              ToolsBracker is supported by advertising and the occasional affiliate recommendation. When ads are shown they are served through Google
+              AdSense and kept away from the test areas so they never interfere with timing accuracy. Some pages mention training hardware through an affiliate
               partnership; if you buy through those links we may earn a commission at no extra cost to you, and we only place them on pages where
               the product is genuinely relevant to the skill being tested.
             </p>
