@@ -2108,3 +2108,51 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
     relatedTools: ['aim-trainer', 'reaction-time', 'cps-test', 'whack-a-mole'],
   },
 }
+
+// Real "content last changed" date for every tool, maintained here (the single
+// source of truth the sitemap reads — no invented dates, no stale fallback).
+// Each value is the date that tool's page content last genuinely changed, taken
+// from git history. When you rewrite or meaningfully edit a tool's content,
+// update its date here (see "Adding a New Tool" in CLAUDE.md).
+// Format: ISO 'YYYY-MM-DD'. Every id in TOOLS must have an entry.
+export const TOOL_CONTENT_DATES: Record<string, string> = {
+  // Phase 3/3b full-template content rewrites (Dec 2026)
+  'cps-test': '2026-12-16',
+  'reaction-time': '2026-12-16',
+  'typing-speed': '2026-12-16',
+  'aim-trainer': '2026-12-16',
+  'number-memory': '2026-12-16',
+  'microphone-test': '2026-12-16',
+  // Cross-link copy added to these two in the Phase 3 CPS-cluster pass
+  'jitter-click-test': '2026-12-16',
+  'drag-click-test': '2026-12-16',
+  // Phase 2 colour-blind consolidation
+  'color-blind-test': '2026-11-30',
+  // Depth pass — unique third sections + cited data (Jun 21)
+  'double-click-test': '2026-06-21',
+  'right-click-test': '2026-06-21',
+  'whack-a-mole': '2026-06-21',
+  'hearing-test': '2026-06-21',
+  '2048-game': '2026-06-21',
+  'scroll-speed': '2026-06-21',
+  'keyboard-test': '2026-06-21',
+  'key-reaction': '2026-06-21',
+  'sequence-memory': '2026-06-21',
+  'verbal-memory': '2026-06-21',
+  // Earlier individual refreshes
+  'spacebar-test': '2026-06-17',
+  'math-speed-test': '2026-06-17',
+  'apm-test': '2026-06-14',
+  'mental-age-test': '2026-06-12',
+  // Original content-depth expansion of the templated pages (Jun 10)
+  'chimp-test': '2026-06-10',
+  'mouse-accuracy': '2026-06-10',
+  'reading-speed': '2026-06-10',
+  'color-hue-test': '2026-06-10',
+  'peripheral-vision': '2026-06-10',
+  'headphone-test': '2026-06-10',
+  'coreball': '2026-06-10',
+  'snake-game': '2026-06-10',
+  'memory-match': '2026-06-10',
+  'time-perception': '2026-06-10',
+}

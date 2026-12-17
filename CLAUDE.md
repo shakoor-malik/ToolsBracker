@@ -52,7 +52,7 @@ components/
 3. Create `components/tools/YourTool.tsx` — must accept `{ onClose: () => void }`
 4. Import it with `dynamic()` in BOTH `components/ui/ActiveZone.tsx` AND `components/tools/ToolPageClient.tsx`
 5. Add entry to `TOOL_MAP` in both files above
-6. Update `sitemap.ts` lastModified date
+6. Add the tool's real content date to `TOOL_CONTENT_DATES` in `lib/tool-content.ts` (ISO `YYYY-MM-DD`). This is the single source the sitemap reads — the build throws if a tool has no entry. Update this date whenever you meaningfully rewrite that tool's content.
 
 ## Content Writing Rules
 
