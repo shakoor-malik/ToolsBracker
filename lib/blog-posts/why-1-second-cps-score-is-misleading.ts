@@ -13,6 +13,8 @@ const post: BlogPost = {
   authorUrl: '/about/shakoor',
   toolLink: '/cps-test',
   toolName: 'CPS Test',
+  coverImage: '/images/blog/why-1-second-cps-score-is-misleading.webp',
+  coverImageAlt: 'CPS test results comparing a 1-second burst score against longer 10-second runs.',
   showInlineTool: false,
   showAChampsCTA: false,
   keywords: '1 second cps test, cps test duration, cps variance, 10 second cps, best vs average cps',
