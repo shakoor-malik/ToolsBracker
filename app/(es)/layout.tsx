@@ -103,6 +103,14 @@ export default function SpanishRootLayout({ children }: { children: React.ReactN
                 gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
               `}
             </Script>
+            {/* Google AdSense site-wide loader (no ad units; publisher ID matches
+                the google-adsense-account meta tag above). */}
+            <Script
+              id="google-adsense"
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3049754600765037"
+              strategy="afterInteractive"
+              crossOrigin="anonymous"
+            />
           </>
         )}
       </body>
