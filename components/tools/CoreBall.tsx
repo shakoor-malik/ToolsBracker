@@ -9,7 +9,7 @@ interface Peg { angle: number }
 export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
   const [uiState, setUiState] = useState<GameState>('idle')
   const [score, setScore] = useState(0)
-  const [bestScore, setBestScore] = useState(0)
+  const [, setBestScore] = useState(0)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const gsRef = useRef<GameState>('idle')
   const pegsRef = useRef<Peg[]>([])
@@ -21,15 +21,9 @@ export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
   const speedRef = useRef(0.015)
   const rafRef = useRef<number | null>(null)
   const scoreFiredRef = useRef(false)
-
-  const getGeo = useCallback(() => {
-    const c = canvasRef.current
-    if (!c) return null
-    const W = c.width, H = c.height
-    const cx = W / 2, cy = H * 0.42
-    const R = Math.min(W, H) * 0.30
-    return { W, H, cx, cy, R, launchY: H - 22 }
-  }, [])
+  // Holds the latest gameLoop so the loop can reschedule itself without
+  // referencing its own const before it is declared.
+  const gameLoopRef = useRef<() => void>(() => {})
 
   const drawFrame = useCallback(() => {
     const canvas = canvasRef.current
@@ -129,8 +123,11 @@ export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
     }
 
     drawFrame()
-    if (gsRef.current === 'running') rafRef.current = requestAnimationFrame(gameLoop)
+    if (gsRef.current === 'running') rafRef.current = requestAnimationFrame(() => gameLoopRef.current())
   }, [drawFrame])
+
+  // Keep the ref pointing at the current gameLoop for the self-reschedule above.
+  useEffect(() => { gameLoopRef.current = gameLoop }, [gameLoop])
 
   const shoot = useCallback(() => {
     if (gsRef.current !== 'running' || ballYRef.current !== null) return
@@ -186,7 +183,7 @@ export default function CoreBall({ onClose: _onClose, onScore }: ToolProps) {
         <div className="w-full min-h-[200px] rounded-2xl border-2 border-dashed border-[#667eea]/40 bg-[#f0f4ff] flex flex-col items-center justify-center gap-3">
           <span className="text-4xl">🎱</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Core Ball</p>
-          <p className="text-sm text-[#4a5568] text-center max-w-xs px-4">Click to shoot balls into the rotating ring. Don't hit an existing ball!</p>
+          <p className="text-sm text-[#4a5568] text-center max-w-xs px-4">Click to shoot balls into the rotating ring. Don&apos;t hit an existing ball!</p>
           <button onClick={startGame} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Play</button>
         </div>
       )}

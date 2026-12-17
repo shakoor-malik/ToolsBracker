@@ -22,7 +22,7 @@ export default function SequenceMemory({ onClose: _onClose, onScore }: ToolProps
   const [userInput, setUserInput] = useState<number[]>([])
   const [highlighted, setHighlighted] = useState<number | null>(null)
   const [maxLevel, setMaxLevel] = useState(0)
-  const [wrongIdx, setWrongIdx] = useState<number | null>(null)
+  const [, setWrongIdx] = useState<number | null>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const scoreFiredRef = useRef(false)
 
@@ -100,8 +100,6 @@ export default function SequenceMemory({ onClose: _onClose, onScore }: ToolProps
     if (navigator.share) navigator.share({ title: 'My Sequence Memory Score', text })
     else navigator.clipboard.writeText(text)
   }
-
-  const progressSteps = Math.max(sequence.length, maxLevel + 1)
 
   return (
     <div className="flex flex-col gap-5 select-none">

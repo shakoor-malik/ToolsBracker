@@ -96,7 +96,7 @@ export default function ReadingSpeedTest({ onClose: _onClose, onScore }: ToolPro
         <div className="w-full min-h-[200px] rounded-2xl border-2 border-dashed border-[#667eea]/40 bg-[#f0f4ff] flex flex-col items-center justify-center gap-3">
           <span className="text-4xl">📖</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Reading Speed Test</p>
-          <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Read the passage at your normal pace, click "Done Reading," and answer a quick comprehension question.</p>
+          <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Read the passage at your normal pace, click &quot;Done Reading,&quot; and answer a quick comprehension question.</p>
           <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Reading</button>
         </div>
       )}

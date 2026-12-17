@@ -232,6 +232,10 @@ export default function CPSScorePoster({ cps, clicks, duration, ratingLabel, onC
         {/* Poster preview */}
         <div className="w-full aspect-square rounded-2xl overflow-hidden border border-[#667eea]/20 bg-[#07071a]">
           {imageUrl && (
+            // imageUrl is a canvas-generated data URL (the downloadable poster),
+            // not a static asset. next/image cannot optimize data URLs, so it
+            // would add wrapper overhead with no benefit. Keep a plain <img>.
+            // eslint-disable-next-line @next/next/no-img-element
             <img src={imageUrl} alt="CPS score poster" className="w-full h-full object-cover" />
           )}
         </div>

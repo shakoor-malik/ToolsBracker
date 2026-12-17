@@ -100,6 +100,10 @@ export default function ToolPageClient({ tool, h1, desc, intro, locale = 'en' }:
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const c = params.get('challenge')
+    // These read browser-only state (URL query + localStorage) that cannot exist
+    // during SSR, so they must run in a mount effect to avoid a hydration
+    // mismatch. The set-state-in-effect rule is a false positive here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (c) setChallengeScore(parseFloat(c))
 
     setPersonalBestState(getPersonalBest(tool.id))

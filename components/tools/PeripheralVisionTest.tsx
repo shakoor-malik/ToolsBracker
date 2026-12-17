@@ -20,6 +20,9 @@ export default function PeripheralVisionTest({ onClose: _onClose, onScore }: Too
   const stimRef = useRef<Stimulus | null>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const scoreFiredRef = useRef(false)
+  // Holds the latest showStimulus so a round can start the next one without
+  // referencing its own const before it is declared.
+  const showStimulusRef = useRef<(roundNum: number) => void>(() => {})
 
   const showStimulus = useCallback((roundNum: number) => {
     setTooEarly(false)
@@ -47,11 +50,14 @@ export default function PeripheralVisionTest({ onClose: _onClose, onScore }: Too
           setStimulus(null)
           const next = roundNum + 1
           if (next >= ROUNDS) { setState('finished'); stateRef.current = 'finished' }
-          else { setRound(next); showStimulus(next) }
+          else { setRound(next); showStimulusRef.current(next) }
         }
       }, 1500)
     }, delay)
   }, [])
+
+  // Keep the ref pointing at the current showStimulus for the self-advance above.
+  useEffect(() => { showStimulusRef.current = showStimulus }, [showStimulus])
 
   const start = useCallback(() => {
     stateRef.current = 'running'
@@ -119,7 +125,7 @@ export default function PeripheralVisionTest({ onClose: _onClose, onScore }: Too
         <div className="w-full min-h-[220px] rounded-2xl border-2 border-dashed border-[#667eea]/40 bg-[#f0f4ff] flex flex-col items-center justify-center gap-3">
           <span className="text-4xl">👀</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Peripheral Vision Test</p>
-          <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Keep your eyes on the center dot. Click the dot that appears in your periphery. Don't look directly at it!</p>
+          <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">Keep your eyes on the center dot. Click the dot that appears in your periphery. Don&apos;t look directly at it!</p>
           <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start</button>
         </div>
       )}

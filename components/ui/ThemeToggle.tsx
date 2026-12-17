@@ -1,20 +1,32 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+// The <html> `dark` class is the single source of truth for the theme: it is set
+// by the inline script in the root layout <head> before paint, and toggled below.
+// Reading it through useSyncExternalStore keeps this button in sync with that
+// external DOM state without a setState-in-effect round trip.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}
+function getSnapshot() {
+  return document.documentElement.classList.contains('dark')
+}
+function getServerSnapshot() {
+  return false
+}
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false)
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'))
-  }, [])
+  const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
   const toggle = () => {
     const el = document.documentElement
     const next = !el.classList.contains('dark')
     el.classList.toggle('dark', next)
     try { localStorage.setItem('theme', next ? 'dark' : 'light') } catch {}
-    setDark(next)
+    // The MutationObserver above drives the re-render; no setState needed.
   }
 
   return (

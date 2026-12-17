@@ -17,19 +17,6 @@ export default function TimePerceptionTest({ onClose: _onClose, onScore }: ToolP
   const startRef = useRef(0)
   const scoreFiredRef = useRef(false)
 
-  const nextRound = useCallback((r: number, prev: Result[]) => {
-    const t = TARGETS[r]
-    setTarget(t)
-    setRound(r)
-    setLastResult(null)
-    startRef.current = performance.now()
-    setState('timing')
-    if (r >= ROUNDS) {
-      const avg = prev.reduce((a, x) => a + x.diff, 0) / prev.length
-      setState('finished')
-    }
-  }, [])
-
   const start = useCallback(() => {
     setResults([])
     setLastResult(null)

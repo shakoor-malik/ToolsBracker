@@ -85,7 +85,7 @@ export default function MicrophoneTest({ onClose: _onClose, onScore }: ToolProps
           <span className="text-4xl">🎤</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Microphone Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">
-            Test if your microphone is working. We'll visualize your input level in real time. Your audio is not recorded or sent anywhere.
+            Test if your microphone is working. We&apos;ll visualize your input level in real time. Your audio is not recorded or sent anywhere.
           </p>
           <button onClick={startTest} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>

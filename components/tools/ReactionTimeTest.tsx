@@ -133,7 +133,7 @@ export default function ReactionTimeTest({ onClose: _onClose, onScore }: ToolPro
               <>
                 <span className="text-5xl">🔴</span>
                 <span className="text-xl">Wait for green…</span>
-                <span className="text-sm font-normal opacity-80">Don't click yet!</span>
+                <span className="text-sm font-normal opacity-80">Don&apos;t click yet!</span>
               </>
             )}
             {state === 'ready' && (

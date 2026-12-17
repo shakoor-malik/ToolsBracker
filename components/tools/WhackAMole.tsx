@@ -20,6 +20,9 @@ export default function WhackAMole({ onClose: _onClose, onScore }: ToolProps) {
   const gameStateRef = useRef<GameState>('idle')
   const scoreRef = useRef(0)
   const scoreFiredRef = useRef(false)
+  // Holds the latest popMole so it can reschedule itself without referencing
+  // its own const before it is declared.
+  const popMoleRef = useRef<() => void>(() => {})
 
   const popMole = useCallback(() => {
     if (gameStateRef.current !== 'running') return
@@ -34,13 +37,16 @@ export default function WhackAMole({ onClose: _onClose, onScore }: ToolProps) {
         setActiveMoles((m) => { const s = new Set(m); s.delete(hole); return s })
         moleTimers.current.delete(hole)
         if (gameStateRef.current === 'running') {
-          setTimeout(popMole, 200 + Math.random() * 400)
+          setTimeout(() => popMoleRef.current(), 200 + Math.random() * 400)
         }
       }, MOLE_DURATION)
       moleTimers.current.set(hole, t)
       return next
     })
   }, [])
+
+  // Keep the ref pointing at the current popMole for the self-reschedule above.
+  useEffect(() => { popMoleRef.current = popMole }, [popMole])
 
   const start = useCallback(() => {
     setGameState('running')

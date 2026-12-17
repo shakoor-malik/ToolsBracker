@@ -25,6 +25,9 @@ export default function MouseAccuracyTest({ onClose: _onClose, onScore }: ToolPr
   const targetRef = useRef<Target | null>(null)
   const roundStartRef = useRef(0)
   const scoreFiredRef = useRef(false)
+  // Holds the latest showTarget so a round can start the next one without
+  // referencing its own const before it is declared.
+  const showTargetRef = useRef<(r: number) => void>(() => {})
 
   const stopShrink = useCallback(() => {
     if (shrinkRef.current) { clearInterval(shrinkRef.current); shrinkRef.current = null }
@@ -54,13 +57,16 @@ export default function MouseAccuracyTest({ onClose: _onClose, onScore }: ToolPr
         roundRef.current = next
         setRound(next)
         if (next >= ROUNDS) { stateRef.current = 'finished'; setState('finished'); setTotalMs(totalMsRef.current) }
-        else showTarget(next)
+        else showTargetRef.current(next)
         return
       }
       targetRef.current = { ...targetRef.current, r: newR }
       setTarget({ ...targetRef.current, r: newR })
     }, SHRINK_MS)
   }, [stopShrink])
+
+  // Keep the ref pointing at the current showTarget for the self-advance above.
+  useEffect(() => { showTargetRef.current = showTarget }, [showTarget])
 
   const start = useCallback(() => {
     stateRef.current = 'running'

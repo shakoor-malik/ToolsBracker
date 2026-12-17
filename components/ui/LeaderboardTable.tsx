@@ -33,7 +33,7 @@ type FilterId = typeof FILTERS[number]['id']
 // only surface the ranking once there is a real one to show.
 const MIN_SCORES = 3
 
-export default function LeaderboardTable({ toolId, unit, direction, userCountry }: Props) {
+export default function LeaderboardTable({ toolId, unit, userCountry }: Props) {
   const [filter, setFilter] = useState<FilterId>('all')
   const [rows, setRows] = useState<Row[]>([])
   const [loading, setLoading] = useState(true)
@@ -63,6 +63,12 @@ export default function LeaderboardTable({ toolId, unit, direction, userCountry 
   }, [toolId, filter, userCountry])
 
   useEffect(() => {
+    // Legitimate data-fetch-and-poll effect: it fetches the leaderboard once and
+    // refreshes every 60s. The only synchronous setState it reaches is
+    // setLoading(true); on mount that is a no-op (loading starts true), and on a
+    // filter change it correctly shows the refetch spinner. The set-state-in-effect
+    // rule is a false positive for this pattern.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchRows()
     const id = setInterval(fetchRows, 60_000)
     return () => clearInterval(id)

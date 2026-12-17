@@ -8,7 +8,6 @@ interface FooterProps {
 export default function Footer({ locale = 'en' }: FooterProps) {
   const year = new Date().getFullYear()
   const isEs = locale === 'es'
-  const base = isEs ? '/es' : ''
 
   const popularTools = isEs
     ? [

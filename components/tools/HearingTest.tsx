@@ -106,7 +106,7 @@ export default function HearingTest({ onClose: _onClose, onScore }: ToolProps) {
           <span className="text-4xl">🎧</span>
           <p className="font-bold text-lg text-[#1a1a2e]">Hearing Age Test</p>
           <p className="text-sm text-[#4a5568] text-center max-w-sm px-4">
-            We'll play tones from 8kHz to 20kHz. <strong>Use headphones for best results.</strong> Press play and tell us if you can hear it.
+            We&apos;ll play tones from 8kHz to 20kHz. <strong>Use headphones for best results.</strong> Press play and tell us if you can hear it.
           </p>
           <button onClick={start} className="rd-btn-xl mt-1 bg-[#667eea] text-white hover:bg-[#5a6fd8] transition-colors">Start Test</button>
         </div>
@@ -158,7 +158,7 @@ export default function HearingTest({ onClose: _onClose, onScore }: ToolProps) {
               onClick={() => handleHear(false)}
               className="py-3 rounded-xl border-2 border-red-300 bg-red-50 text-red-600 font-bold hover:bg-red-100 transition-colors"
             >
-              ✗ Can't Hear It
+              ✗ Can&apos;t Hear It
             </button>
           </div>
           <p className="text-center text-xs text-[#4a5568]">Play the tone, then select whether you can hear it.</p>

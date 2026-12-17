@@ -78,20 +78,24 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
       .map((r) => r.item)
   }, [query, index, popular])
 
-  // Reset + focus when opened.
-  useEffect(() => {
+  // Reset the query and selection the moment the modal opens. Done during render
+  // (React's "adjust state when a prop changes" pattern) rather than in an effect,
+  // so there is no setState-in-effect and no one-frame flash of stale state.
+  const [prevOpen, setPrevOpen] = useState(open)
+  if (open !== prevOpen) {
+    setPrevOpen(open)
     if (open) {
       setQuery('')
       setActive(0)
-      const id = setTimeout(() => inputRef.current?.focus(), 30)
-      return () => clearTimeout(id)
     }
-  }, [open])
+  }
 
-  // Keep the active item in range as results change.
+  // Focus the input shortly after opening (DOM side effect only, no setState).
   useEffect(() => {
-    setActive(0)
-  }, [query])
+    if (!open) return
+    const id = setTimeout(() => inputRef.current?.focus(), 30)
+    return () => clearTimeout(id)
+  }, [open])
 
   // Lock body scroll while open.
   useEffect(() => {
@@ -146,7 +150,7 @@ export default function SearchModal({ open, onClose, locale = 'en' }: { open: bo
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setActive(0) }}
             placeholder="Search tests and articles…"
             className="flex-1 py-4 text-base text-[#1a1a2e] placeholder:text-[#94a3b8] outline-none bg-transparent"
             aria-label="Search query"

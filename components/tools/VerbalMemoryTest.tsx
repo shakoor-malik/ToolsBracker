@@ -18,6 +18,10 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
   const [word, setWord] = useState('')
   const [score, setScore] = useState(0)
   const [lives, setLives] = useState(3)
+  // Mirror of seenRef.current.size for rendering. seenRef stays the source of
+  // truth for game logic; this reactive copy is updated wherever seen changes,
+  // so the UI never reads a ref during render.
+  const [seenCount, setSeenCount] = useState(0)
   const seenRef = useRef<Set<string>>(new Set())
   const poolRef = useRef<string[]>([])
   const scoreRef = useRef(0)
@@ -46,6 +50,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
     livesRef.current = 3
     setScore(0)
     setLives(3)
+    setSeenCount(0)
     setState('running')
     const w = poolRef.current[0]
     setWord(w)
@@ -56,6 +61,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
     const correct = choice === 'seen' ? seen.has(word) : !seen.has(word)
     if (correct) {
       seen.add(word)
+      setSeenCount(seen.size)
       scoreRef.current += 1
       setScore(scoreRef.current)
       nextWord()
@@ -66,6 +72,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
         setState('finished')
       } else {
         seen.add(word)
+        setSeenCount(seen.size)
         nextWord()
       }
     }
@@ -105,7 +112,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
           {[
             { label: 'Score', value: score },
             { label: 'Lives', value: '❤️'.repeat(lives) || '💀' },
-            { label: 'Words Seen', value: seenRef.current.size },
+            { label: 'Words Seen', value: seenCount },
           ].map((s) => (
             <div key={s.label} className="bg-[#f8f9ff] border border-[#e2e8f0] rounded-2xl p-4 text-center">
               <div className="text-2xl font-bold text-[#1a1a2e] leading-none" style={{ fontFamily: 'var(--font-space-grotesk)' }}>{s.value}</div>
@@ -120,7 +127,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
           <span className="text-4xl">📝</span>
           <div className="text-center px-6">
             <p className="font-bold text-lg text-[#1a1a2e]">Verbal Memory Test</p>
-            <p className="text-sm text-[#4a5568] mt-1">Click <strong>SEEN</strong> if you've seen the word before, <strong>NEW</strong> if not. 3 lives.</p>
+            <p className="text-sm text-[#4a5568] mt-1">Click <strong>SEEN</strong> if you&apos;ve seen the word before, <strong>NEW</strong> if not. 3 lives.</p>
             <p className="text-xs text-[#4a5568] mt-1 opacity-70">Shortcut: S = Seen, N = New</p>
           </div>
           <button onClick={start} className="px-8 py-3 rounded-xl bg-[#667eea] text-white font-bold hover:bg-[#5a6fd8] transition-colors">Start</button>
@@ -148,7 +155,7 @@ export default function VerbalMemoryTest({ onClose: _onClose, onScore }: ToolPro
           <span className="text-3xl">📝</span>
           <div className="text-center">
             <div className="rd-result-number text-[#1a1a2e]">{score}<span className="text-2xl font-semibold text-[#4a5568] ml-2">correct</span></div>
-            <div className="text-sm text-[#4a5568] mt-1">{seenRef.current.size} words remembered</div>
+            <div className="text-sm text-[#4a5568] mt-1">{seenCount} words remembered</div>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
             <button onClick={start} className="px-6 py-2.5 rounded-xl bg-[#667eea] text-white font-semibold hover:bg-[#5a6fd8] transition-colors">Try Again</button>
