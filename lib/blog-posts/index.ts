@@ -14,6 +14,7 @@ import colorBlindTestMilitaryPilots from './color-blind-test-military-pilots'
 import hearingFrequencyByAge from './hearing-frequency-by-age'
 import isAimTrainingWorthIt from './is-aim-training-worth-it'
 import whatIsAGoodCpsScore from './what-is-a-good-cps-score'
+import why1SecondCpsScoreIsMisleading from './why-1-second-cps-score-is-misleading'
 import highestCpsEverRecorded from './highest-cps-ever-recorded'
 import jitterVsButterflyVsDragClick from './jitter-vs-butterfly-vs-drag-click'
 import fastestTypingSpeedEverRecorded from './fastest-typing-speed-ever-recorded'
@@ -42,6 +43,7 @@ export const BLOG_POSTS: BlogPost[] = [
   hearingFrequencyByAge,
   isAimTrainingWorthIt,
   whatIsAGoodCpsScore,
+  why1SecondCpsScoreIsMisleading,
   highestCpsEverRecorded,
   jitterVsButterflyVsDragClick,
   fastestTypingSpeedEverRecorded,
